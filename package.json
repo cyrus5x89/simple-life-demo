@@ -13,9 +13,6 @@
     "package": "node scripts/package-shopify.mjs",
     "verify": "node scripts/verify.mjs"
   },
-  "dependencies": {
-    "liquidjs": "^10.21.1"
-  },
   "devDependencies": {
     "@shopify/theme-check-node": "^4.0.0"
   }

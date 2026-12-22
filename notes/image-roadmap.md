@@ -17,7 +17,7 @@ Live repo baseline:
   - `about-ritual-table.jpg` (v5) — pure tabletop bathroom vanity still life, removed competing wooden comb, clean `4:3` & `1:1` crops
   - `pdp-hand-hold.jpg` (v3 — **temporary placeholder, queued for Priority 1 redo below**)
 - **Kept v1 (5 photos):** `pdp-teeth-closeup.jpg`, `tie-hair-closeup.jpg`, `hero-vanity.jpg`, `step-refill.jpg`, `journal-towel-dry.jpg`
-- **Local backups (gitignored):** `raw-images/v1-backup/`, `raw-images/v2-candidates/`, `raw-images/v3-candidates/`, `raw-images/v4-candidates/`
+- **Raw sources (gitignored):** latest 10 `raw-images/*.jpg` + 3 OEM refs in `raw-images/refs/` (old v1/v2/v3/v4 backups and QA screenshots cleared)
 - **Audit tooling:** `npm run images:audit` (`scripts/audit-images.mjs`, `scripts/image-specs.json`, `scripts/image-prompts.json`)
 
 ---
