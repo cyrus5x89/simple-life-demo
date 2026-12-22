@@ -1,0 +1,13 @@
+<section id="featured-product" class="band band--canvas">
+  <div class="container">
+    {% render 'product-buybox', product: product, is_pdp_page: false %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Product",
+  "settings": [],
+  "presets": [{ "name": "Featured Product" }]
+}
+{% endschema %}

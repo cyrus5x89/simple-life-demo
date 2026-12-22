@@ -1,0 +1,44 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Simple Life Sense Demo",
+    "theme_version": "1.0.0",
+    "theme_author": "Simple Life LLC",
+    "theme_documentation_url": "https://cyrus5x89.github.io/simple-life-demo/",
+    "theme_support_url": "https://cyrus5x89.github.io/simple-life-demo/pages/contact/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Simple Life" },
+      { "type": "text", "id": "legal_name", "label": "Legal business name", "default": "Simple Life LLC" },
+      { "type": "text", "id": "brand_tagline", "label": "Tagline", "default": "Calm, effortless daily scalp and hair care rituals." },
+      { "type": "color", "id": "color_canvas", "label": "Canvas background", "default": "#FAF7F2" },
+      { "type": "color", "id": "color_surface", "label": "Card surface", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_oat", "label": "Secondary band", "default": "#EFE9DF" },
+      { "type": "color", "id": "color_border", "label": "Border", "default": "#DDD5C9" },
+      { "type": "color", "id": "color_ink", "label": "Primary text", "default": "#2B2623" },
+      { "type": "color", "id": "color_ink_muted", "label": "Secondary text", "default": "#59504A" },
+      { "type": "color", "id": "color_primary", "label": "Primary accent (CTA)", "default": "#3E5647" },
+      { "type": "color", "id": "color_primary_hover", "label": "Primary accent hover", "default": "#2F4337" },
+      { "type": "color", "id": "color_clay", "label": "Highlight badge", "default": "#824D3F" },
+      { "type": "color", "id": "color_callout_bg", "label": "Care note background", "default": "#FDF3F2" },
+      { "type": "color", "id": "color_callout_ink", "label": "Care note text", "default": "#7A3E3E" }
+    ]
+  },
+  {
+    "name": "Announcement",
+    "settings": [
+      { "type": "checkbox", "id": "show_announcement", "label": "Show announcement bar", "default": true },
+      { "type": "text", "id": "announcement_text", "label": "Announcement text", "default": "Small-Batch US Wellness Shop - 30-Day Returns - Tracked US Shipping (4-8 Days)" }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      { "type": "text", "id": "support_email", "label": "Support email", "default": "support@simplelife-demo.example" },
+      { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Simple Life LLC is a US wellness shop focused on calm, practical daily hair care tools. Live checkout and domain email activate at launch." },
+      { "type": "text", "id": "copyright", "label": "Copyright line", "default": "2026 Simple Life LLC. All rights reserved." }
+    ]
+  }
+]

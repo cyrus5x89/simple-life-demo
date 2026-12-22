@@ -1,0 +1,23 @@
+{
+  "current": {
+    "brand_name": "Simple Life",
+    "legal_name": "Simple Life LLC",
+    "brand_tagline": "Calm, effortless daily scalp and hair care rituals.",
+    "color_canvas": "#FAF7F2",
+    "color_surface": "#FFFFFF",
+    "color_oat": "#EFE9DF",
+    "color_border": "#DDD5C9",
+    "color_ink": "#2B2623",
+    "color_ink_muted": "#59504A",
+    "color_primary": "#3E5647",
+    "color_primary_hover": "#2F4337",
+    "color_clay": "#824D3F",
+    "color_callout_bg": "#FDF3F2",
+    "color_callout_ink": "#7A3E3E",
+    "show_announcement": true,
+    "announcement_text": "Small-Batch US Wellness Shop · 30-Day Returns · Tracked US Shipping (4–8 Days)",
+    "support_email": "support@simplelife-demo.example",
+    "footer_note": "Simple Life LLC is a US wellness shop focused on calm, practical daily hair care tools. Live checkout and domain email activate at launch.",
+    "copyright": "2026 Simple Life LLC. All rights reserved."
+  }
+}

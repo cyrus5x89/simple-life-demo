@@ -1,0 +1,59 @@
+<dialog id="cart-drawer" class="cart-drawer" closedby="any" aria-labelledby="cart-drawer-title">
+  <div class="drawer__header">
+    <h1 id="cart-drawer-title" class="drawer__title">{{ 'cart.title' | t }}</h1>
+    <button type="button" class="icon-btn" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer" aria-label="{{ 'general.accessibility.close_cart' | t }}">
+      {% render 'icon', name: 'x', size: 24 %}
+    </button>
+  </div>
+
+  <div class="cart-drawer__body" data-cart-items>
+    <p class="cart-drawer__empty">{{ 'cart.empty' | t }}</p>
+  </div>
+
+  <div class="cart-drawer__footer" data-cart-footer hidden>
+    <div class="cart-drawer__subtotal">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <strong class="price-tabular" data-cart-subtotal>$0.00</strong>
+    </div>
+    <p class="cart-drawer__shipping">{{ 'cart.shipping_note' | t }}</p>
+    <button type="button" class="btn btn--primary btn--full" data-open-checkout>{{ 'cart.checkout' | t }}</button>
+    <button type="button" class="btn btn--ghost btn--full" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer">{{ 'cart.continue' | t }}</button>
+  </div>
+</dialog>
+
+<dialog id="demo-checkout-dialog" class="checkout-modal" closedby="any" aria-labelledby="demo-checkout-title">
+  <div class="drawer__header">
+    <h1 id="demo-checkout-title" class="drawer__title">Demo Checkout Summary</h1>
+    <button type="button" class="icon-btn" command="close" commandfor="demo-checkout-dialog" data-dialog-close="demo-checkout-dialog" aria-label="{{ 'general.accessibility.close_dialog' | t }}">
+      {% render 'icon', name: 'x', size: 24 %}
+    </button>
+  </div>
+  <div class="checkout-modal__body">
+    <div class="callout-note">
+      {% render 'icon', name: 'info', size: 20 %}
+      <p><strong>Storefront preview only.</strong> No payment is collected here. Shop Pay, Apple Pay, Google Pay, and card checkout activate once this theme connects to the live Simple Life LLC Shopify store.</p>
+    </div>
+
+    <div class="checkout-summary" data-checkout-summary></div>
+
+    <div class="checkout-summary__meta">
+      <div class="checkout-summary__row">
+        <span>Estimated US Delivery</span>
+        <span>4&ndash;8 business days (+1&ndash;3d processing)</span>
+      </div>
+      <div class="checkout-summary__row">
+        <span>Returns</span>
+        <span>30-day return window</span>
+      </div>
+      <div class="checkout-summary__row checkout-summary__total">
+        <span>Order Total (before tax)</span>
+        <strong class="price-tabular" data-checkout-total>$0.00</strong>
+      </div>
+    </div>
+
+    <div class="checkout-modal__actions">
+      <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Cart &amp; Return to Store</button>
+      <button type="button" class="btn btn--ghost btn--full" command="close" commandfor="demo-checkout-dialog" data-dialog-close="demo-checkout-dialog">Keep Reviewing Demo</button>
+    </div>
+  </div>
+</dialog>

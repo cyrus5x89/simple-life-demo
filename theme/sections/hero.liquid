@@ -1,0 +1,55 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow">Simple Life &middot; Everyday Scalp Care</p>
+      <h1 class="hero__title">{{ section.settings.heading | default: 'Apply Scalp Oils Straight to Your Roots — Not Your Hands.' }}</h1>
+      <p class="hero__subtitle">{{ section.settings.subheading | default: 'A refillable, palm-sized applicator comb designed for fine, mature, and sensitive hair. Smooth rounded roller tips glide oils right along your part lines with zero mess and zero batteries.' }}</p>
+
+      <div class="hero__actions">
+        <a href="#featured-product" class="btn btn--primary btn--lg" data-select-variant="kit">Shop the Ritual Kit &mdash; $44.95</a>
+        <a href="#featured-product" class="hero__secondary-link" data-select-variant="single">Or view the Applicator Comb Only &mdash; $29.95</a>
+      </div>
+
+      <ul class="hero__badges" aria-label="Product highlights">
+        <li class="hero__badge">
+          {% render 'icon', name: 'droplet-off', size: 24 %}
+          <span>Mess-Free</span>
+        </li>
+        <li class="hero__badge">
+          {% render 'icon', name: 'feather', size: 24 %}
+          <span>Gentle on Fine Hair</span>
+        </li>
+        <li class="hero__badge">
+          {% render 'icon', name: 'battery-off', size: 24 %}
+          <span>Zero Batteries</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <picture>
+        <source srcset="{{ 'hero-vanity.webp' | asset_url }}" type="image/webp">
+        <img
+          src="{{ 'hero-vanity.jpg' | asset_url }}"
+          alt="Champagne-gold refillable scalp oil applicator comb resting on a sunlit bathroom vanity beside an amber dropper bottle and linen hand towel"
+          width="1200"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          class="hero__img"
+        >
+      </picture>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Apply Scalp Oils Straight to Your Roots — Not Your Hands." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "A refillable, palm-sized applicator comb designed for fine, mature, and sensitive hair. Smooth rounded roller tips glide oils right along your part lines with zero mess and zero batteries." }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

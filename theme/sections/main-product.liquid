@@ -1,0 +1,17 @@
+<section class="band band--canvas">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url | default: '/' }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Precision Scalp Oil Applicator Comb</span>
+    </nav>
+    {% render 'product-buybox', product: product, is_pdp_page: true %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "how_it_works": { "type": "how-it-works", "settings": {} },
+    "featured_product": { "type": "featured-product", "settings": {} },
+    "about_simple_life": { "type": "about-simple-life", "settings": {} },
+    "faq": { "type": "faq", "settings": {} }
+  },
+  "order": ["hero", "how_it_works", "featured_product", "about_simple_life", "faq"]
+}

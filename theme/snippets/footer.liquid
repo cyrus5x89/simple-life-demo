@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="{{ routes.root_url | default: '/' }}" class="site-logo site-logo--footer">
+        <span class="site-logo__mark" aria-hidden="true">SL</span>
+        <span class="site-logo__text">{{ settings.legal_name | default: 'Simple Life LLC' }}</span>
+      </a>
+      <p class="site-footer__note">{{ settings.footer_note | default: 'Simple Life LLC is a US wellness shop focused on calm, practical daily hair care tools. Live checkout and domain email activate at launch.' }}</p>
+      <p class="site-footer__contact">
+        Email: <a href="mailto:{{ settings.support_email | default: 'support@simplelife-demo.example' }}">{{ settings.support_email | default: 'support@simplelife-demo.example' }}</a>
+      </p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Shop</h2>
+      <ul class="site-footer__list">
+        <li><a href="{{ routes.product_url | default: '/products/precision-scalp-oil-applicator-comb/' }}">Precision Scalp Oil Comb</a></li>
+        <li><a href="{{ routes.root_url | default: '/' }}#how-it-works">How It Works</a></li>
+        <li><a href="{{ routes.root_url | default: '/' }}#faq">Frequently Asked Questions</a></li>
+        <li><a href="{{ routes.contact_url | default: '/pages/contact/' }}">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Policies</h2>
+      <ul class="site-footer__list">
+        <li><a href="{{ routes.shipping_url | default: '/pages/shipping-policy/' }}">Shipping Policy</a></li>
+        <li><a href="{{ routes.refund_url | default: '/pages/refund-policy/' }}">Refund &amp; 30-Day Return Policy</a></li>
+        <li><a href="{{ routes.privacy_url | default: '/pages/privacy-policy/' }}">Privacy Policy</a></li>
+        <li><a href="{{ routes.terms_url | default: '/pages/terms-of-service/' }}">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ settings.copyright | default: '2026 Simple Life LLC. All rights reserved.' }}</p>
+    <p>Storefront preview build &middot; Non-medical everyday scalp care tool.</p>
+  </div>
+</footer>

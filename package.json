@@ -1,0 +1,19 @@
+{
+  "name": "simple-life-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simple Life LLC — Precision Scalp Oil Applicator Comb Shopify OS 2.0 theme and static demo",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "package": "node scripts/package-shopify.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "liquidjs": "^10.21.1"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "^4.0.0"
+  }
+}

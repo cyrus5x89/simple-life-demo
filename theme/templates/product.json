@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "main_product": { "type": "main-product", "settings": {} },
+    "how_it_works": { "type": "how-it-works", "settings": {} },
+    "faq": { "type": "faq", "settings": {} }
+  },
+  "order": ["main_product", "how_it_works", "faq"]
+}

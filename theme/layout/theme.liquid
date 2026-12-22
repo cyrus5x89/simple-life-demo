@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary | default: '#3E5647' }}">
+    <link rel="canonical" href="{{ canonical_url | default: request.origin | escape }}">
+    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+
+    <title>{{ page_title | default: settings.brand_name | escape }}</title>
+    <meta name="description" content="{{ page_description | default: settings.brand_tagline | escape }}">
+
+    <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:site_name" content="{{ settings.legal_name | default: 'Simple Life LLC' | escape }}">
+    <meta property="og:title" content="{{ page_title | default: settings.brand_name | escape }}">
+    <meta property="og:description" content="{{ page_description | default: settings.brand_tagline | escape }}">
+    <meta property="og:url" content="{{ canonical_url | default: request.origin | escape }}">
+    <meta property="og:image" content="{{ 'og-share.jpg' | asset_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title | default: settings.brand_name | escape }}">
+    <meta name="twitter:description" content="{{ page_description | default: settings.brand_tagline | escape }}">
+    <meta name="twitter:image" content="{{ 'og-share.jpg' | asset_url }}">
+
+    {% if template.name == 'index' %}
+      <link rel="preload" as="image" href="{{ 'hero-vanity.webp' | asset_url }}" type="image/webp" fetchpriority="high">
+    {% elsif template.name == 'product' %}
+      <link rel="preload" as="image" href="{{ 'pdp-ritual-kit.webp' | asset_url }}" type="image/webp" fetchpriority="high">
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --color-canvas: {{ settings.color_canvas | default: '#FAF7F2' }};
+        --color-surface: {{ settings.color_surface | default: '#FFFFFF' }};
+        --color-oat: {{ settings.color_oat | default: '#EFE9DF' }};
+        --color-border: {{ settings.color_border | default: '#DDD5C9' }};
+        --color-ink: {{ settings.color_ink | default: '#2B2623' }};
+        --color-ink-muted: {{ settings.color_ink_muted | default: '#59504A' }};
+        --color-primary: {{ settings.color_primary | default: '#3E5647' }};
+        --color-primary-hover: {{ settings.color_primary_hover | default: '#2F4337' }};
+        --color-clay: {{ settings.color_clay | default: '#824D3F' }};
+        --color-callout-bg: {{ settings.color_callout_bg | default: '#FDF3F2' }};
+        --color-callout-ink: {{ settings.color_callout_ink | default: '#7A3E3E' }};
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ settings.legal_name | default: 'Simple Life LLC' | json }},
+        "url": {{ request.origin | json }},
+        "email": {{ settings.support_email | default: 'support@simplelife-demo.example' | json }}
+      }
+    </script>
+
+    {% if template.name == 'product' and product %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": {{ product.title | json }},
+          "description": {{ page_description | default: settings.brand_tagline | json }},
+          "brand": {
+            "@type": "Brand",
+            "name": {{ settings.brand_name | default: 'Simple Life' | json }}
+          },
+          "offers": [
+            {% for variant in product.variants %}
+              {
+                "@type": "Offer",
+                "name": {{ variant.title | json }},
+                "priceCurrency": "USD",
+                "price": {{ variant.price_decimal | json }},
+                "availability": "https://schema.org/InStock"
+              }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        }
+      </script>
+    {% endif %}
+
+    {{ content_for_header }}
+  </head>
+  <body class="template-{{ template.name | default: 'index' }}">
+    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {% render 'announcement-bar', settings: settings %}
+    {% render 'header', settings: settings, routes: routes %}
+
+    <main id="MainContent" class="site-main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% render 'footer', settings: settings, routes: routes %}
+    {% render 'cart-drawer', routes: routes, product: product %}
+
+    <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>
