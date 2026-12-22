@@ -32,8 +32,8 @@ export const products = [
     primary_image: 'pdp-ritual-kit',
     secondary_image: 'brand-hero-wide',
     gallery: [
-      { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'No-Mess Scalp Oiling Ritual Kit flatlay on a pale oak tray with the compact comb and blush 22 mm satin-feel hair tie' },
-      { key: 'brand-hero-wide', ratio: '16/9', alt: 'Compact 58 mm scalp oil applicator comb resting on a sunlit limestone bathroom counter beside an amber oil bottle and waffle towel' },
+      { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'No-Mess Scalp Oiling Ritual Kit on a stone bathroom vanity showing the compact applicator comb and blush 22 mm satin-feel hair tie' },
+      { key: 'brand-hero-wide', ratio: '16/9', alt: 'Compact 58 mm scalp oil applicator comb resting on a veined marble bathroom counter beside an amber oil bottle and waffle towel' },
       { key: 'pdp-hand-hold', ratio: '4/5', alt: 'Woman gliding the compact 58 mm applicator comb gently along a center part line' },
       { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Generous blush-champagne 22 mm satin-feel hair tie worn loosely in a low ponytail' }
     ],
@@ -150,7 +150,7 @@ export const products = [
     gallery: [
       { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light' },
       { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb' },
-      { key: 'about-ritual-table', ratio: '4/3', alt: 'Hair tie placed beside a waffle towel, wooden wide-tooth comb, amber bottle, and applicator comb' }
+      { key: 'about-ritual-table', ratio: '4/3', alt: 'Blush hair tie beside the compact applicator comb, tucked amber oil bottle, and folded waffle towel on a bathroom vanity' }
     ],
     summary:
       'A generously sized blush-champagne ruched hair tie crafted for soft, relaxed holds while you oil your scalp, rest at home, or wind down for the night. Wide surface gathering avoids harsh elastic pinch.',

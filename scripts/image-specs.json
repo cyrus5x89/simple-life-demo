@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "rules": {
+    "keyPattern": "^[a-z0-9-]+$",
+    "colorSpace": "sRGB",
+    "backgroundHex": "#F7F5EF",
+    "stripMetadata": true,
+    "autoOrient": true,
+    "maxFileSizeKb": 250,
+    "targetFullKb": 180,
+    "targetResponsiveKb": {
+      "760": 90,
+      "240": 20
+    },
+    "responsiveWidths": [240, 760],
+    "quality": {
+      "jpg": { "default": 82, "min": 68, "floor": 52, "step": 2 },
+      "webpFull": { "default": 86, "min": 70, "floor": 52, "step": 2 },
+      "webpResponsive": { "default": 76, "min": 62, "floor": 50, "step": 2 }
+    },
+    "supportedInputExts": [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff", ".avif"]
+  },
+  "images": {
+    "brand-hero-wide": {
+      "width": 1600,
+      "height": 900,
+      "ratio": "16:9",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_gold.jpg", "raw-images/refs/comb_angle.jpg"],
+      "safeCrops": [
+        { "label": "4:3 Center", "ratio": "4:3", "posX": 0.5, "posY": 0.5 },
+        { "label": "4:5 Center", "ratio": "4:5", "posX": 0.5, "posY": 0.5 },
+        { "label": "1.91:1 OG", "ratio": "1200:630", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": false,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the comb look realistically petite (~58mm egg-sized), stopping near or below the shoulder of the taller amber dropper bottle?",
+        "cropSubject": "the comb and amber bottle",
+        "notes": "Real home bathroom counter with ceramic sink/tile/mirror fixtures (NOT sterile beige 3D ArchViz plaster cube); comb + bottle + folded towel clustered inside center 4:5 band so 4:5 Center never bisects bottle or comb."
+      },
+      "usage": [
+        "Home hero banner (16:9, 100vw, LCP)",
+        "Collections card (4:3 cover)",
+        "Ritual Kit gallery slide 2 and card hover alt (4:5 cover)"
+      ],
+      "framing": "Keep the main product and focal subject inside the center 4:5 / 4:3 safe zone; left and right edges crop on mobile and card thumbnails."
+    },
+    "og-share": {
+      "width": 1200,
+      "height": 630,
+      "ratio": "1.91:1",
+      "gravity": "Center",
+      "responsive": false,
+      "webpFull": false,
+      "fallbackSource": "brand-hero-wide",
+      "usage": [
+        "Open Graph and Twitter social preview card (JPG only)"
+      ],
+      "framing": "Uses raw-images/og-share.* if present, otherwise auto-crops 1200x630 from brand-hero-wide."
+    },
+    "about-ritual-table": {
+      "width": 1200,
+      "height": 900,
+      "ratio": "4:3",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_gold.jpg", "raw-images/refs/tie_blush.jpg"],
+      "safeCrops": [
+        { "label": "4:5 Center", "ratio": "4:5", "posX": 0.5, "posY": 0.5 },
+        { "label": "1:1 Thumb", "ratio": "1:1", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": false,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Is the blush hair tie clearly larger (~1.5-1.8x wider) than the petite egg-sized comb beside it?",
+        "cropSubject": "both the blush hair tie and the applicator comb",
+        "notes": "Tabletop hair routine tools; BOTH comb and blush tie must sit cleanly inside the 4:5 Center crop without slicing half of the comb off the right edge, and the internal bottle pipette must look intact."
+      },
+      "usage": [
+        "About page hero split (4:3, LCP)",
+        "Home Ritual Kit split and Collection All split (4:3)",
+        "Hair Tie PDP gallery slide 3 (4:5 cover, 1:1 thumb)"
+      ],
+      "framing": "Center-weighted tabletop layout; keep key tools inside the center 80% safe zone."
+    },
+    "hero-vanity": {
+      "width": 1200,
+      "height": 900,
+      "ratio": "4:3",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_gold.jpg"],
+      "safeCrops": [
+        { "label": "4:5 Center", "ratio": "4:5", "posX": 0.5, "posY": 0.5 },
+        { "label": "1:1 Thumb", "ratio": "1:1", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": false,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the comb look realistically petite (~58mm egg-sized), shorter than the taller amber dropper bottle beside it?",
+        "cropSubject": "the comb and amber bottle",
+        "notes": "Real pitted stone vanity with mirror/window daylight; compact egg-sized comb beside taller bottle inside center 4:5 band."
+      },
+      "usage": [
+        "Home Step 2 card (4:3)",
+        "How It Works Step 5 split (4:3)",
+        "Comb PDP gallery slide 3 (4:5 cover, 1:1 thumb)"
+      ],
+      "framing": "Keep comb and amber bottle inside the center 4:5 safe zone so PDP gallery slides do not clip edges."
+    },
+    "journal-towel-dry": {
+      "width": 1200,
+      "height": 900,
+      "ratio": "4:3",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": [],
+      "safeCrops": [],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": false,
+        "bundleOnly": false,
+        "anatomyCheck": "Check BOTH visible hands holding the waffle towel carefully: does the right hand show all 4 dorsal fingers (index, middle, ring, AND pinky — not just 3 fingers missing a pinky) just like the left hand?",
+        "notes": "Mature woman blotting damp brown/silver hair with waffle towel; BOTH hands must show natural 5-finger anatomy (no missing pinky)."
+      },
+      "usage": [
+        "Home Gentle Drying split (4:3)",
+        "How It Works Step 4 split (4:3)",
+        "Journal gentle-drying article hero and card (4:3, LCP on article)"
+      ],
+      "framing": "Landscape 4:3; keep hands and waffle towel centered."
+    },
+    "step-refill": {
+      "width": 1200,
+      "height": 900,
+      "ratio": "4:3",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_gold.jpg"],
+      "safeCrops": [],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the closed comb sitting on the cloth look realistically petite (~58mm egg-sized) compared to the woman's hands and the amber bottle?",
+        "anatomyCheck": "Do both mature hands holding the bottle and dropper have anatomically natural fingers, realistic skin texture, and authentic porcelain sink/tile surroundings?",
+        "notes": "Mature hands drawing lightweight oil with glass dropper beside intact closed comb over real porcelain sink and white subway tile."
+      },
+      "usage": [
+        "Home Step 1 card (4:3)",
+        "How It Works Step 1 split (4:3, LCP)",
+        "Journal oil-compatibility article hero and card (4:3, LCP on article)"
+      ],
+      "framing": "Landscape 4:3; keep dropper and comb centered."
+    },
+    "step-rinse": {
+      "width": 1200,
+      "height": 900,
+      "ratio": "4:3",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_angle.jpg", "raw-images/refs/comb_gold.jpg"],
+      "safeCrops": [
+        { "label": "4:5 Center", "ratio": "4:5", "posX": 0.5, "posY": 0.5 },
+        { "label": "1:1 Thumb", "ratio": "1:1", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": true,
+        "bundleOnly": false,
+        "scaleCheck": "Does the comb held under the faucet look realistically petite (~58mm egg-sized) in the woman's hand?",
+        "anatomyCheck": "Are ALL visible hands anatomically natural with 5 fingers (no missing pinky or oversized outer finger), AND is the running water stream physically continuous and natural (not forming waxy gel on the closed dome, disappearing mid-air, then reappearing at the drain)?",
+        "cropSubject": "the comb under the faucet stream",
+        "notes": "Warm tap water must flow cleanly onto underside chrome tips + visible frosted rim and fall continuously into sink drain; natural 5-finger hand anatomy."
+      },
+      "usage": [
+        "Home Step 3 card (4:3)",
+        "How It Works Step 3 split (4:3)",
+        "Comb PDP gallery slide 4 (4:5 cover, 1:1 thumb)"
+      ],
+      "framing": "Landscape 4:3; keep comb under water stream centered for 4:5 PDP crop."
+    },
+    "pdp-hand-hold": {
+      "width": 1000,
+      "height": 1250,
+      "ratio": "4:5",
+      "gravity": "North",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_gold.jpg", "raw-images/refs/comb_angle.jpg"],
+      "safeCrops": [
+        { "label": "4:3 North 50% 8%", "ratio": "4:3", "posX": 0.5, "posY": 0.08 },
+        { "label": "1:1 North", "ratio": "1:1", "posX": 0.5, "posY": 0.1 }
+      ],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the comb held near her hair part look realistically petite (~58mm egg-sized, clearly narrower than her eye-to-eye span) rather than inflated to ~90mm baseball/grapefruit size?",
+        "anatomyCheck": "Does her hand gripping the comb look anatomically natural with 5 fingers (no missing pinky or awkward 3-finger claw) AND is she wearing a calm shirt/robe (not a bare strapless shoulder)?",
+        "cropSubject": "the woman's face (eyes, nose, and mouth intact — NOT sliced across the nose) and the comb",
+        "notes": "True petite egg-sized comb (narrower than one eye span, NOT baseball-sized), relaxed 5-finger hand, dressed ivory linen shirt (no bare shoulder), full face + comb intact inside 4:3 North 50% 8% crop (no sliced nose/mouth)."
+      },
+      "usage": [
+        "Comb PDP primary hero and product card (4:5, LCP)",
+        "Ritual Kit gallery slide 3 (4:5)",
+        "How It Works Step 2 split and Journal card (4:3 with .img-pos-top at 50% 8%)"
+      ],
+      "framing": "Portrait 4:5; keep face, hair part, and comb in the upper 70% because 4:3 crops anchor near the top (object-position: 50% 8%)."
+    },
+    "pdp-ritual-kit": {
+      "width": 1000,
+      "height": 1250,
+      "ratio": "4:5",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_angle.jpg", "raw-images/refs/tie_blush.jpg"],
+      "safeCrops": [
+        { "label": "4:3 Center", "ratio": "4:3", "posX": 0.5, "posY": 0.5 },
+        { "label": "1:1 Center", "ratio": "1:1", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": false,
+        "hasWater": false,
+        "bundleOnly": true,
+        "scaleCheck": "Is the blush hair tie clearly ~1.6-1.8x wider than the petite comb beside it (NOT nearly equal size)?",
+        "cropSubject": "both the comb and the blush hair tie",
+        "notes": "3/4 oblique tabletop shot showing ONLY the 2 included kit items (comb angled so chrome roller tips + black teeth + frosted rim are unmistakably visible — NOT a top-down puck view hiding teeth; ZERO unincluded amber oil bottles in the kit tray). Both items cleanly inside 4:3 Center band."
+      },
+      "usage": [
+        "Ritual Kit PDP primary hero and Collection All first card (4:5, LCP)",
+        "Hair Tie PDP gallery slide 2 and card hover alt (4:5)",
+        "Collections list card (4:3 cover)"
+      ],
+      "framing": "Portrait 4:5; keep both comb and hair tie inside the center 4:3 band so the Collections card does not clip either item."
+    },
+    "pdp-teeth-closeup": {
+      "width": 1000,
+      "height": 1250,
+      "ratio": "4:5",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/comb_angle.jpg", "raw-images/refs/comb_gold.jpg"],
+      "safeCrops": [
+        { "label": "4:3 Center", "ratio": "4:3", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the tilted comb held between her fingertips look realistically petite (~58mm egg-sized)?",
+        "anatomyCheck": "Does her mature hand show natural 5-finger anatomy, real knuckle creases/skin pores, and believable real-bathroom daylight?",
+        "cropSubject": "the tilted comb showing roller-ball tips and black teeth",
+        "notes": "Benchmark closeup: petite egg-sized comb held by 5-finger mature hand showing chrome roller-ball tips, black teeth, frosted rim, inside real bathroom daylight."
+      },
+      "usage": [
+        "Comb PDP gallery slide 2 and card hover alt (4:5)",
+        "Home Honest Scale split (4:3 cover)"
+      ],
+      "framing": "Portrait 4:5; keep roller-ball tips and black teeth centered inside the 4:3 band."
+    },
+    "tie-hair-closeup": {
+      "width": 1000,
+      "height": 1250,
+      "ratio": "4:5",
+      "gravity": "Center",
+      "responsive": true,
+      "webpFull": true,
+      "oemRefs": ["raw-images/refs/tie_blush.jpg"],
+      "safeCrops": [
+        { "label": "1:1 Center", "ratio": "1:1", "posX": 0.5, "posY": 0.5 }
+      ],
+      "auditCriteria": {
+        "hasHuman": true,
+        "hasWater": false,
+        "bundleOnly": false,
+        "scaleCheck": "Does the blush scrunchie look realistically generous (~100mm diameter, roughly 1.5x her ear height) in her ponytail?",
+        "anatomyCheck": "Do her ear, neck skin texture, natural hair flyaways, and knit sweater look like real documentary photography with zero airbrushed smoothing?",
+        "cropSubject": "the blush hair tie on the low ponytail",
+        "notes": "Benchmark hair tie portrait: generous blush satin-feel scrunchie in loose mature ponytail, real flyaways and ear/neck texture, centered safely for 1:1."
+      },
+      "usage": [
+        "Hair Tie PDP primary hero and product card (4:5, LCP)",
+        "Ritual Kit gallery slide 4 (4:5)"
+      ],
+      "framing": "Portrait 4:5; keep the hair tie centered for 1:1 gallery thumbnails."
+    }
+  }
+}

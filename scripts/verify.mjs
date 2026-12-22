@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { check } from '@shopify/theme-check-node';
-import { site } from './site-data.mjs';
+import { IMAGE_RULES, validateStorefrontImages } from './image-meta.mjs';
+import { articles, products, site } from './site-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -446,7 +447,19 @@ for (const noindexFile of ['404.html', 'search/index.html', 'cart/index.html']) 
   }
 }
 
-// 5. Image budget <= 250 KB in both docs/assets and theme/assets
+// 5. Image spec (dimensions, presence, key naming) and <= 250 KB budget across theme/, responsive cache, and docs/
+const referencedImageKeys = [
+  ...products.flatMap((p) => [p.primary_image, p.secondary_image, ...p.gallery.map((g) => g.key)]),
+  ...articles.map((a) => a.image)
+];
+const imageSpecErrors = validateStorefrontImages({
+  themeAssetsDir: path.join(themeDir, 'assets'),
+  responsiveDir: path.join(__dirname, 'preview-assets', 'responsive'),
+  docsAssetsDir: path.join(docsDir, 'assets'),
+  referencedKeys: referencedImageKeys
+});
+failures.push(...imageSpecErrors);
+
 let imageCount = 0;
 for (const dir of [path.join(docsDir, 'assets'), path.join(themeDir, 'assets')]) {
   const relDir = path.relative(root, dir);
@@ -454,7 +467,7 @@ for (const dir of [path.join(docsDir, 'assets'), path.join(themeDir, 'assets')])
     if (!/\.(webp|jpe?g|png)$/i.test(name)) continue;
     if (dir.endsWith(path.join('docs', 'assets'))) imageCount += 1;
     const kb = Number((fs.statSync(path.join(dir, name)).size / 1024).toFixed(1));
-    if (kb > 250) failures.push({ check: 'image-budget', file: `${relDir}/${name}`, kb });
+    if (kb > IMAGE_RULES.maxFileSizeKb) failures.push({ check: 'image-budget', file: `${relDir}/${name}`, kb });
   }
 }
 

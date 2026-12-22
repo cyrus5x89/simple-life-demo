@@ -7,6 +7,9 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "dev": "node scripts/dev-server.mjs",
+    "images": "node scripts/convert-images.mjs",
+    "images:audit": "node scripts/audit-images.mjs",
+    "images:check": "node scripts/convert-images.mjs --check",
     "package": "node scripts/package-shopify.mjs",
     "verify": "node scripts/verify.mjs"
   },

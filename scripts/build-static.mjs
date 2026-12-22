@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { IMAGE_DIMS, IMAGE_RULES, IMAGE_SPECS, RESPONSIVE_WIDTHS } from './image-meta.mjs';
 import { site, products, collections, articles, faqGroups, policies } from './site-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -10,7 +11,6 @@ const themeDir = path.join(root, 'theme');
 const outDir = path.join(root, 'docs');
 const previewAssetsDir = path.join(__dirname, 'preview-assets');
 const responsiveCacheDir = path.join(previewAssetsDir, 'responsive');
-const RESPONSIVE_WIDTHS = [240, 760];
 const INDEXABLE_URLS = [];
 
 // Read real Dawn v16.2.0 config to ensure static build mirrors the Shopify Theme Editor source
@@ -52,20 +52,6 @@ function linkifySupportEmail(text) {
   const emailEsc = esc(site.support_email);
   return escaped.replaceAll(emailEsc, `<a href="mailto:${emailEsc}">${emailEsc}</a>`);
 }
-
-const IMAGE_DIMS = {
-  'brand-hero-wide': [1600, 900],
-  'og-share': [1200, 630],
-  'about-ritual-table': [1200, 900],
-  'hero-vanity': [1200, 900],
-  'journal-towel-dry': [1200, 900],
-  'step-refill': [1200, 900],
-  'step-rinse': [1200, 900],
-  'pdp-hand-hold': [1000, 1250],
-  'pdp-ritual-kit': [1000, 1250],
-  'pdp-teeth-closeup': [1000, 1250],
-  'tie-hair-closeup': [1000, 1250]
-};
 
 const icons = {
   search: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
@@ -589,7 +575,7 @@ function renderHome() {
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Full calm hair care table with waffle towel, wide-tooth wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Everyday bathroom vanity with the compact applicator comb, blush 22 mm satin-feel hair tie, amber oil bottle, and folded waffle towel', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Complete Value</p>
           <h2 class="h2">The Complete Ritual Kit</h2>
@@ -675,7 +661,7 @@ function renderCollectionsList() {
             </div>
           </article>
           <article class="info-card card-col-2">
-            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'Kits and gentle accessories flatlay on pale oak tray', { cls: 'info-card__img', eager: true }, p)}</a>
+            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'No-Mess Scalp Oiling Ritual Kit with the compact applicator comb and blush hair tie on a stone bathroom vanity', { cls: 'info-card__img', eager: true }, p)}</a>
             <div class="info-card__body">
               <h2 class="info-card__title"><a href="${p}products/no-mess-scalp-oiling-ritual-kit/">The Complete Ritual Kit</a></h2>
               <p class="info-card__desc">Pair both essentials together for $44.95 ($57.90 combined value&mdash;save $12.95).</p>
@@ -741,7 +727,7 @@ function renderCollectionAll() {
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Everyday calm hair care tools arranged on raw oatmeal linen cloth', { cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Everyday hair care tools arranged on a stone bathroom vanity beside the sink', { cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Not Sure Where to Start?</p>
           <h2 class="h2">See the full 5-step pre-wash &amp; gentle drying guide.</h2>
@@ -1049,7 +1035,7 @@ function renderAbout() {
             <p>Simple Life LLC is a small US wellness shop created for women who want straightforward, trustworthy hair and scalp care tools without hype, cords, or confusing 10-step regimens.</p>
             <p>We measure every item honestly, disclose that our Precision Scalp Oil Applicator Comb ships dry and empty without oil, and write practical guides covering everything from light oil compatibility to gentle towel drying.</p>
           </div>
-          <div class="split__media">${picture('about-ritual-table', 'Calm everyday hair care table with folded waffle towel, wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', lcp: true, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
+          <div class="split__media">${picture('about-ritual-table', 'Everyday bathroom counter with the compact applicator comb, blush hair tie, tucked amber oil bottle, and folded waffle towel', { w: 1200, h: 900, cls: 'split__img', lcp: true, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         </div>
       </div>
     </section>
@@ -1532,8 +1518,9 @@ function render404() {
 function ensureResponsiveImages(destAssets) {
   fs.mkdirSync(responsiveCacheDir, { recursive: true });
   const expectedFiles = new Set();
-  for (const key of Object.keys(IMAGE_DIMS)) {
-    if (key === 'og-share') continue;
+  const webpQ = String(IMAGE_RULES.quality.webpResponsive.default);
+  for (const [key, spec] of Object.entries(IMAGE_SPECS.images)) {
+    if (!spec.responsive) continue;
     const srcJpg = path.join(themeDir, 'assets', `${key}.jpg`);
     if (!fs.existsSync(srcJpg)) continue;
     const srcMtime = fs.statSync(srcJpg).mtimeMs;
@@ -1544,7 +1531,19 @@ function ensureResponsiveImages(destAssets) {
       const stale = !fs.existsSync(cached) || fs.statSync(cached).mtimeMs < srcMtime;
       if (stale) {
         try {
-          execFileSync('cwebp', ['-quiet', '-mt', '-q', '76', '-resize', String(width), '0', srcJpg, '-o', cached]);
+          execFileSync('cwebp', [
+            '-quiet',
+            '-mt',
+            '-sharp_yuv',
+            '-q',
+            webpQ,
+            '-resize',
+            String(width),
+            '0',
+            srcJpg,
+            '-o',
+            cached
+          ]);
         } catch (err) {
           if (err?.code === 'ENOENT' && fs.existsSync(cached)) {
             console.warn(`cwebp not found; reusing cached ${fileName}`);

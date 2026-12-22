@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "model": "nano_banana_3",
+  "surface": "flow",
+  "format": "nb3_freeform",
+  "notes": "Compact, shopper-first Flow Nano Banana 3 prompts (v3 pass: ordinary iPhone 16 capture, slightly flat everyday indoor light, strict single hero focal hierarchy, plain button-free cap, safe downstream crop zones).",
+  "prompts": {
+    "journal-towel-dry": {
+      "mode": "keep_v1",
+      "aspect": "4:3",
+      "refs": [],
+      "prompt": "Casual iPhone 16 rear-camera photo in natural everyday deep focus inside a lived-in home bathroom beside plain white glazed tile grout. A mature woman in a relaxed cotton shirt blots damp brown-and-silver hair gently with a folded waffle hand towel using relaxed natural five-finger hands, slightly flat ungraded overcast window daylight, honest unretouched skin texture, quiet uncluttered background."
+    },
+    "about-ritual-table": {
+      "mode": "generate",
+      "aspect": "4:3",
+      "refs": ["comb_gold", "tie_blush"],
+      "prompt": "Casual iPhone 16 rear-camera low tabletop still-life photo in everyday deep focus on an ordinary bathroom stone vanity beside a plain porcelain sink rim far left and white tile grout behind (empty room, no people). Resting snugly together inside the center half with wide empty counter margins left and right for 4:5 crops: petite egg-sized @comb_gold as the crisp hero (plain flat unmarked top cap, no button or icon) beside much wider plush @tie_blush lying flat on the stone, with a tucked dropper bottle and folded waffle towel behind. Slightly flat overcast daylight, grounded shadows, no text."
+    },
+    "pdp-hand-hold": {
+      "mode": "generate",
+      "aspect": "4:5",
+      "refs": ["comb_gold", "comb_angle"],
+      "prompt": "Casual iPhone 16 rear-camera photo in everyday deep focus beside plain white bathroom tile grout. Pull back so full head, chin, hand, and comb stay in the upper half for top crops, with her ivory linen shirt below. A 52-year-old woman looks gently down toward an off-camera mirror (not smiling at camera), keeping focus on petite true real-world scale @comb_gold (palm-span small, narrower than one eye span, tips matching @comb_angle) held by one relaxed natural five-finger right hand along a clean center part in fine brown-and-silver hair. Slightly flat ungraded window daylight, honest skin pores, no text."
+    },
+    "pdp-ritual-kit": {
+      "mode": "generate",
+      "aspect": "4:5",
+      "refs": ["comb_angle", "tie_blush"],
+      "prompt": "Candid 35mm three-quarter oblique tabletop smartphone photo in natural deep smartphone focus on a real home bathroom vanity beside white ceramic subway tile grout and a brushed-nickel faucet edge. Show ONLY two included items centered cleanly inside the middle 4:3 safe band with grounded dark contact shadows: petite egg-sized @comb_angle resting tilted at a gentle angle so its underside dispensing tips and middle rim are unmistakably visible, beside the much larger plush @tie_blush nearly twice as wide. Neutral 5600K directional daylight from camera-left window, subtle natural grain, plain unmarked cap, no oil bottle, no text or logos."
+    },
+    "brand-hero-wide": {
+      "mode": "generate",
+      "aspect": "16:9",
+      "refs": ["comb_gold", "comb_angle"],
+      "prompt": "Casual iPhone 16 rear-camera eye-level photo in everyday deep focus of an ordinary home bathroom vanity with a plain porcelain sink rim, subtle white tile grout, and quiet mirror edge on the far sides. Clustered tightly inside the center 4:5 safe band sits petite egg-sized @comb_gold as the crisp hero (plain smooth blank top cap with no button, icon, or light; translucent rim and underside tips matching @comb_angle), stopping below the shoulder of a taller unbranded dropper bottle behind-left and folded waffle towel edge beside them on veined stone with grounded shadows. Slightly flat ungraded overcast window daylight, no text."
+    },
+    "step-rinse": {
+      "mode": "generate",
+      "aspect": "4:3",
+      "refs": ["comb_angle", "comb_gold"],
+      "prompt": "Casual iPhone 16 rear-camera hands-only close-up in everyday deep focus over a plain porcelain bathroom sink with brushed-nickel faucet spout upper-left and quiet white tile grout behind (no face or torso). Dead-center for 4:5 crops, one relaxed natural five-finger mature hand grips the lower sides of petite true real-world scale @comb_angle (palm-span small, matching @comb_gold) with upturned roller tips and translucent middle rim directly beneath a thin clear continuous warm water stream rinsing through the teeth uninterrupted into the drain. Slightly flat ungraded window daylight, honest hand skin pores, no text."
+    }
+  }
+}
