@@ -1,6 +1,19 @@
 {
   "sections": {
-    "main_contact": { "type": "main-contact", "settings": {} }
+    "main": {
+      "type": "main-page",
+      "settings": { "padding_top": 48, "padding_bottom": 16 }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Send us a note",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 64
+      }
+    }
   },
-  "order": ["main_contact"]
+  "order": ["main", "form"]
 }

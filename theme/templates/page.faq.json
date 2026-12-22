@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 16
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does the comb arrive filled with oil?",
+            "icon": "none",
+            "row_content": "<p>No. Every comb ships dry and empty so you can use your preferred lightweight oil or watery serum.</p>"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will pure thick castor oil work?",
+            "icon": "none",
+            "row_content": "<p>Pure castor oil moves slowly through precision tips. Dilute it with a lighter carrier oil or use watery serums for smooth flow.</p>"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is this a medical device or hair-loss treatment?",
+            "icon": "none",
+            "row_content": "<p>No. This is an everyday application and massage tool designed for a calm routine. Consult a dermatologist for medical concerns.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "caption": "Help Center",
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "scheme-1",
+        "container_color_scheme": "scheme-4",
+        "open_first_collapsible_row": true,
+        "padding_top": 24,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["main", "faq"]
+}

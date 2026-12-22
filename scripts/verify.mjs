@@ -6,6 +6,7 @@ import { check } from '@shopify/theme-check-node';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const docsDir = path.join(root, 'docs');
+const themeDir = path.join(root, 'theme');
 const csvPath = path.join(root, 'dist', 'shopify-products.csv');
 
 const BANNED_TERMS = [
@@ -21,10 +22,16 @@ const BANNED_TERMS = [
   'minoxidil',
   'rogaine',
   'finasteride',
+  'detox',
   'mulberry silk',
   'pure silk',
   '2-day',
   'prime shipping',
+  'crown affair',
+  'ceremonia',
+  'jones road',
+  'necessaire',
+  'oak essentials',
   'kitsch',
   'the ordinary',
   'mielle',
@@ -65,10 +72,27 @@ function contrastRatio(fg, bg) {
 
 const failures = [];
 
-// 1. Compliance scan across docs/**/*.html and dist/shopify-products.csv
+// 1. Validate Dawn JSON files parse cleanly
+const jsonFiles = [
+  path.join(themeDir, 'config/settings_data.json'),
+  path.join(themeDir, 'sections/header-group.json'),
+  path.join(themeDir, 'sections/footer-group.json'),
+  ...walkFiles(path.join(themeDir, 'templates'), '.json')
+];
+for (const jf of jsonFiles) {
+  try {
+    JSON.parse(fs.readFileSync(jf, 'utf8'));
+  } catch (err) {
+    failures.push({ check: 'json', file: path.relative(root, jf), message: err.message });
+  }
+}
+
+// 2. Compliance scan
 const htmlFiles = walkFiles(docsDir, '.html');
-const scanFiles = [...htmlFiles];
+const scanFiles = [...htmlFiles, ...walkFiles(path.join(themeDir, 'templates'), '.json')];
 if (fs.existsSync(csvPath)) scanFiles.push(csvPath);
+const searchIdx = path.join(docsDir, 'assets/search-index.json');
+if (fs.existsSync(searchIdx)) scanFiles.push(searchIdx);
 
 for (const file of scanFiles) {
   const text = fs.readFileSync(file, 'utf8').toLowerCase();
@@ -79,25 +103,23 @@ for (const file of scanFiles) {
   }
 }
 
-// 2. WCAG contrast audit
+// 3. Option C WCAG contrast ratios
 const contrastPairs = [
-  ['#2B2623', '#FAF7F2', 7.0, 'ink on canvas'],
-  ['#2B2623', '#FFFFFF', 7.0, 'ink on white'],
-  ['#59504A', '#FAF7F2', 4.5, 'muted on canvas'],
-  ['#59504A', '#EFE9DF', 4.5, 'muted on oat'],
-  ['#FFFFFF', '#3E5647', 7.0, 'white on sage CTA'],
-  ['#3E5647', '#FAF7F2', 7.0, 'sage link on canvas'],
-  ['#FFFFFF', '#824D3F', 4.5, 'white on clay badge'],
-  ['#7A3E3E', '#FDF3F2', 4.5, 'callout ink on callout bg']
+  ['#202A28', '#F7F5EF', 7.0, 'ink on ivory canvas'],
+  ['#202A28', '#FFFDF9', 7.0, 'ink on card surface'],
+  ['#58615B', '#F7F5EF', 4.5, 'muted on ivory canvas'],
+  ['#58615B', '#E5E4DA', 4.5, 'muted on stone band'],
+  ['#FFFDF9', '#2F3E39', 7.0, 'white on slate olive CTA'],
+  ['#2F3E39', '#F7F5EF', 7.0, 'slate olive on canvas'],
+  ['#4A382D', '#EFE5D8', 7.0, 'callout ink on warm tint']
 ];
-
 const contrastResults = contrastPairs.map(([fg, bg, min, label]) => {
   const ratio = Number(contrastRatio(fg, bg).toFixed(2));
   if (ratio < min) failures.push({ check: 'wcag', label, ratio, min });
   return { label, ratio, pass: ratio >= min };
 });
 
-// 3. Asset integrity + image size budget (<= 250 KB)
+// 4. Relative link & asset integrity across all 21 HTML files
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const attrRe = /(?:src|href|srcset)="([^"]+)"/g;
@@ -116,20 +138,21 @@ for (const file of htmlFiles) {
   }
 }
 
+// 5. Image budget <= 250 KB
 const assetsDir = path.join(docsDir, 'assets');
-const imageBudget = [];
+let imageCount = 0;
 for (const name of fs.readdirSync(assetsDir)) {
   if (!/\.(webp|jpe?g|png)$/i.test(name)) continue;
+  imageCount += 1;
   const kb = Number((fs.statSync(path.join(assetsDir, name)).size / 1024).toFixed(1));
-  imageBudget.push({ name, kb });
   if (kb > 250) failures.push({ check: 'image-budget', name, kb });
 }
 
-// 4. Shopify Theme Check
-const offenses = await check(path.join(root, 'theme'));
+// 6. Real Shopify Theme Check on Dawn v16.2.0 theme/
+const offenses = await check(themeDir);
 const errorOffenses = offenses.filter((o) => o.severity === 0 || o.severity === 'error');
 const warnCount = offenses.length - errorOffenses.length;
-for (const off of errorOffenses) {
+for (const off of errorOffenses.slice(0, 20)) {
   failures.push({
     check: 'theme-check',
     rule: off.check,
@@ -142,8 +165,9 @@ console.log(
   JSON.stringify(
     {
       htmlFiles: htmlFiles.length,
+      dawnJsonFiles: jsonFiles.length,
+      images: imageCount,
       contrastResults,
-      images: imageBudget.length,
       themeCheckErrors: errorOffenses.length,
       themeCheckWarnings: warnCount,
       failures

@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "Product",
+    "title": "No-Mess Scalp Oiling Ritual Kit ($44.95)",
+    "summary": "Applicator comb + gentle 22mm satin-feel hair tie together.",
+    "tags": "ritual kit bundle complete routine scalp oil comb hair tie",
+    "url": "products/no-mess-scalp-oiling-ritual-kit/"
+  },
+  {
+    "kind": "Product",
+    "title": "Precision Scalp Oil Applicator Comb ($29.95)",
+    "summary": "Compact 58 × 58 × 60 mm pre-wash applicator with 15 roller tips.",
+    "tags": "scalp oil comb oil applicator pre-wash roller ball comb fine hair",
+    "url": "products/precision-scalp-oil-applicator-comb/"
+  },
+  {
+    "kind": "Product",
+    "title": "Gentle 22mm Satin-Feel Hair Tie ($27.95)",
+    "summary": "Generous ~100 mm blush-champagne ruched band for gentle low holds.",
+    "tags": "hair tie satin-feel tie scrunchie gentle hold daily accessory",
+    "url": "products/gentle-22mm-satin-feel-hair-tie/"
+  },
+  {
+    "kind": "Care Journal",
+    "title": "How to Oil Fine or Mature Hair Without Weighing It Down",
+    "summary": "Why dropper bottles so often soak the hair shaft instead of your scalp—and a calm four-line method that keeps ends light.",
+    "tags": "Pre-Wash Routine",
+    "url": "blogs/journal/oil-fine-mature-hair-without-greasy-lengths/"
+  },
+  {
+    "kind": "Care Journal",
+    "title": "Lightweight Scalp Oils vs. Castor Oil: What Flows Best Through Precision Tips",
+    "summary": "Not every bottle has the same viscosity. Here is an honest guide to oils that glide smoothly—and which ones need diluting first.",
+    "tags": "Oil Compatibility",
+    "url": "blogs/journal/lightweight-oils-vs-thick-castor-oil/"
+  },
+  {
+    "kind": "Care Journal",
+    "title": "A Calm 10-Minute Pre-Wash Oiling & Gentle Drying Routine",
+    "summary": "What happens after you rinse out oil matters just as much as how you apply it. How to blot, detangle, and dry softly on low heat.",
+    "tags": "Gentle Drying",
+    "url": "blogs/journal/calm-pre-wash-oiling-and-gentle-drying-routine/"
+  },
+  {
+    "kind": "Guide",
+    "title": "How It Works & Gentle Drying Guide",
+    "summary": "Complete 5-step pre-wash scalp oiling, warm-water wash, waffle-towel blotting, and low-heat drying.",
+    "tags": "drying towel rinse oil compatibility",
+    "url": "pages/how-it-works/"
+  },
+  {
+    "kind": "Help",
+    "title": "Frequently Asked Questions",
+    "summary": "Comb dimensions (58x58x60mm), oil types, returns, and tracked US shipping.",
+    "tags": "faq shipping returns castor oil",
+    "url": "pages/faq/"
+  }
+]

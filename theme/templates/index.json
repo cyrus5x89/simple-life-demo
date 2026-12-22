@@ -1,10 +1,337 @@
 {
   "sections": {
-    "hero": { "type": "hero", "settings": {} },
-    "how_it_works": { "type": "how-it-works", "settings": {} },
-    "featured_product": { "type": "featured-product", "settings": {} },
-    "about_simple_life": { "type": "about-simple-life", "settings": {} },
-    "faq": { "type": "faq", "settings": {} }
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "A calmer pre-wash ritual for scalp, hair, and real mornings.",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Practical, battery-free tools designed to apply lightweight scalp oils cleanly and protect fine, mature hair.",
+            "text_style": "body"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Explore the Ritual",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "How It Works",
+            "button_link_2": "/pages/how-it-works",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": ["heading", "text", "buttons"],
+      "settings": {
+        "image_overlay_opacity": 20,
+        "image_height": "medium",
+        "desktop_content_position": "middle-left",
+        "show_text_box": true,
+        "desktop_content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "mobile_content_alignment": "left",
+        "stack_images_on_mobile": false,
+        "show_text_below": true
+      }
+    },
+    "brand_intro": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "Simple Life LLC",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Everyday hair care should feel quiet, clean, and unhurried.",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We make straightforward, non-medical tools for fine, mature, and sensitive hair routines—with honest dimensions, clear care steps, and zero exaggerated promises.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Read Our Story",
+            "button_link": "/pages/about",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": ["caption", "heading", "text", "button"],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Choose Your Ritual",
+        "heading_size": "h2",
+        "description": "<p>Three purposeful essentials designed to work together or on their own.</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "swipe_on_mobile": false,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "ritual_steps": {
+      "type": "multicolumn",
+      "blocks": {
+        "step_1": {
+          "type": "column",
+          "settings": {
+            "title": "1. Prepare and Fill",
+            "text": "<p>Add lightweight oil or watery serum into the compact 30 ml chamber. Keep fingers dry and clean.</p>"
+          }
+        },
+        "step_2": {
+          "type": "column",
+          "settings": {
+            "title": "2. Glide Four Part Lines",
+            "text": "<p>Sweep smoothly from front to crown with rounded roller-ball tips—no tugging and no drenched ends.</p>"
+          }
+        },
+        "step_3": {
+          "type": "column",
+          "settings": {
+            "title": "3. Wash, Blot, and Rinse",
+            "text": "<p>Wash per your oil label, blot gently with a waffle towel, dry on low heat, and rinse the comb in 20 seconds.</p>"
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "settings": {
+        "title": "The Ritual in Three Simple Steps",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "drying_care": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "What happens after oiling matters just as much.",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Aggressive towel rubbing and high dryer heat can undo a calm pre-wash routine. We recommend gently blotting with a waffle-weave cotton towel, detangling loosely with a wide-tooth comb, and finishing with low-heat drying.</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "See the Full 5-Step Care Guide",
+            "button_link": "/pages/how-it-works",
+            "button_style_secondary": true
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"],
+      "settings": {
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-1",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "kit_feature": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Complete Ritual Kit",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair the compact 58 × 58 × 60 mm Precision Applicator Comb ($29.95) with our generous ~100 mm Gentle 22mm Satin-Feel Hair Tie ($27.95) to keep hair lengths out of the way while oiling. Combined value $57.90—Kit price $44.95 (save $12.95).</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "View the Ritual Kit — $44.95",
+            "button_link": "/products/no-mess-scalp-oiling-ritual-kit",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"],
+      "settings": {
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-4",
+        "color_scheme": "scheme-4",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "featured_blog": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "Care Journal",
+        "heading_size": "h2",
+        "blog": "journal",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "show_view_all": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "faq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does the comb come filled with oil?",
+            "icon": "none",
+            "row_content": "<p>No. Every comb ships dry and empty so you can fill it with the lightweight oil or serum you already trust.</p>"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will thick castor oil work?",
+            "icon": "none",
+            "row_content": "<p>Pure thick castor oil moves slowly through precision tips. Use lightweight oils (jojoba, diluted rosemary blends) or watery serums for smooth flow.</p>"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does US shipping take?",
+            "icon": "none",
+            "row_content": "<p>Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "caption": "Questions",
+        "heading": "Quick Answers",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "scheme-4",
+        "open_first_collapsible_row": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Quiet notes for simpler hair rituals",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Occasional guides on gentle pre-wash care, oil compatibility, and simple drying habits. No spam and no flash-sale noise.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": ["heading", "paragraph", "email_form"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
   },
-  "order": ["hero", "how_it_works", "featured_product", "about_simple_life", "faq"]
+  "order": [
+    "image_banner",
+    "brand_intro",
+    "featured_collection",
+    "ritual_steps",
+    "drying_care",
+    "kit_feature",
+    "featured_blog",
+    "faq",
+    "newsletter"
+  ]
 }

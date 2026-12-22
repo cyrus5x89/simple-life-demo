@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 48,
+        "padding_bottom": 24
+      }
+    },
+    "values": {
+      "type": "multicolumn",
+      "blocks": {
+        "v1": {
+          "type": "column",
+          "settings": { "title": "Calm", "text": "<p>Simple tools that feel quiet on your counter and effortless in your hand.</p>" }
+        },
+        "v2": {
+          "type": "column",
+          "settings": { "title": "Practical", "text": "<p>No charging cables, fragile motors, or complicated multi-step gadgets.</p>" }
+        },
+        "v3": {
+          "type": "column",
+          "settings": { "title": "Transparent", "text": "<p>Exact millimeter dimensions, honest material labels, and realistic shipping timelines.</p>" }
+        },
+        "v4": {
+          "type": "column",
+          "settings": { "title": "Small-Batch", "text": "<p>Curated thoughtfully for fine, mature, and sensitive everyday hair routines.</p>" }
+        }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"],
+      "settings": {
+        "title": "What Guides Simple Life LLC",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["main", "values"]
+}
