@@ -5,7 +5,8 @@ export const site = {
   support_email: 'support@simplelife-demo.example',
   origin: 'https://cyrus5x89.github.io/simple-life-demo',
   announcement: 'Small-batch hair and scalp rituals · Ships dry and empty · Tracked US shipping (4–8 business days)',
-  last_updated: 'December 22, 2026'
+  last_updated: 'December 22, 2026',
+  last_updated_iso: '2026-12-22'
 };
 
 export const products = [
@@ -202,6 +203,7 @@ export const articles = [
     slug: 'oil-fine-mature-hair-without-greasy-lengths',
     title: 'How to Oil Fine or Mature Hair Without Weighing It Down',
     date: 'December 18, 2026',
+    date_iso: '2026-12-18',
     topic: 'Pre-Wash Routine',
     read_time: '4 min read',
     image: 'pdp-hand-hold',
@@ -238,6 +240,7 @@ export const articles = [
     slug: 'lightweight-oils-vs-thick-castor-oil',
     title: 'Lightweight Scalp Oils vs. Castor Oil: What Flows Best Through Precision Tips',
     date: 'December 14, 2026',
+    date_iso: '2026-12-14',
     topic: 'Oil Compatibility',
     read_time: '3 min read',
     image: 'step-refill',
@@ -273,6 +276,7 @@ export const articles = [
     slug: 'calm-pre-wash-oiling-and-gentle-drying-routine',
     title: 'A Calm 10-Minute Pre-Wash Oiling & Gentle Drying Routine',
     date: 'December 10, 2026',
+    date_iso: '2026-12-10',
     topic: 'Gentle Drying',
     read_time: '5 min read',
     image: 'journal-towel-dry',

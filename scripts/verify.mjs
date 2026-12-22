@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { check } from '@shopify/theme-check-node';
 import { site } from './site-data.mjs';
 
@@ -258,12 +259,56 @@ for (const file of htmlFiles) {
     failures.push({ check: 'privacy', file: relFile, message: 'Unexpected external Google Fonts reference' });
   }
 
-  const attrRe = /(src|href|srcset)="([^"]+)"/g;
+  // Head hygiene: viewport-fit=cover (#25), text-scale (#18), font preloads (#10), and a11y labels (#9)
+  if (!/viewport-fit=cover/i.test(html)) {
+    failures.push({ check: 'head-meta', file: relFile, message: 'Missing viewport-fit=cover' });
+  }
+  if (!/<meta\s+name="text-scale"\s+content="scale">/i.test(html)) {
+    failures.push({ check: 'head-meta', file: relFile, message: 'Missing <meta name="text-scale" content="scale">' });
+  }
+  if (!/rel="preload"[^>]+as="font"[^>]+assistant-latin\.woff2[^>]+crossorigin/i.test(html)) {
+    failures.push({ check: 'preload', file: relFile, message: 'Missing assistant-latin.woff2 crossorigin preload' });
+  }
+  if (!/rel="preload"[^>]+as="font"[^>]+libre-baskerville-latin\.woff2[^>]+crossorigin/i.test(html)) {
+    failures.push({ check: 'preload', file: relFile, message: 'Missing libre-baskerville-latin.woff2 crossorigin preload' });
+  }
+  if (/data-cart-trigger[^>]*aria-label=/i.test(html)) {
+    failures.push({ check: 'a11y-name', file: relFile, message: 'button.cart-btn should not override visible text with aria-label' });
+  }
+  if (/aria-label="Enlarge product photo"/i.test(html)) {
+    failures.push({ check: 'a11y-name', file: relFile, message: 'gallery__zoom-btn aria-label mismatches visible Zoom label' });
+  }
+  if (/<img\s+id="lightbox-img"[^>]*\bsrc=/i.test(html)) {
+    failures.push({ check: 'lcp-image', file: relFile, message: '#lightbox-img must defer src until opened' });
+  }
+  if (/class="gallery__thumb[^"]*"[^>]*>\s*<img\b/i.test(html)) {
+    failures.push({ check: 'lcp-image', file: relFile, message: 'Gallery thumb must wrap <img> inside responsive <picture>' });
+  }
+
+  // BlogPosting ISO 8601 date validation (#12)
+  const ldRe = /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
+  let ldMatch;
+  while ((ldMatch = ldRe.exec(html)) !== null) {
+    try {
+      const ld = JSON.parse(ldMatch[1]);
+      if (ld?.['@type'] === 'BlogPosting') {
+        for (const field of ['datePublished', 'dateModified']) {
+          if (typeof ld[field] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ld[field])) {
+            failures.push({ check: 'jsonld-date', file: relFile, field, value: ld[field] });
+          }
+        }
+      }
+    } catch (err) {
+      failures.push({ check: 'jsonld-parse', file: relFile, message: err.message });
+    }
+  }
+
+  const attrRe = /(src|href|srcset|imagesrcset)="([^"]+)"/g;
   let match;
   while ((match = attrRe.exec(html)) !== null) {
     const attrName = match[1];
     const candidates =
-      attrName === 'srcset'
+      attrName === 'srcset' || attrName === 'imagesrcset'
         ? match[2].split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean)
         : [match[2].trim()];
 
@@ -286,7 +331,7 @@ for (const file of htmlFiles) {
   }
 }
 
-// 4b. Verify CSS url(...) local references AND [hidden] override guard
+// 4b. Verify CSS url(...) local references, [hidden] guard, and rem-only font sizes (#18)
 const builtCssPath = path.join(docsDir, 'assets/dawn-storefront.css');
 const cssText = fs.readFileSync(builtCssPath, 'utf8');
 if (!/\[hidden\]\s*\{[^}]*display\s*:\s*none\s*!important/i.test(cssText)) {
@@ -294,6 +339,13 @@ if (!/\[hidden\]\s*\{[^}]*display\s*:\s*none\s*!important/i.test(cssText)) {
     check: 'css-hidden',
     file: 'docs/assets/dawn-storefront.css',
     message: 'Missing global [hidden] { display: none !important; } guard'
+  });
+}
+if (/font-size\s*:\s*\d+(?:\.\d+)?px/i.test(cssText)) {
+  failures.push({
+    check: 'css-rem',
+    file: 'docs/assets/dawn-storefront.css',
+    message: 'Found hardcoded px font-size in dawn-storefront.css (must use rem)'
   });
 }
 const cssUrlRe = /url\((['"]?)([^)'"]+)\1\)/g;
@@ -307,12 +359,90 @@ while ((cssMatch = cssUrlRe.exec(cssText)) !== null) {
   }
 }
 
-// 4c. Verify static JS asset references exist (search-index.json)
+// 4c. Verify static JS asset references and search normalization unit checks (#8)
 const builtJsPath = path.join(docsDir, 'assets/dawn-storefront.js');
 const jsText = fs.readFileSync(builtJsPath, 'utf8');
 for (const jsAsset of ['assets/search-index.json']) {
   if (jsText.includes(jsAsset) && !fs.existsSync(path.join(docsDir, jsAsset))) {
     failures.push({ check: 'js-asset', file: 'docs/assets/dawn-storefront.js', ref: jsAsset });
+  }
+}
+
+const searchFnMatch = jsText.match(
+  /function normalizeSearchQuery[\s\S]*?function matchesSearch\(item,\s*rawQuery\)\s*\{[\s\S]*?\n\}/
+);
+if (!searchFnMatch) {
+  failures.push({ check: 'search-unit', message: 'Could not extract matchesSearch from dawn-storefront.js' });
+} else if (fs.existsSync(searchIdx)) {
+  const searchItems = JSON.parse(fs.readFileSync(searchIdx, 'utf8'));
+  const sandbox = {};
+  vm.runInNewContext(`${searchFnMatch[0]}; this.matchesSearch = matchesSearch;`, sandbox);
+  const runSearch = (q) => searchItems.filter((it) => sandbox.matchesSearch(it, q)).map((it) => it.url);
+  for (const q of ['58 mm', '58mm']) {
+    const urls = runSearch(q);
+    for (const reqUrl of [
+      'products/no-mess-scalp-oiling-ritual-kit/',
+      'products/precision-scalp-oil-applicator-comb/',
+      'pages/how-it-works/',
+      'pages/faq/'
+    ]) {
+      if (!urls.includes(reqUrl)) {
+        failures.push({ check: 'search-unit', query: q, missing: reqUrl, got: urls });
+      }
+    }
+    if (urls.includes('products/gentle-22mm-satin-feel-hair-tie/')) {
+      failures.push({ check: 'search-unit', query: q, unexpected: 'products/gentle-22mm-satin-feel-hair-tie/' });
+    }
+  }
+  for (const [q, expectedUrl] of [
+    ['60 mm', 'products/precision-scalp-oil-applicator-comb/'],
+    ['60mm', 'products/precision-scalp-oil-applicator-comb/'],
+    ['22 mm', 'products/gentle-22mm-satin-feel-hair-tie/'],
+    ['22mm', 'products/gentle-22mm-satin-feel-hair-tie/'],
+    ['30 ml', 'products/precision-scalp-oil-applicator-comb/'],
+    ['30ml', 'products/precision-scalp-oil-applicator-comb/'],
+    ['castor oil', 'blogs/journal/lightweight-oils-vs-thick-castor-oil/']
+  ]) {
+    const urls = runSearch(q);
+    if (!urls.includes(expectedUrl)) {
+      failures.push({ check: 'search-unit', query: q, missing: expectedUrl, got: urls });
+    }
+  }
+}
+
+// 4d. Static SEO hygiene: robots.txt, sitemap.xml, and noindex on 404/search/cart (#10)
+const robotsPath = path.join(docsDir, 'robots.txt');
+const sitemapPath = path.join(docsDir, 'sitemap.xml');
+if (!fs.existsSync(robotsPath)) {
+  failures.push({ check: 'seo', file: 'docs/robots.txt', message: 'Missing robots.txt' });
+} else {
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+  if (!robotsTxt.includes(`Sitemap: ${site.origin}/sitemap.xml`)) {
+    failures.push({ check: 'seo', file: 'docs/robots.txt', message: 'robots.txt missing Sitemap directive' });
+  }
+}
+if (!fs.existsSync(sitemapPath)) {
+  failures.push({ check: 'seo', file: 'docs/sitemap.xml', message: 'Missing sitemap.xml' });
+} else {
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const locs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+  if (locs.length !== 18) {
+    failures.push({ check: 'seo', file: 'docs/sitemap.xml', message: `Expected 18 sitemap URLs, found ${locs.length}` });
+  }
+  for (const excluded of ['/404.html', '/search/', '/cart/']) {
+    if (locs.some((u) => u.endsWith(excluded))) {
+      failures.push({ check: 'seo', file: 'docs/sitemap.xml', message: `Utility route ${excluded} must not appear in sitemap.xml` });
+    }
+  }
+}
+for (const noindexFile of ['404.html', 'search/index.html', 'cart/index.html']) {
+  const fp = path.join(docsDir, noindexFile);
+  const content = fs.readFileSync(fp, 'utf8');
+  if (!/<meta\s+name="robots"\s+content="noindex">/i.test(content)) {
+    failures.push({ check: 'seo', file: `docs/${noindexFile}`, message: 'Missing <meta name="robots" content="noindex">' });
+  }
+  if (noindexFile === '404.html' && /<link\s+rel="canonical"/i.test(content)) {
+    failures.push({ check: 'seo', file: 'docs/404.html', message: '404.html must not emit self-canonical link' });
   }
 }
 

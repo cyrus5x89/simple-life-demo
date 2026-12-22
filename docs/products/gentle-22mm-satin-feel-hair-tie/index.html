@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="text-scale" content="scale">
     <meta name="theme-color" content="#2F3E39">
+    
     <link rel="canonical" href="https://cyrus5x89.github.io/simple-life-demo/products/gentle-22mm-satin-feel-hair-tie/">
     <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
     <title>Gentle 22 mm Satin-Feel Hair Tie | Simple Life</title>
@@ -15,7 +17,9 @@
     <meta property="og:url" content="https://cyrus5x89.github.io/simple-life-demo/products/gentle-22mm-satin-feel-hair-tie/">
     <meta property="og:image" content="https://cyrus5x89.github.io/simple-life-demo/assets/tie-hair-closeup.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" as="image" href="../../assets/tie-hair-closeup.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" imagesrcset="../../assets/tie-hair-closeup-240w.webp 240w, ../../assets/tie-hair-closeup-760w.webp 760w, ../../assets/tie-hair-closeup.webp 1000w" imagesizes="(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="font" href="../../assets/fonts/assistant-latin.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="../../assets/fonts/libre-baskerville-latin.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/dawn-storefront.css">
     <style>
       :root {
@@ -65,10 +69,11 @@
           <button type="button" class="icon-btn" command="show-modal" commandfor="search-dialog" data-dialog-open="search-dialog" aria-label="Search store">
             <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
-          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart (0 items)">
+          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer">
             <svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span class="cart-btn__label">Cart</span>
             <span class="cart-btn__count" data-cart-count>0</span>
+            <span class="sr-only" data-cart-unit> items</span>
           </button>
         </div>
       </div>
@@ -89,28 +94,28 @@
             <div class="gallery__stage">
               
                   <div data-gallery-slide="0">
-                    <picture><source srcset="../../assets/tie-hair-closeup.webp" type="image/webp"><img src="../../assets/tie-hair-closeup.jpg" alt="Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light" width="1000" height="1250" class="gallery__img" fetchpriority="high" decoding="async"></picture>
+                    <picture><source srcset="../../assets/tie-hair-closeup-240w.webp 240w, ../../assets/tie-hair-closeup-760w.webp 760w, ../../assets/tie-hair-closeup.webp 1000w" sizes="(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw" type="image/webp"><img src="../../assets/tie-hair-closeup.jpg" alt="Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light" width="1000" height="1250" class="gallery__img" fetchpriority="high" decoding="async" data-full-src="../../assets/tie-hair-closeup.webp"></picture>
                   </div>
                   <div data-gallery-slide="1" hidden>
-                    <picture><source srcset="../../assets/pdp-ritual-kit.webp" type="image/webp"><img src="../../assets/pdp-ritual-kit.jpg" alt="Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb" width="1000" height="1250" class="gallery__img" fetchpriority="low" loading="lazy" decoding="async"></picture>
+                    <picture><source srcset="../../assets/pdp-ritual-kit-240w.webp 240w, ../../assets/pdp-ritual-kit-760w.webp 760w, ../../assets/pdp-ritual-kit.webp 1000w" sizes="(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw" type="image/webp"><img src="../../assets/pdp-ritual-kit.jpg" alt="Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb" width="1000" height="1250" class="gallery__img" fetchpriority="low" loading="lazy" decoding="async" data-full-src="../../assets/pdp-ritual-kit.webp"></picture>
                   </div>
                   <div data-gallery-slide="2" hidden>
-                    <picture><source srcset="../../assets/about-ritual-table.webp" type="image/webp"><img src="../../assets/about-ritual-table.jpg" alt="Hair tie placed beside a waffle towel, wooden wide-tooth comb, amber bottle, and applicator comb" width="1200" height="900" class="gallery__img" fetchpriority="low" loading="lazy" decoding="async"></picture>
+                    <picture><source srcset="../../assets/about-ritual-table-240w.webp 240w, ../../assets/about-ritual-table-760w.webp 760w, ../../assets/about-ritual-table.webp 1200w" sizes="(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw" type="image/webp"><img src="../../assets/about-ritual-table.jpg" alt="Hair tie placed beside a waffle towel, wooden wide-tooth comb, amber bottle, and applicator comb" width="1200" height="900" class="gallery__img" fetchpriority="low" loading="lazy" decoding="async" data-full-src="../../assets/about-ritual-table.webp"></picture>
                   </div>
-              <button type="button" class="gallery__zoom-btn" data-lightbox-open aria-label="Enlarge product photo">
+              <button type="button" class="gallery__zoom-btn" data-lightbox-open aria-label="Zoom product photo">
                 <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom</span>
               </button>
             </div>
             <div class="gallery__thumbs" style="--thumb-count:3" role="group" aria-label="Product gallery views">
               
                   <button type="button" class="gallery__thumb is-active" data-gallery-thumb="0" aria-pressed="true" aria-label="Show photo 1 of 3: Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light">
-                    <img src="../../assets/tie-hair-closeup.jpg" alt="" width="120" height="150" loading="lazy">
+                    <picture><source srcset="../../assets/tie-hair-closeup-240w.webp" type="image/webp"><img src="../../assets/tie-hair-closeup.jpg" alt="" width="120" height="150" loading="lazy" decoding="async"></picture>
                   </button>
                   <button type="button" class="gallery__thumb" data-gallery-thumb="1" aria-pressed="false" aria-label="Show photo 2 of 3: Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb">
-                    <img src="../../assets/pdp-ritual-kit.jpg" alt="" width="120" height="150" loading="lazy">
+                    <picture><source srcset="../../assets/pdp-ritual-kit-240w.webp" type="image/webp"><img src="../../assets/pdp-ritual-kit.jpg" alt="" width="120" height="150" loading="lazy" decoding="async"></picture>
                   </button>
                   <button type="button" class="gallery__thumb" data-gallery-thumb="2" aria-pressed="false" aria-label="Show photo 3 of 3: Hair tie placed beside a waffle towel, wooden wide-tooth comb, amber bottle, and applicator comb">
-                    <img src="../../assets/about-ritual-table.jpg" alt="" width="120" height="90" loading="lazy">
+                    <picture><source srcset="../../assets/about-ritual-table-240w.webp" type="image/webp"><img src="../../assets/about-ritual-table.jpg" alt="" width="120" height="90" loading="lazy" decoding="async"></picture>
                   </button>
             </div>
           </div>
@@ -125,7 +130,7 @@
             <p class="pdp__summary">A generously sized blush-champagne ruched hair tie crafted for soft, relaxed holds while you oil your scalp, rest at home, or wind down for the night. Wide surface gathering avoids harsh elastic pinch.</p>
 
             <div class="form-field">
-              <span id="pdp-qty-label" style="font-size:14px;font-weight:600">Quantity</span>
+              <span id="pdp-qty-label" style="font-size:0.875rem;font-weight:600">Quantity</span>
               <div class="qty-picker" role="group" aria-labelledby="pdp-qty-label">
                 <button type="button" class="qty-btn" data-pdp-qty-dec aria-label="Decrease quantity">-</button>
                 <span class="qty-val" data-pdp-qty aria-live="polite" aria-atomic="true">1</span>
@@ -137,7 +142,7 @@
               Add to Cart &mdash; $27.95
             </button>
 
-            <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);display:inline-flex;align-items:center;gap:8px">
+            <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted);display:inline-flex;align-items:center;gap:8px">
               <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 17 16 17 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Tracked US shipping (4&ndash;8 business days + 1&ndash;3d processing) &middot; 30-day returns</span>
             </p>
 
@@ -182,9 +187,8 @@
         <div class="grid-cards">
           
     <article class="product-card card-col-2" data-product-card data-product-handle="no-mess-scalp-oiling-ritual-kit" data-type="Ritual Kit" data-stage="Complete Routine" data-price="4495" data-order="0">
-      <a href="../../products/no-mess-scalp-oiling-ritual-kit/" class="product-card__media" aria-label="View No-Mess Scalp Oiling Ritual Kit">
-        <picture><source srcset="../../assets/pdp-ritual-kit.webp" type="image/webp"><img src="../../assets/pdp-ritual-kit.jpg" alt="No-Mess Scalp Oiling Ritual Kit flatlay on a pale oak tray with the compact comb and blush 22 mm satin-feel hair tie" width="1000" height="1250" class="product-card__img" loading="lazy" decoding="async"></picture>
-        <picture><source srcset="../../assets/brand-hero-wide.webp" type="image/webp"><img src="../../assets/brand-hero-wide.jpg" alt="" width="1600" height="900" class="product-card__img product-card__img--alt" fetchpriority="low" loading="lazy" decoding="async"></picture>
+      <a href="../../products/no-mess-scalp-oiling-ritual-kit/" class="product-card__media" aria-label="View No-Mess Scalp Oiling Ritual Kit" data-hover-alt="../../assets/brand-hero-wide-760w.webp" data-hover-w="1600" data-hover-h="900">
+        <picture><source srcset="../../assets/pdp-ritual-kit-240w.webp 240w, ../../assets/pdp-ritual-kit-760w.webp 760w, ../../assets/pdp-ritual-kit.webp 1000w" sizes="(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw" type="image/webp"><img src="../../assets/pdp-ritual-kit.jpg" alt="No-Mess Scalp Oiling Ritual Kit flatlay on a pale oak tray with the compact comb and blush 22 mm satin-feel hair tie" width="1000" height="1250" class="product-card__img" loading="lazy" decoding="async"></picture>
       </a>
       <div class="product-card__body">
         <div class="product-card__meta">
@@ -202,15 +206,14 @@
           <span class="product-card__compare price-tabular">$57.90</span>
         </div>
         <div class="product-card__actions">
-          <button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="no-mess-scalp-oiling-ritual-kit" data-title="No-Mess Scalp Oiling Ritual Kit" data-price="4495" data-image="pdp-ritual-kit">Add to Cart</button>
-          <a href="../../products/no-mess-scalp-oiling-ritual-kit/" class="btn btn--secondary btn--full btn--sm">View Details</a>
+          <button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="no-mess-scalp-oiling-ritual-kit" data-title="No-Mess Scalp Oiling Ritual Kit" data-price="4495" data-image="pdp-ritual-kit" aria-label="Add to Cart: No-Mess Scalp Oiling Ritual Kit">Add to Cart</button>
+          <a href="../../products/no-mess-scalp-oiling-ritual-kit/" class="btn btn--secondary btn--full btn--sm" aria-label="View Details: No-Mess Scalp Oiling Ritual Kit">View Details</a>
         </div>
       </div>
     </article>
     <article class="product-card card-col-2" data-product-card data-product-handle="precision-scalp-oil-applicator-comb" data-type="Applicator Comb" data-stage="Pre-Wash Apply" data-price="2995" data-order="1">
-      <a href="../../products/precision-scalp-oil-applicator-comb/" class="product-card__media" aria-label="View Precision Scalp Oil Applicator Comb">
-        <picture><source srcset="../../assets/pdp-hand-hold.webp" type="image/webp"><img src="../../assets/pdp-hand-hold.jpg" alt="52-year-old woman holding the compact 58 mm champagne-gold applicator comb and gliding it along a clean hair part" width="1000" height="1250" class="product-card__img" loading="lazy" decoding="async"></picture>
-        <picture><source srcset="../../assets/pdp-teeth-closeup.webp" type="image/webp"><img src="../../assets/pdp-teeth-closeup.jpg" alt="" width="1000" height="1250" class="product-card__img product-card__img--alt" fetchpriority="low" loading="lazy" decoding="async"></picture>
+      <a href="../../products/precision-scalp-oil-applicator-comb/" class="product-card__media" aria-label="View Precision Scalp Oil Applicator Comb" data-hover-alt="../../assets/pdp-teeth-closeup-760w.webp" data-hover-w="1000" data-hover-h="1250">
+        <picture><source srcset="../../assets/pdp-hand-hold-240w.webp 240w, ../../assets/pdp-hand-hold-760w.webp 760w, ../../assets/pdp-hand-hold.webp 1000w" sizes="(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw" type="image/webp"><img src="../../assets/pdp-hand-hold.jpg" alt="52-year-old woman holding the compact 58 mm champagne-gold applicator comb and gliding it along a clean hair part" width="1000" height="1250" class="product-card__img" loading="lazy" decoding="async"></picture>
       </a>
       <div class="product-card__body">
         <div class="product-card__meta">
@@ -228,8 +231,8 @@
           
         </div>
         <div class="product-card__actions">
-          <button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="precision-scalp-oil-applicator-comb" data-title="Precision Scalp Oil Applicator Comb" data-price="2995" data-image="pdp-hand-hold">Add to Cart</button>
-          <a href="../../products/precision-scalp-oil-applicator-comb/" class="btn btn--secondary btn--full btn--sm">View Details</a>
+          <button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="precision-scalp-oil-applicator-comb" data-title="Precision Scalp Oil Applicator Comb" data-price="2995" data-image="pdp-hand-hold" aria-label="Add to Cart: Precision Scalp Oil Applicator Comb">Add to Cart</button>
+          <a href="../../products/precision-scalp-oil-applicator-comb/" class="btn btn--secondary btn--full btn--sm" aria-label="View Details: Precision Scalp Oil Applicator Comb">View Details</a>
         </div>
       </div>
     </article>
@@ -242,7 +245,7 @@
         <span class="sticky-atc__title">22 mm Satin-Feel Hair Tie</span>
         <span class="sticky-atc__price price-tabular">$27.95</span>
       </div>
-      <button type="button" class="btn btn--primary btn--sm" data-add-product data-sticky-atc-btn data-handle="gentle-22mm-satin-feel-hair-tie" data-title="Gentle 22 mm Satin-Feel Hair Tie" data-price="2795" data-image="tie-hair-closeup">Add to Cart</button>
+      <button type="button" class="btn btn--primary btn--sm" data-add-product data-sticky-atc-btn data-handle="gentle-22mm-satin-feel-hair-tie" data-title="Gentle 22 mm Satin-Feel Hair Tie" data-price="2795" data-image="tie-hair-closeup" aria-label="Add to Cart: Gentle 22 mm Satin-Feel Hair Tie">Add to Cart</button>
     </div>
 
     <dialog id="lightbox-dialog" class="lightbox-modal" closedby="any" aria-labelledby="lightbox-title">
@@ -250,10 +253,10 @@
         <h2 id="lightbox-title" class="drawer__title">22 mm Satin-Feel Hair Tie (1 of 3)</h2>
         <button type="button" class="icon-btn" command="close" commandfor="lightbox-dialog" data-dialog-close="lightbox-dialog" aria-label="Close zoom view"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <img id="lightbox-img" class="lightbox-modal__img" src="../../assets/tie-hair-closeup.jpg" alt="Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light">
+      <img id="lightbox-img" class="lightbox-modal__img" alt="">
       <div class="lightbox-modal__footer">
         <button type="button" class="btn btn--secondary btn--sm" data-lightbox-prev aria-label="Previous product photo">Previous</button>
-        <span class="text-muted" style="font-size:14px;line-height:20px" data-lightbox-counter aria-live="polite">1 / 3</span>
+        <span class="text-muted" style="font-size:0.875rem;line-height:1.4286" data-lightbox-counter aria-live="polite">1 / 3</span>
         <button type="button" class="btn btn--secondary btn--sm" data-lightbox-next aria-label="Next product photo">Next</button>
       </div>
     </dialog>
@@ -266,10 +269,10 @@
             <span class="site-logo__mark" aria-hidden="true">SL</span>
             <span class="site-logo__text">Simple Life LLC</span>
           </a>
-          <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
+          <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
             A calmer pre-wash ritual for scalp, hair, and real mornings. Thoughtful, non-medical tools for fine, mature, and sensitive hair routines.
           </p>
-          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:support@simplelife-demo.example">support@simplelife-demo.example</a> <span class="text-muted">(preview placeholder inbox)</span></p>
+          <p style="font-size:0.875rem;line-height:1.4286">Email: <a href="mailto:support@simplelife-demo.example">support@simplelife-demo.example</a> <span class="text-muted">(preview placeholder inbox)</span></p>
         </div>
 
         <div class="site-footer__col">
@@ -352,6 +355,7 @@
         <h2 id="cart-drawer-title" class="drawer__title">Your Cart</h2>
         <button type="button" class="icon-btn" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer" aria-label="Close cart"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
+      <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-cart-drawer-status></p>
       <div class="drawer__body">
         <div data-kit-savings-notice class="callout-note" hidden>
           <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -363,14 +367,14 @@
       </div>
       <div class="drawer__footer" data-cart-drawer-footer hidden>
         <div class="form-field">
-          <label for="drawer-order-note" style="font-size:14px;line-height:20px">Order note (optional)</label>
-          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+          <label for="drawer-order-note" style="font-size:0.875rem;line-height:1.4286">Order note (optional)</label>
+          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" maxlength="500" placeholder="Gift note or delivery question..." data-cart-note></textarea>
         </div>
         <div class="row-between">
           <span>Subtotal</span>
           <strong class="price-tabular" data-cart-drawer-subtotal>$0.00</strong>
         </div>
-        <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted)">Tracked US Shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery.</p>
+        <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted)">Tracked US Shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery.</p>
         <button type="button" class="btn btn--primary btn--full" data-open-checkout>Proceed to Demo Checkout</button>
         <a href="../../cart/" class="btn btn--secondary btn--full">View Full Cart Page</a>
       </div>
@@ -388,8 +392,8 @@
         </div>
         <div data-checkout-summary class="form-stack"></div>
         <div style="border-top:1px solid var(--color-border);padding-top:16px" class="form-stack">
-          <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Estimated US Delivery</span><span>4&ndash;8 business days (+1&ndash;3d processing)</span></div>
-          <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
+          <div class="row-between" style="font-size:0.875rem;color:var(--color-ink-muted)"><span>Estimated US Delivery</span><span>4&ndash;8 business days (+1&ndash;3d processing)</span></div>
+          <div class="row-between" style="font-size:0.875rem;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
           <div class="row-between"><strong>Total (before tax)</strong><strong class="price-tabular" data-checkout-total>$0.00</strong></div>
         </div>
         <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Demo Cart</button>
@@ -397,7 +401,7 @@
       </div>
     </dialog>
 
-    <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="toast" data-toast popover="manual" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <script src="../../assets/dawn-storefront.js" defer></script>
   </body>
 </html>

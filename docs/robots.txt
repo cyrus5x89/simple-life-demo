@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cyrus5x89.github.io/simple-life-demo/sitemap.xml

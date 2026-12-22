@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,9 @@ const root = path.resolve(__dirname, '..');
 const themeDir = path.join(root, 'theme');
 const outDir = path.join(root, 'docs');
 const previewAssetsDir = path.join(__dirname, 'preview-assets');
+const responsiveCacheDir = path.join(previewAssetsDir, 'responsive');
+const RESPONSIVE_WIDTHS = [240, 760];
+const INDEXABLE_URLS = [];
 
 // Read real Dawn v16.2.0 config to ensure static build mirrors the Shopify Theme Editor source
 const dawnSettings = JSON.parse(fs.readFileSync(path.join(themeDir, 'config/settings_data.json'), 'utf8')).current;
@@ -74,31 +78,63 @@ const icons = {
   battery: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`,
   truck: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 17 16 17 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
   info: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
-  zoom: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`
+  zoom: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
+  chevronDown: () => `<svg class="select-wrap__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`
 };
 
-function picture(key, alt, { w, h, cls = '', lcp = false, hiddenSlide = false } = {}, p) {
+function responsiveSrcset(key, p) {
+  const [dimW] = IMAGE_DIMS[key] || [1200, 900];
+  return `${p}assets/${key}-240w.webp 240w, ${p}assets/${key}-760w.webp 760w, ${p}assets/${key}.webp ${dimW}w`;
+}
+
+function picture(
+  key,
+  alt,
+  {
+    w,
+    h,
+    cls = '',
+    lcp = false,
+    eager = false,
+    hiddenSlide = false,
+    sizes = '(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw',
+    fullSrcAttr = false
+  } = {},
+  p
+) {
   const [dimW, dimH] = IMAGE_DIMS[key] || [1200, 900];
   const width = w ?? dimW;
   const height = h ?? dimH;
   const attrs = lcp
     ? 'fetchpriority="high" decoding="async"'
-    : hiddenSlide
-      ? 'fetchpriority="low" loading="lazy" decoding="async"'
-      : 'loading="lazy" decoding="async"';
-  return `<picture><source srcset="${p}assets/${key}.webp" type="image/webp"><img src="${p}assets/${key}.jpg" alt="${esc(alt)}" width="${width}" height="${height}" class="${cls}" ${attrs}></picture>`;
+    : eager
+      ? 'decoding="async"'
+      : hiddenSlide
+        ? 'fetchpriority="low" loading="lazy" decoding="async"'
+        : 'loading="lazy" decoding="async"';
+  const fullAttr = fullSrcAttr ? ` data-full-src="${p}assets/${key}.webp"` : '';
+  return `<picture><source srcset="${responsiveSrcset(key, p)}" sizes="${sizes}" type="image/webp"><img src="${p}assets/${key}.jpg" alt="${esc(alt)}" width="${width}" height="${height}" class="${cls}" ${attrs}${fullAttr}></picture>`;
 }
 
-function productCard(prod, order, p, { showQuickAdd = true, headingTag = 'h3', lcp = false, colClass = 'card-col-3' } = {}) {
+function productCard(
+  prod,
+  order,
+  p,
+  { showQuickAdd = true, headingTag = 'h3', lcp = false, eager = false, colClass = 'card-col-3' } = {}
+) {
   const compareHtml = prod.compare_display
     ? `<span class="product-card__compare price-tabular">${prod.compare_display}</span>`
     : '';
   const badgeHtml = prod.savings_display ? `<span class="tag-plain">${esc(prod.savings_display)}</span>` : '';
+  const cardSizes =
+    colClass === 'card-col-2'
+      ? '(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw'
+      : '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw';
+  const [secW, secH] = IMAGE_DIMS[prod.secondary_image] || [1000, 1250];
   return `
     <article class="product-card ${colClass}" data-product-card data-product-handle="${esc(prod.handle)}" data-type="${esc(prod.type)}" data-stage="${esc(prod.ritual_stage)}" data-price="${prod.price}" data-order="${order}">
-      <a href="${p}products/${prod.handle}/" class="product-card__media" aria-label="View ${esc(prod.title)}">
-        ${picture(prod.primary_image, prod.gallery[0].alt, { cls: 'product-card__img', lcp }, p)}
-        ${picture(prod.secondary_image, '', { cls: 'product-card__img product-card__img--alt', hiddenSlide: true }, p)}
+      <a href="${p}products/${prod.handle}/" class="product-card__media" aria-label="View ${esc(prod.title)}" data-hover-alt="${p}assets/${prod.secondary_image}-760w.webp" data-hover-w="${secW}" data-hover-h="${secH}">
+        ${picture(prod.primary_image, prod.gallery[0].alt, { cls: 'product-card__img', lcp, eager, sizes: cardSizes }, p)}
       </a>
       <div class="product-card__body">
         <div class="product-card__meta">
@@ -118,20 +154,24 @@ function productCard(prod, order, p, { showQuickAdd = true, headingTag = 'h3', l
         <div class="product-card__actions">
           ${
             showQuickAdd
-              ? `<button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}">Add to Cart</button>`
+              ? `<button type="button" class="btn btn--primary btn--full btn--sm" data-add-product data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}" aria-label="Add to Cart: ${esc(prod.title)}">Add to Cart</button>`
               : ''
           }
-          <a href="${p}products/${prod.handle}/" class="btn btn--secondary btn--full btn--sm">View Details</a>
+          <a href="${p}products/${prod.handle}/" class="btn btn--secondary btn--full btn--sm" aria-label="View Details: ${esc(prod.title)}">View Details</a>
         </div>
       </div>
     </article>`;
 }
 
-function blogCard(article, p, { headingTag = 'h3', colClass = 'card-col-3', lcp = false } = {}) {
+function blogCard(article, p, { headingTag = 'h3', colClass = 'card-col-3', lcp = false, eager = false } = {}) {
+  const cardSizes =
+    colClass === 'card-col-2'
+      ? '(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw'
+      : '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw';
   return `
     <article class="blog-card ${colClass}" data-article-card data-topic="${esc(article.topic)}">
       <a href="${p}blogs/journal/${article.slug}/" class="blog-card__media">
-        ${picture(article.image, article.image_alt, { cls: `blog-card__img${article.image === 'pdp-hand-hold' ? ' img-pos-top' : ''}`, lcp }, p)}
+        ${picture(article.image, article.image_alt, { cls: `blog-card__img${article.image === 'pdp-hand-hold' ? ' img-pos-top' : ''}`, lcp, eager, sizes: cardSizes }, p)}
       </a>
       <div class="blog-card__body">
         <p class="product-card__meta"><span>${esc(article.topic)}</span><span>${esc(article.read_time)}</span></p>
@@ -155,9 +195,13 @@ function layout({
   ogType = 'website',
   ogImage = 'og-share.jpg',
   bodyClass = '',
-  breadcrumbs = null
+  breadcrumbs = null,
+  noindex = false
 }) {
   const p = rootPrefix ?? (depth === 0 ? './' : '../'.repeat(depth));
+  if (!noindex && canonicalPath) {
+    INDEXABLE_URLS.push(`${site.origin}${canonicalPath}`);
+  }
   const scheme1 = dawnSettings.color_schemes['scheme-1'].settings;
   const scheme2 = dawnSettings.color_schemes['scheme-2'].settings;
   const scheme3 = dawnSettings.color_schemes['scheme-3'].settings;
@@ -175,13 +219,25 @@ function layout({
     email: site.support_email
   });
 
+  const lcpPreloadTag = (() => {
+    if (!lcpPreload) return '';
+    const key = typeof lcpPreload === 'string' ? lcpPreload : lcpPreload.key;
+    const sizes =
+      typeof lcpPreload === 'string'
+        ? '(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw'
+        : lcpPreload.sizes;
+    return `<link rel="preload" as="image" imagesrcset="${responsiveSrcset(key, p)}" imagesizes="${sizes}" type="image/webp" fetchpriority="high">`;
+  })();
+
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="text-scale" content="scale">
     <meta name="theme-color" content="${scheme3.background}">
-    <link rel="canonical" href="${site.origin}${canonicalPath}">
+    ${noindex ? '<meta name="robots" content="noindex">' : ''}
+    ${canonicalPath ? `<link rel="canonical" href="${site.origin}${canonicalPath}">` : ''}
     <link rel="icon" type="image/svg+xml" href="${p}assets/favicon.svg">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
@@ -189,10 +245,12 @@ function layout({
     <meta property="og:site_name" content="${esc(site.legal_name)}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
-    <meta property="og:url" content="${site.origin}${canonicalPath}">
+    ${canonicalPath ? `<meta property="og:url" content="${site.origin}${canonicalPath}">` : ''}
     <meta property="og:image" content="${site.origin}/assets/${esc(ogImage)}">
     <meta name="twitter:card" content="summary_large_image">
-    ${lcpPreload ? `<link rel="preload" as="image" href="${p}assets/${lcpPreload}.webp" type="image/webp" fetchpriority="high">` : ''}
+    ${lcpPreloadTag}
+    <link rel="preload" as="font" href="${p}assets/fonts/assistant-latin.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="${p}assets/fonts/libre-baskerville-latin.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${p}assets/dawn-storefront.css">
     <style>
       :root {
@@ -242,10 +300,11 @@ function layout({
           <button type="button" class="icon-btn" command="show-modal" commandfor="search-dialog" data-dialog-open="search-dialog" aria-label="Search store">
             ${icons.search(20)}
           </button>
-          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart (0 items)">
+          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer">
             ${icons.bag(24)}
             <span class="cart-btn__label">Cart</span>
             <span class="cart-btn__count" data-cart-count>0</span>
+            <span class="sr-only" data-cart-unit> items</span>
           </button>
         </div>
       </div>
@@ -262,10 +321,10 @@ function layout({
             <span class="site-logo__mark" aria-hidden="true">SL</span>
             <span class="site-logo__text">${esc(site.legal_name)}</span>
           </a>
-          <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
+          <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
             ${esc(site.tagline)} Thoughtful, non-medical tools for fine, mature, and sensitive hair routines.
           </p>
-          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:${site.support_email}">${site.support_email}</a> <span class="text-muted">(preview placeholder inbox)</span></p>
+          <p style="font-size:0.875rem;line-height:1.4286">Email: <a href="mailto:${site.support_email}">${site.support_email}</a> <span class="text-muted">(preview placeholder inbox)</span></p>
         </div>
 
         <div class="site-footer__col">
@@ -348,6 +407,7 @@ function layout({
         <h2 id="cart-drawer-title" class="drawer__title">Your Cart</h2>
         <button type="button" class="icon-btn" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer" aria-label="Close cart">${icons.x(24)}</button>
       </div>
+      <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-cart-drawer-status></p>
       <div class="drawer__body">
         <div data-kit-savings-notice class="callout-note" hidden>
           ${icons.info(20)}
@@ -359,14 +419,14 @@ function layout({
       </div>
       <div class="drawer__footer" data-cart-drawer-footer hidden>
         <div class="form-field">
-          <label for="drawer-order-note" style="font-size:14px;line-height:20px">Order note (optional)</label>
-          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+          <label for="drawer-order-note" style="font-size:0.875rem;line-height:1.4286">Order note (optional)</label>
+          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" maxlength="500" placeholder="Gift note or delivery question..." data-cart-note></textarea>
         </div>
         <div class="row-between">
           <span>Subtotal</span>
           <strong class="price-tabular" data-cart-drawer-subtotal>$0.00</strong>
         </div>
-        <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted)">Tracked US Shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery.</p>
+        <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted)">Tracked US Shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery.</p>
         <button type="button" class="btn btn--primary btn--full" data-open-checkout>Proceed to Demo Checkout</button>
         <a href="${p}cart/" class="btn btn--secondary btn--full">View Full Cart Page</a>
       </div>
@@ -384,8 +444,8 @@ function layout({
         </div>
         <div data-checkout-summary class="form-stack"></div>
         <div style="border-top:1px solid var(--color-border);padding-top:16px" class="form-stack">
-          <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Estimated US Delivery</span><span>4&ndash;8 business days (+1&ndash;3d processing)</span></div>
-          <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
+          <div class="row-between" style="font-size:0.875rem;color:var(--color-ink-muted)"><span>Estimated US Delivery</span><span>4&ndash;8 business days (+1&ndash;3d processing)</span></div>
+          <div class="row-between" style="font-size:0.875rem;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
           <div class="row-between"><strong>Total (before tax)</strong><strong class="price-tabular" data-checkout-total>$0.00</strong></div>
         </div>
         <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Demo Cart</button>
@@ -393,7 +453,7 @@ function layout({
       </div>
     </dialog>
 
-    <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="toast" data-toast popover="manual" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <script src="${p}assets/dawn-storefront.js" defer></script>
   </body>
 </html>`;
@@ -410,7 +470,7 @@ function renderHome() {
   const body = `
     <section class="banner">
       <div class="banner__media">
-        ${picture('brand-hero-wide', 'Calm morning limestone bathroom counter with the compact 58 mm scalp oil applicator comb, amber oil bottle, and oatmeal waffle towel', { w: 1600, h: 900, cls: 'banner__img', lcp: true }, p)}
+        ${picture('brand-hero-wide', 'Calm morning limestone bathroom counter with the compact 58 mm scalp oil applicator comb, amber oil bottle, and oatmeal waffle towel', { w: 1600, h: 900, cls: 'banner__img', lcp: true, sizes: '100vw' }, p)}
         <div class="banner__overlay" aria-hidden="true"></div>
       </div>
       <div class="container banner__wrap">
@@ -470,7 +530,7 @@ function renderHome() {
         </div>
         <div class="grid-cards">
           <article class="info-card card-col-3">
-            <div class="info-card__media">${picture('step-refill', 'Hands preparing lightweight oil in a glass dropper beside the closed 58 mm applicator comb', { w: 1200, h: 900, cls: 'info-card__img' }, p)}</div>
+            <div class="info-card__media">${picture('step-refill', 'Hands preparing lightweight oil in a glass dropper beside the closed 58 mm applicator comb', { w: 1200, h: 900, cls: 'info-card__img', sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' }, p)}</div>
             <div class="info-card__body">
               <p class="eyebrow" style="margin-bottom:0">Step 1</p>
               <h3 class="info-card__title">Prepare and fill</h3>
@@ -478,7 +538,7 @@ function renderHome() {
             </div>
           </article>
           <article class="info-card card-col-3">
-            <div class="info-card__media">${picture('hero-vanity', 'Compact champagne-gold scalp oil applicator comb resting cleanly on a sunlit bathroom vanity', { w: 1200, h: 900, cls: 'info-card__img' }, p)}</div>
+            <div class="info-card__media">${picture('hero-vanity', 'Compact champagne-gold scalp oil applicator comb resting cleanly on a sunlit bathroom vanity', { w: 1200, h: 900, cls: 'info-card__img', sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' }, p)}</div>
             <div class="info-card__body">
               <p class="eyebrow" style="margin-bottom:0">Step 2</p>
               <h3 class="info-card__title">Glide four part lines</h3>
@@ -486,7 +546,7 @@ function renderHome() {
             </div>
           </article>
           <article class="info-card card-col-3">
-            <div class="info-card__media">${picture('step-rinse', 'Hands rinsing the compact applicator comb under warm tap water over a ceramic sink', { w: 1200, h: 900, cls: 'info-card__img' }, p)}</div>
+            <div class="info-card__media">${picture('step-rinse', 'Hands rinsing the compact applicator comb under warm tap water over a ceramic sink', { w: 1200, h: 900, cls: 'info-card__img', sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' }, p)}</div>
             <div class="info-card__body">
               <p class="eyebrow" style="margin-bottom:0">Step 3</p>
               <h3 class="info-card__title">Wash, blot &amp; dry softly</h3>
@@ -499,7 +559,7 @@ function renderHome() {
 
     <section class="section scheme-canvas">
       <div class="container split">
-        <div class="split__media">${picture('journal-towel-dry', 'Woman blotting damp fine hair softly with an oatmeal waffle towel near morning window light', { w: 1200, h: 900, cls: 'split__img' }, p)}</div>
+        <div class="split__media">${picture('journal-towel-dry', 'Woman blotting damp fine hair softly with an oatmeal waffle towel near morning window light', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Gentle Drying &amp; After-Care</p>
           <h2 class="h2">What happens after oiling matters just as much.</h2>
@@ -511,7 +571,7 @@ function renderHome() {
 
     <section class="section scheme-surface" style="border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)">
       <div class="container split split--reverse">
-        <div class="split__media">${picture('pdp-teeth-closeup', 'Close-up of the compact 58 mm applicator comb showing 15 chrome roller tips and 6 black soft teeth', { w: 1000, h: 1250, cls: 'split__img' }, p)}</div>
+        <div class="split__media">${picture('pdp-teeth-closeup', 'Close-up of the compact 58 mm applicator comb showing 15 chrome roller tips and 6 black soft teeth', { w: 1000, h: 1250, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Honest Scale &amp; Construction</p>
           <h2 class="h2">Compact by design—never bulky in your hand.</h2>
@@ -529,7 +589,7 @@ function renderHome() {
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Full calm hair care table with waffle towel, wide-tooth wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Full calm hair care table with waffle towel, wide-tooth wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Complete Value</p>
           <h2 class="h2">The Complete Ritual Kit</h2>
@@ -592,7 +652,7 @@ function renderHome() {
       description: 'Thoughtful, battery-free scalp oil applicator comb, gentle 22 mm satin-feel hair tie, and practical pre-wash care guides from Simple Life LLC.',
       canonicalPath: '/',
       bodyHtml: body,
-      lcpPreload: 'brand-hero-wide'
+      lcpPreload: { key: 'brand-hero-wide', sizes: '100vw' }
     })
   );
 }
@@ -615,7 +675,7 @@ function renderCollectionsList() {
             </div>
           </article>
           <article class="info-card card-col-2">
-            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'Kits and gentle accessories flatlay on pale oak tray', { cls: 'info-card__img', lcp: true }, p)}</a>
+            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'Kits and gentle accessories flatlay on pale oak tray', { cls: 'info-card__img', eager: true }, p)}</a>
             <div class="info-card__body">
               <h2 class="info-card__title"><a href="${p}products/no-mess-scalp-oiling-ritual-kit/">The Complete Ritual Kit</a></h2>
               <p class="info-card__desc">Pair both essentials together for $44.95 ($57.90 combined value&mdash;save $12.95).</p>
@@ -633,7 +693,7 @@ function renderCollectionsList() {
       description: 'Browse Simple Life LLC hair and scalp ritual collections.',
       canonicalPath: '/collections/',
       bodyHtml: body,
-      lcpPreload: 'brand-hero-wide',
+      lcpPreload: { key: 'brand-hero-wide', sizes: '(min-width: 990px) 564px, (min-width: 750px) 46vw, 94vw' },
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Collections', path: '/collections/' }
@@ -662,23 +722,26 @@ function renderCollectionAll() {
           <div class="facets__right">
             <span data-collection-count aria-live="polite">3 products</span>
             <label for="sort-select" class="text-muted">Sort:</label>
-            <select id="sort-select" class="select-input" data-sort-select>
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
+            <span class="select-wrap">
+              <select id="sort-select" class="select-input" data-sort-select>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+              ${icons.chevronDown()}
+            </span>
           </div>
         </div>
 
         <div class="grid-cards" data-collection-grid>
-          ${products.map((prod, i) => productCard(prod, i, p, { headingTag: 'h2', lcp: i < 3 })).join('')}
+          ${products.map((prod, i) => productCard(prod, i, p, { headingTag: 'h2', lcp: i === 0, eager: i > 0 && i < 3 })).join('')}
         </div>
       </div>
     </section>
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Everyday calm hair care tools arranged on raw oatmeal linen cloth', { cls: 'split__img' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Everyday calm hair care tools arranged on raw oatmeal linen cloth', { cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Not Sure Where to Start?</p>
           <h2 class="h2">See the full 5-step pre-wash &amp; gentle drying guide.</h2>
@@ -697,7 +760,7 @@ function renderCollectionAll() {
       canonicalPath: '/collections/all/',
       bodyHtml: body,
       activeNav: 'shop',
-      lcpPreload: products[0].primary_image,
+      lcpPreload: { key: products[0].primary_image, sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' },
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Collections', path: '/collections/' },
@@ -711,7 +774,7 @@ function renderPdp(prod) {
   const p = '../../';
   const related = prod.related.map((h) => products.find((item) => item.handle === h)).filter(Boolean);
   const compareHtml = prod.compare_display
-    ? `<span class="product-card__compare price-tabular" style="font-size:16px">${prod.compare_display}</span><span class="tag-plain">${esc(prod.savings_display)}</span>`
+    ? `<span class="product-card__compare price-tabular" style="font-size:1rem">${prod.compare_display}</span><span class="tag-plain">${esc(prod.savings_display)}</span>`
     : '';
 
   const upgradeHtml =
@@ -778,11 +841,11 @@ function renderPdp(prod) {
                 .map(
                   (g, i) => `
                   <div data-gallery-slide="${i}"${i === 0 ? '' : ' hidden'}>
-                    ${picture(g.key, g.alt, { cls: 'gallery__img', lcp: i === 0, hiddenSlide: i > 0 }, p)}
+                    ${picture(g.key, g.alt, { cls: 'gallery__img', lcp: i === 0, hiddenSlide: i > 0, sizes: '(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw', fullSrcAttr: true }, p)}
                   </div>`
                 )
                 .join('')}
-              <button type="button" class="gallery__zoom-btn" data-lightbox-open aria-label="Enlarge product photo">
+              <button type="button" class="gallery__zoom-btn" data-lightbox-open aria-label="Zoom product photo">
                 ${icons.zoom(20)}<span>Zoom</span>
               </button>
             </div>
@@ -793,7 +856,7 @@ function renderPdp(prod) {
                   const thumbH = Math.round((120 * th) / tw);
                   return `
                   <button type="button" class="gallery__thumb${i === 0 ? ' is-active' : ''}" data-gallery-thumb="${i}" aria-pressed="${i === 0}" aria-label="Show photo ${i + 1} of ${prod.gallery.length}: ${esc(g.alt)}">
-                    <img src="${p}assets/${g.key}.jpg" alt="" width="120" height="${thumbH}" loading="lazy">
+                    <picture><source srcset="${p}assets/${g.key}-240w.webp" type="image/webp"><img src="${p}assets/${g.key}.jpg" alt="" width="120" height="${thumbH}" loading="lazy" decoding="async"></picture>
                   </button>`;
                 })
                 .join('')}
@@ -810,7 +873,7 @@ function renderPdp(prod) {
             <p class="pdp__summary">${esc(prod.summary)}</p>
 
             <div class="form-field">
-              <span id="pdp-qty-label" style="font-size:14px;font-weight:600">Quantity</span>
+              <span id="pdp-qty-label" style="font-size:0.875rem;font-weight:600">Quantity</span>
               <div class="qty-picker" role="group" aria-labelledby="pdp-qty-label">
                 <button type="button" class="qty-btn" data-pdp-qty-dec aria-label="Decrease quantity">-</button>
                 <span class="qty-val" data-pdp-qty aria-live="polite" aria-atomic="true">1</span>
@@ -822,7 +885,7 @@ function renderPdp(prod) {
               Add to Cart &mdash; ${prod.price_display}
             </button>
 
-            <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);display:inline-flex;align-items:center;gap:8px">
+            <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted);display:inline-flex;align-items:center;gap:8px">
               ${icons.truck(20)}<span>Tracked US shipping (4&ndash;8 business days + 1&ndash;3d processing) &middot; 30-day returns</span>
             </p>
 
@@ -875,7 +938,7 @@ function renderPdp(prod) {
         <span class="sticky-atc__title">${esc(prod.short_title)}</span>
         <span class="sticky-atc__price price-tabular">${prod.price_display}</span>
       </div>
-      <button type="button" class="btn btn--primary btn--sm" data-add-product data-sticky-atc-btn data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}">Add to Cart</button>
+      <button type="button" class="btn btn--primary btn--sm" data-add-product data-sticky-atc-btn data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}" aria-label="Add to Cart: ${esc(prod.title)}">Add to Cart</button>
     </div>
 
     <dialog id="lightbox-dialog" class="lightbox-modal" closedby="any" aria-labelledby="lightbox-title">
@@ -883,10 +946,10 @@ function renderPdp(prod) {
         <h2 id="lightbox-title" class="drawer__title">${esc(prod.short_title)} (1 of ${prod.gallery.length})</h2>
         <button type="button" class="icon-btn" command="close" commandfor="lightbox-dialog" data-dialog-close="lightbox-dialog" aria-label="Close zoom view">${icons.x(24)}</button>
       </div>
-      <img id="lightbox-img" class="lightbox-modal__img" src="${p}assets/${prod.primary_image}.jpg" alt="${esc(prod.gallery[0].alt)}">
+      <img id="lightbox-img" class="lightbox-modal__img" alt="">
       <div class="lightbox-modal__footer">
         <button type="button" class="btn btn--secondary btn--sm" data-lightbox-prev aria-label="Previous product photo">Previous</button>
-        <span class="text-muted" style="font-size:14px;line-height:20px" data-lightbox-counter aria-live="polite">1 / ${prod.gallery.length}</span>
+        <span class="text-muted" style="font-size:0.875rem;line-height:1.4286" data-lightbox-counter aria-live="polite">1 / ${prod.gallery.length}</span>
         <button type="button" class="btn btn--secondary btn--sm" data-lightbox-next aria-label="Next product photo">Next</button>
       </div>
     </dialog>`;
@@ -899,7 +962,7 @@ function renderPdp(prod) {
       description: prod.card_summary,
       canonicalPath: `/products/${prod.handle}/`,
       bodyHtml: body,
-      lcpPreload: prod.primary_image,
+      lcpPreload: { key: prod.primary_image, sizes: '(min-width: 1024px) 552px, (min-width: 750px) 46vw, 94vw' },
       extraJsonLd: jsonLd,
       ogType: 'product',
       ogImage: `${prod.primary_image}.jpg`,
@@ -937,10 +1000,10 @@ function renderCartPage() {
           <aside class="cart-layout__summary" aria-label="Order summary">
             <h2 class="h3">Order Summary</h2>
             <div class="row-between"><span>Subtotal</span><strong class="price-tabular" data-cart-page-subtotal>$0.00</strong></div>
-            <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted)">Tracked US shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery. 30-day returns on clean, dry, empty, unused items.</p>
+            <p style="font-size:0.875rem;line-height:1.4286;color:var(--color-ink-muted)">Tracked US shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery. 30-day returns on clean, dry, empty, unused items.</p>
             <div class="form-field">
               <label for="cart-order-note">Order note (optional)</label>
-              <textarea id="cart-order-note" name="note" class="textarea-input" rows="3" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+              <textarea id="cart-order-note" name="note" class="textarea-input" rows="3" maxlength="500" placeholder="Gift note or delivery question..." data-cart-note></textarea>
             </div>
             <button type="button" class="btn btn--primary btn--full" data-open-checkout>Proceed to Demo Checkout</button>
             <a href="${p}collections/all/" class="btn btn--secondary btn--full">Continue Shopping</a>
@@ -964,6 +1027,7 @@ function renderCartPage() {
       description: 'Review your Simple Life LLC scalp and hair ritual order.',
       canonicalPath: '/cart/',
       bodyHtml: body,
+      noindex: true,
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Your Cart', path: '/cart/' }
@@ -985,7 +1049,7 @@ function renderAbout() {
             <p>Simple Life LLC is a small US wellness shop created for women who want straightforward, trustworthy hair and scalp care tools without hype, cords, or confusing 10-step regimens.</p>
             <p>We measure every item honestly, disclose that our Precision Scalp Oil Applicator Comb ships dry and empty without oil, and write practical guides covering everything from light oil compatibility to gentle towel drying.</p>
           </div>
-          <div class="split__media">${picture('about-ritual-table', 'Calm everyday hair care table with folded waffle towel, wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', lcp: true }, p)}</div>
+          <div class="split__media">${picture('about-ritual-table', 'Calm everyday hair care table with folded waffle towel, wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', lcp: true, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         </div>
       </div>
     </section>
@@ -1024,7 +1088,7 @@ function renderAbout() {
       canonicalPath: '/pages/about/',
       bodyHtml: body,
       activeNav: 'about',
-      lcpPreload: 'about-ritual-table',
+      lcpPreload: { key: 'about-ritual-table', sizes: '(min-width: 1024px) 552px, 94vw' },
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'About Simple Life', path: '/pages/about/' }
@@ -1089,7 +1153,7 @@ function renderHowItWorks() {
         (st, idx) => `
       <section class="section--compact ${idx % 2 === 1 ? 'scheme-alt' : 'scheme-canvas'}">
         <div class="container split${idx % 2 === 1 ? ' split--reverse' : ''}">
-          <div class="split__media">${picture(st.img, st.alt, { cls: `split__img${st.portrait ? ' img-pos-top' : ''}`, lcp: idx === 0 }, p)}</div>
+          <div class="split__media">${picture(st.img, st.alt, { cls: `split__img${st.portrait ? ' img-pos-top' : ''}`, lcp: idx === 0, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">${esc(st.num)}</p>
             <h2 class="h2">${esc(st.title)}</h2>
@@ -1131,7 +1195,7 @@ function renderHowItWorks() {
       canonicalPath: '/pages/how-it-works/',
       bodyHtml: body,
       activeNav: 'how',
-      lcpPreload: 'step-refill',
+      lcpPreload: { key: 'step-refill', sizes: '(min-width: 1024px) 552px, 94vw' },
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'How It Works & Gentle Drying', path: '/pages/how-it-works/' }
@@ -1153,7 +1217,7 @@ function renderFaq() {
           .map(
             (group, gIdx) => `
           <div class="mb-32">
-            <h2 class="h2 mb-16" style="font-size:24px;line-height:32px">${esc(group.title)}</h2>
+            <h2 class="h2 mb-16" style="font-size:1.5rem;line-height:1.3333">${esc(group.title)}</h2>
             <div class="accordion">
               ${group.items
                 .map(
@@ -1224,7 +1288,7 @@ function renderBlog() {
           </div>
         </div>
         <div class="grid-cards" data-blog-grid>
-          ${articles.map((a, i) => blogCard(a, p, { headingTag: 'h2', lcp: i < 3 })).join('')}
+          ${articles.map((a, i) => blogCard(a, p, { headingTag: 'h2', lcp: i === 0, eager: i > 0 && i < 3 })).join('')}
         </div>
       </div>
     </section>`;
@@ -1238,7 +1302,7 @@ function renderBlog() {
       canonicalPath: '/blogs/journal/',
       bodyHtml: body,
       activeNav: 'journal',
-      lcpPreload: articles[0].image,
+      lcpPreload: { key: articles[0].image, sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' },
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Care Journal', path: '/blogs/journal/' }
@@ -1261,8 +1325,8 @@ function renderArticle(article) {
         </nav>
         <p class="eyebrow" style="margin-bottom:0">${esc(article.topic)} &middot; ${esc(article.read_time)}</p>
         <h1 class="h1">${esc(article.title)}</h1>
-        <p class="text-muted" style="font-size:14px">Published ${esc(article.date)} &middot; Updated ${esc(site.last_updated)} &middot; By Simple Life LLC</p>
-        ${picture(article.image, article.image_alt, { cls: 'article-hero', lcp: true }, p)}
+        <p class="text-muted" style="font-size:0.875rem">Published <time datetime="${esc(article.date_iso)}">${esc(article.date)}</time> &middot; Updated <time datetime="${esc(site.last_updated_iso)}">${esc(site.last_updated)}</time> &middot; By Simple Life LLC</p>
+        ${picture(article.image, article.image_alt, { cls: 'article-hero', lcp: true, sizes: '(min-width: 820px) 736px, 94vw' }, p)}
         <p class="lead">${esc(article.excerpt)}</p>
         ${article.sections
           .map((sec) => `<h2>${esc(sec.heading)}</h2>${sec.body.map((para) => `<p>${esc(para)}</p>`).join('')}`)
@@ -1292,8 +1356,8 @@ function renderArticle(article) {
     headline: article.title,
     description: article.excerpt,
     image: `${site.origin}/assets/${article.image}.jpg`,
-    datePublished: article.date,
-    dateModified: site.last_updated,
+    datePublished: article.date_iso,
+    dateModified: site.last_updated_iso,
     author: { '@type': 'Organization', name: site.legal_name },
     publisher: { '@type': 'Organization', name: site.legal_name },
     mainEntityOfPage: `${site.origin}/blogs/journal/${article.slug}/`
@@ -1308,7 +1372,7 @@ function renderArticle(article) {
       canonicalPath: `/blogs/journal/${article.slug}/`,
       bodyHtml: body,
       activeNav: 'journal',
-      lcpPreload: article.image,
+      lcpPreload: { key: article.image, sizes: '(min-width: 820px) 736px, 94vw' },
       ogType: 'article',
       ogImage: `${article.image}.jpg`,
       extraJsonLd: articleJsonLd,
@@ -1333,7 +1397,7 @@ function renderSearch() {
           <input id="search-page-input" name="q" type="search" class="text-input" placeholder="Search: comb, hair tie, castor oil, drying, returns" autocomplete="off" spellcheck="false" data-search-page-input>
           <button type="submit" class="btn btn--primary">Search</button>
         </form>
-        <p class="text-muted mb-24" style="font-size:14px">Helpful links: <a href="${p}collections/all/">All Ritual Tools</a> &middot; <a href="${p}pages/how-it-works/">How It Works</a> &middot; <a href="${p}blogs/journal/">Care Journal</a> &middot; <a href="${p}pages/faq/">FAQ</a></p>
+        <p class="text-muted mb-24 search-helpful-links" style="font-size:0.875rem">Helpful links: <a href="${p}collections/all/">All Ritual Tools</a> &middot; <a href="${p}pages/how-it-works/">How It Works</a> &middot; <a href="${p}blogs/journal/">Care Journal</a> &middot; <a href="${p}pages/faq/">FAQ</a></p>
         <div data-search-page-results aria-live="polite"><p class="text-muted">Enter a keyword above (for example: comb, hair tie, castor oil, drying, or shipping) to search tools, care guides, FAQs, and policies.</p></div>
       </div>
     </section>`;
@@ -1346,6 +1410,7 @@ function renderSearch() {
       description: 'Search Simple Life LLC scalp care tools, care guides, and FAQs.',
       canonicalPath: '/search/',
       bodyHtml: body,
+      noindex: true,
       breadcrumbs: [
         { name: 'Home', path: '/' },
         { name: 'Search', path: '/search/' }
@@ -1363,7 +1428,7 @@ function renderContact() {
         <p class="eyebrow" style="margin-bottom:0">Customer Care</p>
         <h1 class="h1">Contact Simple Life LLC</h1>
         <p>Questions about compact comb sizing, oil compatibility, cleaning, or a US order? Reach out anytime at <a href="mailto:${site.support_email}">${site.support_email}</a> or use the form below.</p>
-        <p class="text-muted" style="font-size:14px"><em>Placeholder inbox while our custom domain is being connected.</em></p>
+        <p class="text-muted" style="font-size:0.875rem"><em>Placeholder inbox while our custom domain is being connected.</em></p>
         <form class="form-stack mt-16" style="padding:24px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface)" data-contact-form novalidate>
           <div class="form-field">
             <label for="c-name">Your name</label>
@@ -1415,7 +1480,7 @@ function renderPolicy(pol) {
           <p><strong>Summary:</strong> ${esc(pol.summary)}</p>
         </div>
         ${pol.body}
-        <p class="text-muted mt-24" style="font-size:14px">Last updated: ${esc(site.last_updated)} &middot; ${esc(site.legal_name)}</p>
+        <p class="text-muted mt-24" style="font-size:0.875rem">Last updated: ${esc(site.last_updated)} &middot; ${esc(site.legal_name)}</p>
       </div>
     </section>`;
 
@@ -1457,10 +1522,56 @@ function render404() {
       rootPrefix: p,
       title: 'Page Not Found | Simple Life',
       description: 'Page not found on Simple Life LLC.',
-      canonicalPath: '/404.html',
+      canonicalPath: null,
+      noindex: true,
       bodyHtml: body
     })
   );
+}
+
+function ensureResponsiveImages(destAssets) {
+  fs.mkdirSync(responsiveCacheDir, { recursive: true });
+  const expectedFiles = new Set();
+  for (const key of Object.keys(IMAGE_DIMS)) {
+    if (key === 'og-share') continue;
+    const srcJpg = path.join(themeDir, 'assets', `${key}.jpg`);
+    if (!fs.existsSync(srcJpg)) continue;
+    const srcMtime = fs.statSync(srcJpg).mtimeMs;
+    for (const width of RESPONSIVE_WIDTHS) {
+      const fileName = `${key}-${width}w.webp`;
+      expectedFiles.add(fileName);
+      const cached = path.join(responsiveCacheDir, fileName);
+      const stale = !fs.existsSync(cached) || fs.statSync(cached).mtimeMs < srcMtime;
+      if (stale) {
+        try {
+          execFileSync('cwebp', ['-quiet', '-mt', '-q', '76', '-resize', String(width), '0', srcJpg, '-o', cached]);
+        } catch (err) {
+          if (err?.code === 'ENOENT' && fs.existsSync(cached)) {
+            console.warn(`cwebp not found; reusing cached ${fileName}`);
+          } else {
+            throw err;
+          }
+        }
+      }
+      fs.copyFileSync(cached, path.join(destAssets, fileName));
+    }
+  }
+  for (const existing of fs.readdirSync(responsiveCacheDir)) {
+    if (!expectedFiles.has(existing)) {
+      fs.rmSync(path.join(responsiveCacheDir, existing), { force: true });
+    }
+  }
+}
+
+function writeSeoFiles() {
+  const robots = `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`;
+  fs.writeFileSync(path.join(outDir, 'robots.txt'), robots, 'utf8');
+
+  const urlsXml = INDEXABLE_URLS.map(
+    (loc) => `  <url>\n    <loc>${esc(loc)}</loc>\n    <lastmod>${esc(site.last_updated_iso)}</lastmod>\n  </url>`
+  ).join('\n');
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+  fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap, 'utf8');
 }
 
 function copyAssetsAndIndex() {
@@ -1472,6 +1583,7 @@ function copyAssetsAndIndex() {
       fs.copyFileSync(path.join(themeDir, 'assets', file), path.join(destAssets, file));
     }
   }
+  ensureResponsiveImages(destAssets);
   const srcFonts = path.join(previewAssetsDir, 'fonts');
   if (fs.existsSync(srcFonts)) {
     for (const fontFile of fs.readdirSync(srcFonts)) {
@@ -1556,6 +1668,7 @@ renderSearch();
 renderContact();
 policies.forEach(renderPolicy);
 render404();
+writeSeoFiles();
 
 const totalPages = 1 + 1 + 1 + products.length + 1 + 1 + 1 + 1 + 1 + articles.length + 1 + 1 + policies.length + 1;
-console.log(JSON.stringify({ built: 'docs/', pages: totalPages, dawnVersion: 'v16.2.0' }));
+console.log(JSON.stringify({ built: 'docs/', pages: totalPages, sitemapUrls: INDEXABLE_URLS.length, dawnVersion: 'v16.2.0' }));
