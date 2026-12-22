@@ -13,37 +13,45 @@
         "r1": {
           "type": "row",
           "settings": {
-            "caption": "Step 1",
-            "heading": "Prepare & Fill",
-            "text": "<p>Draw lightweight oil or watery serum into a dropper and fill the compact 30 ml chamber. Close firmly so your hands stay clean.</p>"
+            "caption": "Step 1 · Prepare",
+            "heading": "Choose a lightweight oil and section softly",
+            "text": "<p>Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22 mm satin-feel hair tie.</p>"
           }
         },
         "r2": {
           "type": "row",
           "settings": {
-            "caption": "Step 2",
-            "heading": "Glide Four Part Lines",
-            "text": "<p>Hold lightly with fingertips and sweep from front to crown with minimal pressure. Rounded tips part fine hair cleanly without tugging.</p>"
+            "caption": "Step 2 · Apply",
+            "heading": "Glide gently along four part lines",
+            "text": "<p>Pinch the egg-sized 58 mm dome lightly between fingertips and sweep from front to crown along four simple part lines. Let the 15 chrome-finish stainless-steel roller-ball tips do the work with feather-light pressure.</p>"
           }
         },
         "r3": {
           "type": "row",
           "settings": {
-            "caption": "Step 3",
-            "heading": "Wash & Blot Gently",
-            "text": "<p>Follow your oil's instructions for leave-on time and shampooing. Afterwards, blot moisture gently with a waffle towel instead of rubbing.</p>"
+            "caption": "Step 3 · Wash & Rinse",
+            "heading": "Cleanse gently in warm—not hot—water",
+            "text": "<p>Wait for the time listed on your chosen oil bottle. Emulsify mild shampoo with warm water in your palms first, massage gently, and rinse the empty comb under warm tap water with a drop of mild shampoo for 20 seconds right after.</p>"
           }
         },
         "r4": {
           "type": "row",
           "settings": {
-            "caption": "Step 4",
-            "heading": "Rinse & Store Dry",
-            "text": "<p>Rinse the empty chamber and teeth under warm water with a drop of mild shampoo for 20 seconds, shake gently, and air-dry upside down.</p>"
+            "caption": "Step 4 · Dry Gently",
+            "heading": "Blot with a waffle towel and finish on low heat",
+            "text": "<p>Press excess water gently between folds of a soft waffle-weave cotton towel, detangle slowly from the bottom up with a wide-tooth comb, and use a low or cool dryer setting held about six inches away.</p>"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "caption": "Step 5 · Air-Dry & Store",
+            "heading": "Keep clean and dry between calm mornings",
+            "text": "<p>Shake off excess water after rinsing, stand the comb upside down on a clean towel edge until dry, and store it dry on your bathroom vanity ready for your next pre-wash ritual.</p>"
           }
         }
       },
-      "block_order": ["r1", "r2", "r3", "r4"],
+      "block_order": ["r1", "r2", "r3", "r4", "r5"],
       "settings": {
         "image_height": "medium",
         "desktop_image_width": "medium",
@@ -57,9 +65,36 @@
         "row_color_scheme": "scheme-4",
         "mobile_content_alignment": "left",
         "padding_top": 32,
+        "padding_bottom": 48
+      }
+    },
+    "oil_compatibility": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Oil Compatibility Quick Guide",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Smooth flow:</strong> Watery scalp serums, jojoba, grapeseed, squalane, and pre-diluted rosemary blends glide smoothly across all 15 chrome-finish stainless-steel roller-ball tips.</p><p><strong>Slow / thick:</strong> Pure unblended castor oil moves slowly through precision tips—dilute it with a lighter carrier oil first and rinse with warm water and a drop of mild shampoo after use. Every applicator comb ships dry and empty.</p>"
+          }
+        }
+      },
+      "block_order": ["heading", "text"],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 48,
         "padding_bottom": 64
       }
     }
   },
-  "order": ["main", "steps"]
+  "order": ["main", "steps", "oil_compatibility"]
 }

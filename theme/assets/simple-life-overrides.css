@@ -1,5 +1,5 @@
 /* Simple Life LLC — Option C Editorial Ivory, Deep Slate Olive & Warm Taupe */
-/* Applied cleanly on top of official Shopify Dawn v16.2.0 base.css */
+/* Applied cleanly after Dawn v16.2.0 core stylesheets */
 
 .button,
 .shopify-challenge__button,
@@ -16,22 +16,35 @@
 .customer button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+  box-shadow: none;
+}
+
+.button:focus-visible::after,
+.shopify-challenge__button:focus-visible::after,
+.customer button:focus-visible::after {
+  box-shadow: none;
 }
 
 .card-wrapper .card,
+.card-wrapper .card::after,
+.card-wrapper .card--standard .card__inner,
+.card-wrapper .card--standard .card__inner::after,
 .card-wrapper .card__inner,
+.card-wrapper .card__inner::after,
 .multicolumn-card,
 .collage-card {
   border-radius: 4px;
   box-shadow: none;
 }
 
-.card-wrapper .card__media img {
-  transition: transform 0.22s ease;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .card-wrapper .card__media img {
+    transition: transform 0.22s ease;
+  }
 
-.card-wrapper:hover .card__media img {
-  transform: scale(1.015);
+  .card-wrapper:hover .card__media img {
+    transform: scale(1.015);
+  }
 }
 
 .banner__media img,
@@ -41,12 +54,9 @@
 }
 
 body,
-.rte,
-input,
-textarea,
-select {
+.rte {
   font-size: 1.6rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .rte a {
@@ -59,15 +69,21 @@ select {
 }
 
 .announcement-bar__message {
-  min-height: 3.8rem;
+  min-height: 4rem;
   padding: 0.8rem 1.6rem;
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .section-header,
-.footer,
-.header-wrapper {
+.header-wrapper,
+.footer.color-scheme-2,
+.footer {
   border-color: #cccbc1;
+}
+
+footer.footer.color-scheme-2,
+footer.footer {
+  border-top: 1px solid #cccbc1;
 }

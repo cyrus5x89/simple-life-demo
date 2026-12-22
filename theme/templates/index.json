@@ -13,7 +13,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "Practical, battery-free tools designed to apply lightweight scalp oils cleanly and protect fine, mature hair.",
+            "text": "Thoughtful, battery-free tools designed to apply lightweight scalp oils cleanly and protect fine, mature hair.",
             "text_style": "body"
           }
         },
@@ -207,7 +207,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>Pair the compact 58 × 58 × 60 mm Precision Applicator Comb ($29.95) with our generous ~100 mm Gentle 22mm Satin-Feel Hair Tie ($27.95) to keep hair lengths out of the way while oiling. Combined value $57.90—Kit price $44.95 (save $12.95).</p>",
+            "text": "<p>Pair the compact 58 × 58 × 60 mm Precision Applicator Comb ($29.95) with our generous ~100 mm Gentle 22 mm Satin-Feel Hair Tie ($27.95) to keep hair lengths out of the way while oiling. Combined value $57.90—Kit price $44.95 (save $12.95).</p>",
             "text_style": "body"
           }
         },
@@ -228,8 +228,8 @@
         "desktop_content_position": "middle",
         "desktop_content_alignment": "left",
         "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-4",
-        "color_scheme": "scheme-4",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -245,7 +245,7 @@
         "color_scheme": "scheme-1",
         "show_image": true,
         "show_date": true,
-        "show_author": false,
+        "show_author": true,
         "show_view_all": true,
         "padding_top": 64,
         "padding_bottom": 64

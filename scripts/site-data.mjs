@@ -23,18 +23,18 @@ export const products = [
     compare_display: '$57.90',
     savings_display: 'Save $12.95',
     grams: 79,
-    card_summary: 'Applicator comb + gentle 22mm satin-feel hair tie together.',
+    card_summary: 'Applicator comb + gentle 22 mm satin-feel hair tie together.',
     best_for: 'Anyone ready for a tidy, complete pre-wash routine from part line to loose tie.',
-    included: '1 Precision Applicator Comb (empty & dry) + 1 Blush 22mm Hair Tie',
+    included: '1 Precision Applicator Comb (empty & dry) + 1 Blush 22 mm Satin-Feel Hair Tie',
     construction: '58 × 58 × 60 mm comb (63g, 30 ml) + ~100 mm hair tie (16g)',
     ritual_step: 'Steps 1–3: Section, apply, and protect lengths',
     primary_image: 'pdp-ritual-kit',
     secondary_image: 'brand-hero-wide',
     gallery: [
-      { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'No-Mess Scalp Oiling Ritual Kit flatlay on a pale oak tray with the compact comb and blush 22mm satin-feel hair tie' },
+      { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'No-Mess Scalp Oiling Ritual Kit flatlay on a pale oak tray with the compact comb and blush 22 mm satin-feel hair tie' },
       { key: 'brand-hero-wide', ratio: '16/9', alt: 'Compact 58 mm scalp oil applicator comb resting on a sunlit limestone bathroom counter beside an amber oil bottle and waffle towel' },
       { key: 'pdp-hand-hold', ratio: '4/5', alt: 'Woman gliding the compact 58 mm applicator comb gently along a center part line' },
-      { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Generous blush-champagne 22mm satin-feel hair tie worn loosely in a low ponytail' }
+      { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Generous blush-champagne 22 mm satin-feel hair tie worn loosely in a low ponytail' }
     ],
     summary:
       'Two quiet everyday essentials paired to keep scalp oiling tidy from start to finish: our compact 58 × 58 × 60 mm refillable applicator comb plus our generous ~100 mm blush-champagne satin-feel hair tie.',
@@ -47,7 +47,7 @@ export const products = [
     specs: [
       { label: 'Comb size', value: '58 × 58 × 60 mm (2.3 × 2.3 × 2.4 in)' },
       { label: 'Comb weight / tank', value: '63g · 30 ml max chamber · 16 mm port' },
-      { label: 'Dispensing head', value: '15 chrome roller-ball tips + 6 soft matte-black teeth' },
+      { label: 'Dispensing head', value: '15 chrome-finish stainless-steel roller-ball tips + 6 soft matte-black teeth' },
       { label: 'Hair tie size', value: '~100 mm (4 in) outer diameter · 22 mm width · 16g' },
       { label: 'Power', value: 'None (cordless, manual flow)' },
       { label: 'Ships as', value: 'Dry and empty; oil not included' }
@@ -56,13 +56,13 @@ export const products = [
       'Works best with lightweight oils (jojoba, diluted rosemary blends) or watery scalp serums. Dilute pure thick castor oil before filling for smooth flow.',
     tabs: {
       included:
-        '1 Precision Scalp Oil Applicator Comb (champagne-gold dome, 58 × 58 × 60 mm, 63g, ships dry & empty) and 1 Gentle 22mm Satin-Feel Hair Tie (blush champagne, ~100 mm / 4 in diameter, 16g). Botanical oil is not included.',
+        '1 Precision Scalp Oil Applicator Comb (champagne-gold dome, 58 × 58 × 60 mm, 63g, ships dry & empty) and 1 Gentle 22 mm Satin-Feel Hair Tie (blush champagne, ~100 mm / 4 in diameter, 16g). Botanical oil is not included.',
       care:
-        'Draw lightweight oil into a dropper, fill the comb chamber, and press gently while gliding along four part lines. Gather hair lengths loosely with the hair tie while waiting per your oil label. After washing, rinse the comb 20 seconds under warm water with mild shampoo and air-dry upside down.',
+        'Draw lightweight oil into a dropper, fill the comb chamber, and press gently while gliding along four part lines. Gather hair lengths loosely with the hair tie while waiting per your oil label. After washing, rinse the comb 20 seconds under warm water with a drop of mild shampoo and air-dry upside down.',
       materials:
-        'Comb shell is lightweight ABS with a frosted translucent chamber rim, stainless-steel roller-ball tips, and smooth tapered soft-touch teeth. The hair tie is labeled satin-feel until fiber certification is verified—never misrepresented.',
+        'Comb shell is lightweight ABS with a frosted translucent chamber rim, chrome-finish stainless-steel roller-ball tips, and smooth tapered soft-touch teeth. The hair tie is transparently labeled satin-feel until supplier fiber documentation is verified.',
       shipping:
-        'Orders process in 1–3 business days and ship via tracked US delivery in approximately 4–8 business days. Clean, dry, unused returns are accepted within 30 days of delivery.'
+        'Orders process in 1–3 business days and ship via tracked US delivery in approximately 4–8 business days. Clean, dry, empty, unused returns are accepted within 30 days of delivery.'
     },
     related: ['precision-scalp-oil-applicator-comb', 'gentle-22mm-satin-feel-hair-tie'],
     tags: ['ritual kit', 'bundle', 'complete routine', 'scalp oil comb', 'hair tie']
@@ -98,7 +98,7 @@ export const products = [
       'A petite, palm-sized applicator comb designed to place lightweight oils and watery serums directly onto your scalp—not across your hands or down your hair lengths. Zero batteries, zero cords, and easy to rinse clean in 20 seconds.',
     highlights: [
       'True compact scale: Egg-sized 58 × 58 × 60 mm (2.3 × 2.3 × 2.4 in) body sits easily between your fingertips without wrist strain.',
-      'No-mess dispensing: 15 smooth chrome roller-ball tips release measured oil only as they glide against your scalp.',
+      'No-mess dispensing: 15 smooth chrome-finish stainless-steel roller-ball tips release measured oil only as they glide against your scalp.',
       'Gentle on fine & mature hair: 6 tapered matte-black soft teeth part hair smoothly with light pressure and zero snagging.',
       'Quick 20-second rinse: Open 16 mm refill port rinses cleanly under warm water with a drop of mild shampoo.'
     ],
@@ -106,7 +106,7 @@ export const products = [
       { label: 'Dimensions', value: '58 × 58 × 60 mm (2.3 × 2.3 × 2.4 in)' },
       { label: 'Weight', value: '63g (lightweight, cordless)' },
       { label: 'Chamber capacity', value: '30 ml max · 16 mm refill opening' },
-      { label: 'Tips & teeth', value: '15 chrome roller-ball tips + 6 soft black teeth' },
+      { label: 'Tips & teeth', value: '15 chrome-finish stainless-steel roller-ball tips + 6 soft matte-black teeth' },
       { label: 'Power', value: 'Zero batteries, zero charging' },
       { label: 'Ships as', value: 'Dry and empty; oil not included' }
     ],
@@ -114,13 +114,13 @@ export const products = [
       'Best with lightweight oils (jojoba, diluted rosemary blends) or watery scalp serums. Pure thick castor oil should be diluted first so the roller tips flow smoothly.',
     tabs: {
       included:
-        '1 Precision Scalp Oil Applicator Comb (champagne-gold dome, frosted translucent chamber rim, matte-black collar, 15 chrome roller tips + 6 soft massage teeth). Ships dry and empty without oil.',
+        '1 Precision Scalp Oil Applicator Comb (champagne-gold dome, frosted translucent chamber rim, matte-black collar, 15 chrome-finish stainless-steel roller-ball tips + 6 soft matte-black teeth). Ships dry and empty without oil.',
       care:
-        'Fill with lightweight oil, glide gently across four part lines from front to crown, and wash per your oil label. Rinse the comb under warm tap water with mild shampoo for 20 seconds, shake gently, and air-dry upside down.',
+        'Fill with lightweight oil, glide gently across four part lines from front to crown, and wash per your oil label. Rinse the comb under warm tap water with a drop of mild shampoo for 20 seconds, shake gently, and air-dry upside down.',
       materials:
-        'ABS champagne-gold outer shell, translucent chamber ring for easy level viewing, stainless-steel roller-ball tips, and smooth tapered soft-touch teeth. Not a medical device.',
+        'ABS champagne-gold outer shell, translucent chamber ring for easy level viewing, chrome-finish stainless-steel roller-ball tips, and smooth tapered soft-touch teeth. Not a medical device.',
       shipping:
-        'Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery. 30-day return window for clean, dry, empty returns.'
+        'Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery. 30-day return window for clean, dry, empty, unused returns.'
     },
     related: ['no-mess-scalp-oiling-ritual-kit', 'gentle-22mm-satin-feel-hair-tie'],
     tags: ['scalp oil comb', 'oil applicator', 'pre-wash', 'roller ball comb', 'fine hair']
@@ -129,8 +129,8 @@ export const products = [
     id: 'hair-tie',
     handle: 'gentle-22mm-satin-feel-hair-tie',
     sku: 'SL-TIE-01',
-    title: 'Gentle 22mm Satin-Feel Hair Tie',
-    short_title: '22mm Satin-Feel Hair Tie',
+    title: 'Gentle 22 mm Satin-Feel Hair Tie',
+    short_title: '22 mm Satin-Feel Hair Tie',
     type: 'Hair Accessory',
     ritual_stage: 'Protect & Hold',
     price: 2795,
@@ -141,13 +141,13 @@ export const products = [
     grams: 16,
     card_summary: 'Generous ~100 mm blush-champagne ruched band for gentle low holds.',
     best_for: 'Holding hair loosely out of the way during pre-wash oiling, masking, or quiet evenings.',
-    included: '1 Generous 22mm Satin-Feel Hair Tie (blush champagne)',
+    included: '1 Generous 22 mm Satin-Feel Hair Tie (blush champagne)',
     construction: '~100 mm (4 in) outer diameter · 22 mm ruched width · 16g',
     ritual_step: 'Step 1 & Daily Care: Hold hair softly without tight creases',
     primary_image: 'tie-hair-closeup',
     secondary_image: 'pdp-ritual-kit',
     gallery: [
-      { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Blush-champagne 22mm satin-feel hair tie worn in a loose low ponytail near morning window light' },
+      { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light' },
       { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb' },
       { key: 'about-ritual-table', ratio: '4/3', alt: 'Hair tie placed beside a waffle towel, wooden wide-tooth comb, amber bottle, and applicator comb' }
     ],
@@ -157,7 +157,7 @@ export const products = [
       'Generous everyday scale: ~100 mm (4 in) outer diameter wraps softly around fine or medium-density hair.',
       'Smooth satin-feel surface: Glides off gently without snagging dry ends when you undo your ponytail.',
       'Made for pre-wash routines: Keeps oiled lengths neatly lifted off collars, shoulders, and linens.',
-      'Honest labeling: Described as satin-feel until fiber certification and burn testing are completed.'
+      'Honest labeling: Described transparently as satin-feel until supplier fiber documentation is completed.'
     ],
     specs: [
       { label: 'Outer diameter', value: '~100 mm (4 in)' },
@@ -170,13 +170,13 @@ export const products = [
     care_note:
       'For best longevity, avoid twisting soaking-wet hair tightly. Hand wash gently in cool water with mild detergent and air-dry flat away from direct heat.',
     tabs: {
-      included: '1 Blush-champagne 22mm Gentle Satin-Feel Hair Tie (~100 mm / 4 in diameter, 16g).',
+      included: '1 Blush-champagne Gentle 22 mm Satin-Feel Hair Tie (~100 mm / 4 in diameter, 16g).',
       care:
         'Use for loose low ponytails or relaxed buns during pre-wash oiling or daily wear. Hand wash in cool water with mild soap, gently squeeze water out in a towel, and lay flat to dry.',
       materials:
         'Soft satin-feel ruched exterior over a comfortable inner elastic band. We intentionally label this item satin-feel rather than making unverified fiber claims.',
       shipping:
-        'Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery. 30-day return window for unused items.'
+        'Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery. 30-day return window for clean, dry, unused items.'
     },
     related: ['no-mess-scalp-oiling-ritual-kit', 'precision-scalp-oil-applicator-comb'],
     tags: ['hair tie', 'satin-feel tie', 'scrunchie', 'gentle hold', 'daily accessory']
@@ -194,12 +194,6 @@ export const collections = [
       'precision-scalp-oil-applicator-comb',
       'gentle-22mm-satin-feel-hair-tie'
     ]
-  },
-  {
-    handle: 'kits-and-accessories',
-    title: 'Kits & Gentle Accessories',
-    description: 'Pairings built to keep your pre-wash oiling routine tidy and effortless.',
-    product_handles: ['no-mess-scalp-oiling-ritual-kit', 'gentle-22mm-satin-feel-hair-tie']
   }
 ];
 
@@ -314,7 +308,7 @@ export const articles = [
       {
         heading: '5. Rinse and store your comb upside down',
         body: [
-          'Before leaving the bathroom, rinse the comb chamber and teeth under warm water with a drop of mild shampoo, shake off water, and stand it upside down on a towel edge so it dries completely before the next ritual.'
+          'Before leaving the bathroom, rinse the comb chamber and teeth under warm water with a drop of mild shampoo for 20 seconds, shake off water, and stand it upside down on a towel edge so it dries completely before the next ritual.'
         ]
       }
     ],
@@ -352,7 +346,7 @@ export const faqGroups = [
       },
       {
         q: 'Will pure thick castor oil work?',
-        a: 'Pure thick castor oil moves slowly through precision tips. For smooth, even flow across the 15 chrome roller tips, use lightweight oils (jojoba, diluted rosemary blends) or watery scalp serums.'
+        a: 'Pure thick castor oil moves slowly through precision tips. For smooth, even flow across the 15 chrome-finish stainless-steel roller-ball tips, use lightweight oils (jojoba, diluted rosemary blends) or watery scalp serums.'
       },
       {
         q: 'How should I dry my hair after a pre-wash oil session?',
@@ -369,7 +363,7 @@ export const faqGroups = [
         a: 'Rinse the chamber and rounded teeth under warm tap water with a drop of mild shampoo for about 20 seconds, shake off excess droplets, and let it air-dry upside down on a clean towel.'
       },
       {
-        q: 'Can I use the 22mm hair tie on wet hair?',
+        q: 'Can I use the 22 mm hair tie on wet hair?',
         a: 'It is best for dry or lightly damp hair using a loose wrap. For longevity, hand wash gently in cool water with mild soap and lay flat to dry.'
       }
     ]
@@ -384,7 +378,7 @@ export const faqGroups = [
       },
       {
         q: 'What is your return policy?',
-        a: 'Clean, dry, empty, unused items may be returned within 30 days of delivery. Email support@simplelife-demo.example with your order number to start a return.'
+        a: 'Clean, dry, empty, unused items may be returned within 30 days of delivery. Email support@simplelife-demo.example (preview placeholder inbox) with your order number to start a return.'
       }
     ]
   },
@@ -420,23 +414,23 @@ export const policies = [
       <h2>Tracking Updates</h2>
       <p>Once your parcel leaves our fulfillment facility, a tracking link is sent to the email used at checkout. Please allow 24&ndash;48 hours for the first carrier scan to appear.</p>
       <h2>Customer Action for Delayed or Damaged Parcels</h2>
-      <p>If tracking has not updated for more than 5 business days or an item arrives damaged, email <a href="mailto:${site.support_email}">${site.support_email}</a> with your order number within 7 days of delivery so we can help.</p>
+      <p>If tracking has not updated for more than 5 business days, email <a href="mailto:${site.support_email}">${site.support_email}</a> (preview placeholder inbox) with your order number so we can check with the carrier. If an item arrives damaged, email us with your order number and photos within 7 days of delivery so we can send a replacement or full refund.</p>
     `
   },
   {
     handle: 'refund-policy',
     title: 'Refund & 30-Day Return Policy',
-    summary: 'You may request a return within 30 days of delivery for clean, dry, empty items in original packaging.',
+    summary: 'You may request a return within 30 days of delivery for clean, dry, empty, unused items in original packaging.',
     description: 'Simple Life LLC 30-day return eligibility, refund timelines, and exchange instructions.',
     body: `
       <h2>Eligibility &amp; Timeframe</h2>
       <ul>
         <li>Return requests must be submitted within <strong>30 days of delivery</strong>.</li>
-        <li>Items must be clean, dry, empty of oil, and returned in original packaging whenever possible.</li>
+        <li>Items must be clean, dry, empty of oil, unused, and returned in original packaging whenever possible.</li>
         <li>Damaged-on-arrival or incorrect items qualify for a replacement or full refund at no added cost.</li>
       </ul>
       <h2>How to Start a Return</h2>
-      <p>Email <a href="mailto:${site.support_email}">${site.support_email}</a> with your order number and brief reason for returning. We will reply with return instructions before you ship anything back.</p>
+      <p>Email <a href="mailto:${site.support_email}">${site.support_email}</a> (preview placeholder inbox) with your order number and brief reason for returning. We will reply with return instructions before you ship anything back.</p>
       <h2>Refund Processing</h2>
       <p>After the return is received and inspected, approved refunds go back to your original payment method. Most US banks post the credit within 5&ndash;10 business days.</p>
     `
@@ -444,15 +438,17 @@ export const policies = [
   {
     handle: 'privacy-policy',
     title: 'Privacy Policy',
-    summary: 'This preview stores cart items and notes only in your browser. No payment details or personal data leave your device.',
+    summary: 'Cart items and notes stay in your browser local storage, fonts are self-hosted with zero third-party trackers, and static hosting records standard HTTP access logs.',
     description: 'How Simple Life LLC handles visitor and customer privacy on this preview and live store.',
     body: `
       <h2>Storefront Preview Notice</h2>
-      <p>While Simple Life LLC is in preview hosting, cart items, quantities, and optional order notes stay solely inside your browser&apos;s local storage. Nothing is transmitted to an external server.</p>
+      <p>While Simple Life LLC is in preview hosting, cart items, quantities, and optional order notes stay solely inside your browser&apos;s local storage. No payment details, analytics trackers, or form submissions leave your device from this static preview.</p>
+      <h2>Self-Hosted Assets &amp; Hosting Logs</h2>
+      <p>Typography (Assistant and Libre Baskerville) and all imagery are self-hosted directly alongside this storefront so pages do not contact third-party font CDNs. As with any website hosted on GitHub Pages, standard HTTP server access logs (such as IP address, requested URL, and user agent) are processed by the static hosting provider to deliver pages securely.</p>
       <h2>Live Store Data Use</h2>
       <p>When live checkout activates on Shopify, customer details (name, email, shipping address, and encrypted payment confirmation handled by Shopify Payments) will be used strictly to fulfill orders, share tracking updates, and assist with support inquiries. Simple Life LLC never sells personal information.</p>
       <h2>Questions</h2>
-      <p>For privacy inquiries, email <a href="mailto:${site.support_email}">${site.support_email}</a>.</p>
+      <p>For privacy inquiries, email <a href="mailto:${site.support_email}">${site.support_email}</a> (preview placeholder inbox while our custom domain is being connected).</p>
     `
   },
   {
@@ -468,7 +464,7 @@ export const policies = [
       <h2>Pricing &amp; Availability</h2>
       <p>All prices are shown in USD. Kit savings ($44.95 vs. $57.90 combined retail value of $29.95 + $27.95) reflect transparent everyday pricing without inflated compare-at figures.</p>
       <h2>Order Changes &amp; Cancellations</h2>
-      <p>Email <a href="mailto:${site.support_email}">${site.support_email}</a> as soon as possible if you need to update an address or cancel an order before processing finishes (within 1&ndash;3 business days).</p>
+      <p>Email <a href="mailto:${site.support_email}">${site.support_email}</a> (preview placeholder inbox) as soon as possible if you need to update an address or cancel an order before processing finishes (within 1&ndash;3 business days).</p>
     `
   }
 ];

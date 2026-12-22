@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "body"
+          }
+        },
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "quantity_selector": { "type": "quantity_selector" },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "description": { "type": "description" },
+        "included": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's Included & Exact Size",
+            "icon": "box",
+            "content": "<p>1 Blush-champagne Gentle 22 mm Satin-Feel Hair Tie (~100 mm / 4 in outer diameter, 22 mm ruched band width, 16g).</p>"
+          }
+        },
+        "care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "How to Use & Clean",
+            "icon": "washing",
+            "content": "<p>Use for loose low ponytails or relaxed buns during pre-wash oiling or daily wear. Hand wash gently in cool water with mild soap, press water out in a towel, and lay flat to dry.</p>"
+          }
+        },
+        "materials": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials & Honest Disclosures",
+            "icon": "check_mark",
+            "content": "<p>Soft satin-feel ruched exterior over a comfortable inner elastic band. Labeled satin-feel transparently until supplier fiber documentation is verified.</p>"
+          }
+        },
+        "shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & 30-Day Returns",
+            "icon": "truck",
+            "content": "<p>Orders process in 1–3 business days and arrive in approximately 4–8 business days in the US with tracked delivery. 30-day return window for clean, dry, unused items.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "quantity_selector",
+        "buy_buttons",
+        "description",
+        "included",
+        "care",
+        "materials",
+        "shipping"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Pair With Your Ritual",
+        "heading_size": "h2",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-2",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products"
+  ]
+}

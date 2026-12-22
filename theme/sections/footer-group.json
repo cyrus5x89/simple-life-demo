@@ -10,10 +10,34 @@
           "settings": {
             "show_social": false
           }
+        },
+        "shop_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "shop-footer"
+          }
+        },
+        "explore_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Explore",
+            "menu": "main-menu"
+          }
+        },
+        "policy_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Policies & Care",
+            "menu": "footer"
+          }
         }
       },
       "block_order": [
-        "brand_info"
+        "brand_info",
+        "shop_links",
+        "explore_links",
+        "policy_links"
       ],
       "settings": {
         "color_scheme": "scheme-2",

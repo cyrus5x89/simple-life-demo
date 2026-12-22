@@ -16,9 +16,6 @@
     <meta property="og:image" content="https://cyrus5x89.github.io/simple-life-demo/assets/og-share.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" as="image" href="../../assets/step-refill.webp" type="image/webp" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/dawn-storefront.css">
     <style>
       :root {
@@ -31,9 +28,8 @@
         --color-callout-ink: #4A382D;
       }
     </style>
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Organization","name":"Simple Life LLC","url":"https://cyrus5x89.github.io/simple-life-demo","email":"support@simplelife-demo.example"}
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Simple Life LLC","url":"https://cyrus5x89.github.io/simple-life-demo","email":"support@simplelife-demo.example"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyrus5x89.github.io/simple-life-demo/"},{"@type":"ListItem","position":2,"name":"How It Works \u0026 Gentle Drying","item":"https://cyrus5x89.github.io/simple-life-demo/pages/how-it-works/"}]}</script>
     
   </head>
   <body data-root-prefix="../../">
@@ -69,8 +65,8 @@
           <button type="button" class="icon-btn" command="show-modal" commandfor="search-dialog" data-dialog-open="search-dialog" aria-label="Search store">
             <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
-          <button type="button" class="cart-btn" command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart">
-            <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart (0 items)">
+            <svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span class="cart-btn__label">Cart</span>
             <span class="cart-btn__count" data-cart-count>0</span>
           </button>
@@ -96,33 +92,33 @@
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">Step 1 · Prepare</p>
             <h2 class="h2">Choose a lightweight oil and section softly</h2>
-            <p>Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22mm satin-feel hair tie to keep shoulders clear.</p>
+            <p>Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22 mm satin-feel hair tie to keep shoulders clear.</p>
           </div>
         </div>
       </section>
       <section class="section--compact scheme-alt">
         <div class="container split split--reverse">
-          <div class="split__media"><picture><source srcset="../../assets/pdp-hand-hold.webp" type="image/webp"><img src="../../assets/pdp-hand-hold.jpg" alt="Woman gliding the compact champagne-gold comb smoothly along her center hair part" width="1200" height="900" class="split__img img-pos-top" loading="lazy"></picture></div>
+          <div class="split__media"><picture><source srcset="../../assets/pdp-hand-hold.webp" type="image/webp"><img src="../../assets/pdp-hand-hold.jpg" alt="Woman gliding the compact champagne-gold comb smoothly along her center hair part" width="1000" height="1250" class="split__img img-pos-top" loading="lazy" decoding="async"></picture></div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">Step 2 · Apply</p>
             <h2 class="h2">Glide gently along four part lines</h2>
-            <p>Pinch the egg-sized 58 mm dome lightly between fingertips and sweep from front to crown along four simple part lines. Let the 15 chrome roller-ball tips do the work with feather-light pressure—never scrub or tug fine hair.</p>
+            <p>Pinch the egg-sized 58 mm dome lightly between fingertips and sweep from front to crown along four simple part lines. Let the 15 chrome-finish stainless-steel roller-ball tips do the work with feather-light pressure—never scrub or tug fine hair.</p>
           </div>
         </div>
       </section>
       <section class="section--compact scheme-canvas">
         <div class="container split">
-          <div class="split__media"><picture><source srcset="../../assets/step-rinse.webp" type="image/webp"><img src="../../assets/step-rinse.jpg" alt="Hands rinsing the compact applicator comb under warm tap water over a ceramic sink" width="1200" height="900" class="split__img" loading="lazy"></picture></div>
+          <div class="split__media"><picture><source srcset="../../assets/step-rinse.webp" type="image/webp"><img src="../../assets/step-rinse.jpg" alt="Hands rinsing the compact applicator comb under warm tap water over a ceramic sink" width="1200" height="900" class="split__img" loading="lazy" decoding="async"></picture></div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">Step 3 · Wash &amp; Rinse</p>
             <h2 class="h2">Cleanse gently in warm—not hot—water</h2>
-            <p>Wait for the time listed on your chosen oil bottle. Emulsify mild shampoo with warm water in your palms first, massage your scalp gently with fingertips, and apply conditioner only from mid-length to ends. Rinse the empty comb under warm tap water for 20 seconds right after.</p>
+            <p>Wait for the time listed on your chosen oil bottle. Emulsify mild shampoo with warm water in your palms first, massage your scalp gently with fingertips, and apply conditioner only from mid-length to ends. Rinse the empty comb under warm tap water with a drop of mild shampoo for 20 seconds right after.</p>
           </div>
         </div>
       </section>
       <section class="section--compact scheme-alt">
         <div class="container split split--reverse">
-          <div class="split__media"><picture><source srcset="../../assets/journal-towel-dry.webp" type="image/webp"><img src="../../assets/journal-towel-dry.jpg" alt="Hands gently blotting damp fine hair with an oatmeal waffle-weave cotton towel" width="1200" height="900" class="split__img" loading="lazy"></picture></div>
+          <div class="split__media"><picture><source srcset="../../assets/journal-towel-dry.webp" type="image/webp"><img src="../../assets/journal-towel-dry.jpg" alt="Hands gently blotting damp fine hair with an oatmeal waffle-weave cotton towel" width="1200" height="900" class="split__img" loading="lazy" decoding="async"></picture></div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">Step 4 · Dry Gently</p>
             <h2 class="h2">Blot with a waffle towel and finish on low heat</h2>
@@ -132,7 +128,7 @@
       </section>
       <section class="section--compact scheme-canvas">
         <div class="container split">
-          <div class="split__media"><picture><source srcset="../../assets/hero-vanity.webp" type="image/webp"><img src="../../assets/hero-vanity.jpg" alt="Compact champagne-gold applicator comb resting dry on a sunlit bathroom vanity beside an amber dropper bottle" width="1200" height="900" class="split__img" loading="lazy"></picture></div>
+          <div class="split__media"><picture><source srcset="../../assets/hero-vanity.webp" type="image/webp"><img src="../../assets/hero-vanity.jpg" alt="Compact champagne-gold applicator comb resting dry on a sunlit bathroom vanity beside an amber dropper bottle" width="1200" height="900" class="split__img" loading="lazy" decoding="async"></picture></div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">Step 5 · Air-Dry &amp; Store</p>
             <h2 class="h2">Keep clean and dry between calm mornings</h2>
@@ -145,18 +141,20 @@
       <div class="container container--narrow">
         <h2 class="h2 mb-16">Oil Compatibility Quick Table</h2>
         <p class="lead mb-24">Precision roller-ball tips work best with thin, pourable liquids.</p>
-        <table class="specs-table">
-          <thead><tr><th>Liquid Type</th><th>Flow Rating</th><th>Tip</th></tr></thead>
-          <tbody>
-            <tr><th>Watery scalp serums</th><td>Smooth &amp; even</td><td>Ideal straight into chamber</td></tr>
-            <tr><th>Jojoba, grapeseed, squalane</th><td>Smooth &amp; measured</td><td>Light pressure along part lines</td></tr>
-            <tr><th>Diluted rosemary oil blends</th><td>Smooth</td><td>Rinse with mild shampoo after use</td></tr>
-            <tr><th>Pure unblended castor oil</th><td>Slow / thick</td><td>Dilute with lighter carrier oil first</td></tr>
-          </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Oil compatibility quick table">
+          <table class="specs-table">
+            <thead><tr><th scope="col">Liquid Type</th><th scope="col">Flow Rating</th><th scope="col">Tip</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Watery scalp serums</th><td>Smooth &amp; even</td><td>Ideal straight into chamber</td></tr>
+              <tr><th scope="row">Jojoba, grapeseed, squalane</th><td>Smooth &amp; measured</td><td>Light pressure along part lines</td></tr>
+              <tr><th scope="row">Diluted rosemary oil blends</th><td>Smooth</td><td>Rinse with mild shampoo after use</td></tr>
+              <tr><th scope="row">Pure unblended castor oil</th><td>Slow / thick</td><td>Dilute with lighter carrier oil first</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="callout-note mt-24">
           <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <p>Stop using any cosmetic oil if skin irritation occurs. Simple Life tools ship completely dry and empty and are not medical devices.</p>
+          <p>Stop using any cosmetic oil if skin irritation occurs. Simple Life applicator combs ship completely dry and empty and are not medical devices.</p>
         </div>
       </div>
     </section>
@@ -172,7 +170,7 @@
           <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
             A calmer pre-wash ritual for scalp, hair, and real mornings. Thoughtful, non-medical tools for fine, mature, and sensitive hair routines.
           </p>
-          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:support@simplelife-demo.example">support@simplelife-demo.example</a></p>
+          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:support@simplelife-demo.example">support@simplelife-demo.example</a> <span class="text-muted">(preview placeholder inbox)</span></p>
         </div>
 
         <div class="site-footer__col">
@@ -181,7 +179,7 @@
             <li><a href="../../collections/all/">All Ritual Tools</a></li>
             <li><a href="../../products/no-mess-scalp-oiling-ritual-kit/">Complete Ritual Kit</a></li>
             <li><a href="../../products/precision-scalp-oil-applicator-comb/">Scalp Oil Applicator Comb</a></li>
-            <li><a href="../../products/gentle-22mm-satin-feel-hair-tie/">22mm Satin-Feel Hair Tie</a></li>
+            <li><a href="../../products/gentle-22mm-satin-feel-hair-tie/">22 mm Satin-Feel Hair Tie</a></li>
             <li><a href="../../cart/">Your Cart</a></li>
           </ul>
         </div>
@@ -217,7 +215,7 @@
 
     <dialog id="mobile-menu-dialog" class="drawer-left" closedby="any" aria-labelledby="mobile-menu-title">
       <div class="drawer__header">
-        <h1 id="mobile-menu-title" class="drawer__title">Menu</h1>
+        <h2 id="mobile-menu-title" class="drawer__title">Menu</h2>
         <button type="button" class="icon-btn" command="close" commandfor="mobile-menu-dialog" data-dialog-close="mobile-menu-dialog" aria-label="Close menu"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <nav class="drawer__body" aria-label="Mobile navigation">
@@ -235,30 +233,40 @@
 
     <dialog id="search-dialog" class="modal-box" closedby="any" aria-labelledby="search-dialog-title">
       <div class="drawer__header">
-        <h1 id="search-dialog-title" class="drawer__title">Search Simple Life</h1>
+        <h2 id="search-dialog-title" class="drawer__title">Search Simple Life</h2>
         <button type="button" class="icon-btn" command="close" commandfor="search-dialog" data-dialog-close="search-dialog" aria-label="Close search"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="drawer__body">
         <form action="../../search/" method="get" class="form-stack">
           <div class="form-field">
             <label for="search-modal-input">Search tools, oils, or care guides</label>
-            <input id="search-modal-input" name="q" type="search" class="text-input" placeholder="Try: comb, hair tie, castor oil, drying" data-search-modal-input>
+            <input id="search-modal-input" name="q" type="search" class="text-input" placeholder="Try: comb, hair tie, castor oil, drying" autocomplete="off" spellcheck="false" autofocus data-search-modal-input>
           </div>
           <button type="submit" class="btn btn--secondary btn--sm" style="align-self:flex-start">View Full Search Results</button>
         </form>
-        <div data-search-modal-results></div>
+        <div data-search-modal-results aria-live="polite"></div>
       </div>
     </dialog>
 
     <dialog id="cart-drawer" class="drawer-right" closedby="any" aria-labelledby="cart-drawer-title">
       <div class="drawer__header">
-        <h1 id="cart-drawer-title" class="drawer__title">Your Cart</h1>
+        <h2 id="cart-drawer-title" class="drawer__title">Your Cart</h2>
         <button type="button" class="icon-btn" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer" aria-label="Close cart"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <div class="drawer__body" data-cart-drawer-items>
-        <p class="text-muted">Your cart is currently empty.</p>
+      <div class="drawer__body">
+        <div data-kit-savings-notice class="callout-note" hidden>
+          <svg class="icon icon--20" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <p data-kit-savings-text></p>
+        </div>
+        <div data-cart-drawer-items>
+          <p class="text-muted">Your cart is currently empty.</p>
+        </div>
       </div>
       <div class="drawer__footer" data-cart-drawer-footer hidden>
+        <div class="form-field">
+          <label for="drawer-order-note" style="font-size:14px;line-height:20px">Order note (optional)</label>
+          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+        </div>
         <div class="row-between">
           <span>Subtotal</span>
           <strong class="price-tabular" data-cart-drawer-subtotal>$0.00</strong>
@@ -271,7 +279,7 @@
 
     <dialog id="demo-checkout-dialog" class="modal-box" closedby="any" aria-labelledby="demo-checkout-title">
       <div class="drawer__header">
-        <h1 id="demo-checkout-title" class="drawer__title">Demo Checkout Summary</h1>
+        <h2 id="demo-checkout-title" class="drawer__title">Demo Checkout Summary</h2>
         <button type="button" class="icon-btn" command="close" commandfor="demo-checkout-dialog" data-dialog-close="demo-checkout-dialog" aria-label="Close checkout summary"><svg class="icon icon--24" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="drawer__body">
@@ -285,7 +293,8 @@
           <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
           <div class="row-between"><strong>Total (before tax)</strong><strong class="price-tabular" data-checkout-total>$0.00</strong></div>
         </div>
-        <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Cart &amp; Return to Store</button>
+        <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Demo Cart</button>
+        <a href="../../collections/all/" class="btn btn--secondary btn--full">Continue Browsing Collection</a>
       </div>
     </dialog>
 

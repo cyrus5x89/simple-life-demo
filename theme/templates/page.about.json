@@ -12,19 +12,19 @@
       "blocks": {
         "v1": {
           "type": "column",
-          "settings": { "title": "Calm", "text": "<p>Simple tools that feel quiet on your counter and effortless in your hand.</p>" }
+          "settings": { "title": "Calm", "text": "<p>Quiet forms and unhurried daily habits designed to blend into a real bathroom counter.</p>" }
         },
         "v2": {
           "type": "column",
-          "settings": { "title": "Practical", "text": "<p>No charging cables, fragile motors, or complicated multi-step gadgets.</p>" }
+          "settings": { "title": "Practical", "text": "<p>Manual, battery-free mechanics that rinse clean in seconds with warm water.</p>" }
         },
         "v3": {
           "type": "column",
-          "settings": { "title": "Transparent", "text": "<p>Exact millimeter dimensions, honest material labels, and realistic shipping timelines.</p>" }
+          "settings": { "title": "Transparent", "text": "<p>Exact millimeter sizes, accurate satin-feel labeling, and realistic 4–8 day US delivery windows.</p>" }
         },
         "v4": {
           "type": "column",
-          "settings": { "title": "Small-Batch", "text": "<p>Curated thoughtfully for fine, mature, and sensitive everyday hair routines.</p>" }
+          "settings": { "title": "Small-Batch", "text": "<p>A focused three-SKU range chosen to work together rather than cluttering your shelf.</p>" }
         }
       },
       "block_order": ["v1", "v2", "v3", "v4"],

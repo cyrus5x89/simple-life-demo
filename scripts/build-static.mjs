@@ -23,9 +23,49 @@ const esc = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+const safeJsonLd = (obj) =>
+  `<script type="application/ld+json">${JSON.stringify(obj)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')}</script>`;
+
+function breadcrumbJsonLd(crumbs) {
+  if (!crumbs || !crumbs.length) return '';
+  return safeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: c.name,
+      item: `${site.origin}${c.path}`
+    }))
+  });
+}
+
+function linkifySupportEmail(text) {
+  const escaped = esc(text);
+  const emailEsc = esc(site.support_email);
+  return escaped.replaceAll(emailEsc, `<a href="mailto:${emailEsc}">${emailEsc}</a>`);
+}
+
+const IMAGE_DIMS = {
+  'brand-hero-wide': [1600, 900],
+  'og-share': [1200, 630],
+  'about-ritual-table': [1200, 900],
+  'hero-vanity': [1200, 900],
+  'journal-towel-dry': [1200, 900],
+  'step-refill': [1200, 900],
+  'step-rinse': [1200, 900],
+  'pdp-hand-hold': [1000, 1250],
+  'pdp-ritual-kit': [1000, 1250],
+  'pdp-teeth-closeup': [1000, 1250],
+  'tie-hair-closeup': [1000, 1250]
+};
+
 const icons = {
   search: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
-  bag: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+  bag: (sz = 24) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
   menu: (sz = 24) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>`,
   x: (sz = 24) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
   check: (sz = 24) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
@@ -34,35 +74,38 @@ const icons = {
   battery: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`,
   truck: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 17 16 17 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
   info: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
-  zoom: (sz = 16) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`
+  zoom: (sz = 20) => `<svg class="icon icon--${sz}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`
 };
 
-function picture(key, alt, { w = 1200, h = 900, cls = '', lcp = false, hiddenSlide = false } = {}, p) {
+function picture(key, alt, { w, h, cls = '', lcp = false, hiddenSlide = false } = {}, p) {
+  const [dimW, dimH] = IMAGE_DIMS[key] || [1200, 900];
+  const width = w ?? dimW;
+  const height = h ?? dimH;
   const attrs = lcp
     ? 'fetchpriority="high" decoding="async"'
     : hiddenSlide
-      ? 'fetchpriority="low" loading="lazy"'
-      : 'loading="lazy"';
-  return `<picture><source srcset="${p}assets/${key}.webp" type="image/webp"><img src="${p}assets/${key}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" class="${cls}" ${attrs}></picture>`;
+      ? 'fetchpriority="low" loading="lazy" decoding="async"'
+      : 'loading="lazy" decoding="async"';
+  return `<picture><source srcset="${p}assets/${key}.webp" type="image/webp"><img src="${p}assets/${key}.jpg" alt="${esc(alt)}" width="${width}" height="${height}" class="${cls}" ${attrs}></picture>`;
 }
 
-function productCard(prod, order, p, { showQuickAdd = true } = {}) {
+function productCard(prod, order, p, { showQuickAdd = true, headingTag = 'h3', lcp = false, colClass = 'card-col-3' } = {}) {
   const compareHtml = prod.compare_display
     ? `<span class="product-card__compare price-tabular">${prod.compare_display}</span>`
     : '';
   const badgeHtml = prod.savings_display ? `<span class="tag-plain">${esc(prod.savings_display)}</span>` : '';
   return `
-    <article class="product-card card-col-3" data-product-card data-product-handle="${esc(prod.handle)}" data-type="${esc(prod.type)}" data-stage="${esc(prod.ritual_stage)}" data-price="${prod.price}" data-order="${order}">
+    <article class="product-card ${colClass}" data-product-card data-product-handle="${esc(prod.handle)}" data-type="${esc(prod.type)}" data-stage="${esc(prod.ritual_stage)}" data-price="${prod.price}" data-order="${order}">
       <a href="${p}products/${prod.handle}/" class="product-card__media" aria-label="View ${esc(prod.title)}">
-        ${picture(prod.primary_image, prod.gallery[0].alt, { w: 1000, h: 1250, cls: 'product-card__img' }, p)}
-        ${picture(prod.secondary_image, '', { w: 1000, h: 1250, cls: 'product-card__img product-card__img--alt' }, p)}
+        ${picture(prod.primary_image, prod.gallery[0].alt, { cls: 'product-card__img', lcp }, p)}
+        ${picture(prod.secondary_image, '', { cls: 'product-card__img product-card__img--alt', hiddenSlide: true }, p)}
       </a>
       <div class="product-card__body">
         <div class="product-card__meta">
           <span>${esc(prod.ritual_stage)}</span>
           ${badgeHtml}
         </div>
-        <h3 class="product-card__title"><a href="${p}products/${prod.handle}/">${esc(prod.title)}</a></h3>
+        <${headingTag} class="product-card__title"><a href="${p}products/${prod.handle}/">${esc(prod.title)}</a></${headingTag}>
         <p class="product-card__desc">${esc(prod.card_summary)}</p>
         <div class="product-card__specs">
           <span><strong>Best for:</strong> ${esc(prod.best_for)}</span>
@@ -84,23 +127,37 @@ function productCard(prod, order, p, { showQuickAdd = true } = {}) {
     </article>`;
 }
 
-function blogCard(article, p) {
+function blogCard(article, p, { headingTag = 'h3', colClass = 'card-col-3', lcp = false } = {}) {
   return `
-    <article class="blog-card card-col-3" data-article-card data-topic="${esc(article.topic)}">
+    <article class="blog-card ${colClass}" data-article-card data-topic="${esc(article.topic)}">
       <a href="${p}blogs/journal/${article.slug}/" class="blog-card__media">
-        ${picture(article.image, article.image_alt, { w: 1200, h: 900, cls: `blog-card__img${article.image === 'pdp-hand-hold' ? ' img-pos-top' : ''}` }, p)}
+        ${picture(article.image, article.image_alt, { cls: `blog-card__img${article.image === 'pdp-hand-hold' ? ' img-pos-top' : ''}`, lcp }, p)}
       </a>
       <div class="blog-card__body">
         <p class="product-card__meta"><span>${esc(article.topic)}</span><span>${esc(article.read_time)}</span></p>
-        <h3 class="blog-card__title"><a href="${p}blogs/journal/${article.slug}/">${esc(article.title)}</a></h3>
+        <${headingTag} class="blog-card__title"><a href="${p}blogs/journal/${article.slug}/">${esc(article.title)}</a></${headingTag}>
         <p class="blog-card__desc">${esc(article.excerpt)}</p>
         <a href="${p}blogs/journal/${article.slug}/" class="inline-link mt-16">Read Guide</a>
       </div>
     </article>`;
 }
 
-function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav = '', lcpPreload = null, extraJsonLd = '' }) {
-  const p = depth === 0 ? './' : '../'.repeat(depth);
+function layout({
+  depth,
+  rootPrefix = null,
+  title,
+  description,
+  canonicalPath,
+  bodyHtml,
+  activeNav = '',
+  lcpPreload = null,
+  extraJsonLd = '',
+  ogType = 'website',
+  ogImage = 'og-share.jpg',
+  bodyClass = '',
+  breadcrumbs = null
+}) {
+  const p = rootPrefix ?? (depth === 0 ? './' : '../'.repeat(depth));
   const scheme1 = dawnSettings.color_schemes['scheme-1'].settings;
   const scheme2 = dawnSettings.color_schemes['scheme-2'].settings;
   const scheme3 = dawnSettings.color_schemes['scheme-3'].settings;
@@ -109,6 +166,14 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
 
   const navLink = (href, label, key) =>
     `<a href="${p}${href}" class="site-nav__link"${activeNav === key ? ' aria-current="page"' : ''}>${label}</a>`;
+
+  const orgJsonLd = safeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legal_name,
+    url: site.origin,
+    email: site.support_email
+  });
 
   return `<!doctype html>
 <html lang="en">
@@ -120,17 +185,14 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
     <link rel="icon" type="image/svg+xml" href="${p}assets/favicon.svg">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="${esc(ogType)}">
     <meta property="og:site_name" content="${esc(site.legal_name)}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${site.origin}${canonicalPath}">
-    <meta property="og:image" content="${site.origin}/assets/og-share.jpg">
+    <meta property="og:image" content="${site.origin}/assets/${esc(ogImage)}">
     <meta name="twitter:card" content="summary_large_image">
     ${lcpPreload ? `<link rel="preload" as="image" href="${p}assets/${lcpPreload}.webp" type="image/webp" fetchpriority="high">` : ''}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${p}assets/dawn-storefront.css">
     <style>
       :root {
@@ -143,12 +205,11 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
         --color-callout-ink: ${scheme5.text};
       }
     </style>
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Organization","name":"${esc(site.legal_name)}","url":"${site.origin}","email":"${site.support_email}"}
-    </script>
+    ${orgJsonLd}
+    ${breadcrumbJsonLd(breadcrumbs)}
     ${extraJsonLd}
   </head>
-  <body data-root-prefix="${p}">
+  <body${bodyClass ? ` class="${esc(bodyClass)}"` : ''} data-root-prefix="${p}">
     <a class="skip-link" href="#MainContent">Skip to main content</a>
 
     <div class="announcement-bar" role="region" aria-label="Store announcements">
@@ -181,8 +242,8 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
           <button type="button" class="icon-btn" command="show-modal" commandfor="search-dialog" data-dialog-open="search-dialog" aria-label="Search store">
             ${icons.search(20)}
           </button>
-          <button type="button" class="cart-btn" command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart">
-            ${icons.bag(20)}
+          <button type="button" class="cart-btn" data-cart-trigger command="show-modal" commandfor="cart-drawer" data-dialog-open="cart-drawer" aria-label="Open cart (0 items)">
+            ${icons.bag(24)}
             <span class="cart-btn__label">Cart</span>
             <span class="cart-btn__count" data-cart-count>0</span>
           </button>
@@ -204,7 +265,7 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
           <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted);max-width:44ch;margin-bottom:12px">
             ${esc(site.tagline)} Thoughtful, non-medical tools for fine, mature, and sensitive hair routines.
           </p>
-          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:${site.support_email}">${site.support_email}</a></p>
+          <p style="font-size:14px;line-height:20px">Email: <a href="mailto:${site.support_email}">${site.support_email}</a> <span class="text-muted">(preview placeholder inbox)</span></p>
         </div>
 
         <div class="site-footer__col">
@@ -213,7 +274,7 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
             <li><a href="${p}collections/all/">All Ritual Tools</a></li>
             <li><a href="${p}products/no-mess-scalp-oiling-ritual-kit/">Complete Ritual Kit</a></li>
             <li><a href="${p}products/precision-scalp-oil-applicator-comb/">Scalp Oil Applicator Comb</a></li>
-            <li><a href="${p}products/gentle-22mm-satin-feel-hair-tie/">22mm Satin-Feel Hair Tie</a></li>
+            <li><a href="${p}products/gentle-22mm-satin-feel-hair-tie/">22 mm Satin-Feel Hair Tie</a></li>
             <li><a href="${p}cart/">Your Cart</a></li>
           </ul>
         </div>
@@ -249,7 +310,7 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
 
     <dialog id="mobile-menu-dialog" class="drawer-left" closedby="any" aria-labelledby="mobile-menu-title">
       <div class="drawer__header">
-        <h1 id="mobile-menu-title" class="drawer__title">Menu</h1>
+        <h2 id="mobile-menu-title" class="drawer__title">Menu</h2>
         <button type="button" class="icon-btn" command="close" commandfor="mobile-menu-dialog" data-dialog-close="mobile-menu-dialog" aria-label="Close menu">${icons.x(24)}</button>
       </div>
       <nav class="drawer__body" aria-label="Mobile navigation">
@@ -267,30 +328,40 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
 
     <dialog id="search-dialog" class="modal-box" closedby="any" aria-labelledby="search-dialog-title">
       <div class="drawer__header">
-        <h1 id="search-dialog-title" class="drawer__title">Search Simple Life</h1>
+        <h2 id="search-dialog-title" class="drawer__title">Search Simple Life</h2>
         <button type="button" class="icon-btn" command="close" commandfor="search-dialog" data-dialog-close="search-dialog" aria-label="Close search">${icons.x(24)}</button>
       </div>
       <div class="drawer__body">
         <form action="${p}search/" method="get" class="form-stack">
           <div class="form-field">
             <label for="search-modal-input">Search tools, oils, or care guides</label>
-            <input id="search-modal-input" name="q" type="search" class="text-input" placeholder="Try: comb, hair tie, castor oil, drying" data-search-modal-input>
+            <input id="search-modal-input" name="q" type="search" class="text-input" placeholder="Try: comb, hair tie, castor oil, drying" autocomplete="off" spellcheck="false" autofocus data-search-modal-input>
           </div>
           <button type="submit" class="btn btn--secondary btn--sm" style="align-self:flex-start">View Full Search Results</button>
         </form>
-        <div data-search-modal-results></div>
+        <div data-search-modal-results aria-live="polite"></div>
       </div>
     </dialog>
 
     <dialog id="cart-drawer" class="drawer-right" closedby="any" aria-labelledby="cart-drawer-title">
       <div class="drawer__header">
-        <h1 id="cart-drawer-title" class="drawer__title">Your Cart</h1>
+        <h2 id="cart-drawer-title" class="drawer__title">Your Cart</h2>
         <button type="button" class="icon-btn" command="close" commandfor="cart-drawer" data-dialog-close="cart-drawer" aria-label="Close cart">${icons.x(24)}</button>
       </div>
-      <div class="drawer__body" data-cart-drawer-items>
-        <p class="text-muted">Your cart is currently empty.</p>
+      <div class="drawer__body">
+        <div data-kit-savings-notice class="callout-note" hidden>
+          ${icons.info(20)}
+          <p data-kit-savings-text></p>
+        </div>
+        <div data-cart-drawer-items>
+          <p class="text-muted">Your cart is currently empty.</p>
+        </div>
       </div>
       <div class="drawer__footer" data-cart-drawer-footer hidden>
+        <div class="form-field">
+          <label for="drawer-order-note" style="font-size:14px;line-height:20px">Order note (optional)</label>
+          <textarea id="drawer-order-note" name="note" class="textarea-input" rows="2" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+        </div>
         <div class="row-between">
           <span>Subtotal</span>
           <strong class="price-tabular" data-cart-drawer-subtotal>$0.00</strong>
@@ -303,7 +374,7 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
 
     <dialog id="demo-checkout-dialog" class="modal-box" closedby="any" aria-labelledby="demo-checkout-title">
       <div class="drawer__header">
-        <h1 id="demo-checkout-title" class="drawer__title">Demo Checkout Summary</h1>
+        <h2 id="demo-checkout-title" class="drawer__title">Demo Checkout Summary</h2>
         <button type="button" class="icon-btn" command="close" commandfor="demo-checkout-dialog" data-dialog-close="demo-checkout-dialog" aria-label="Close checkout summary">${icons.x(24)}</button>
       </div>
       <div class="drawer__body">
@@ -317,7 +388,8 @@ function layout({ depth, title, description, canonicalPath, bodyHtml, activeNav 
           <div class="row-between" style="font-size:14px;color:var(--color-ink-muted)"><span>Returns</span><span>30-day return window</span></div>
           <div class="row-between"><strong>Total (before tax)</strong><strong class="price-tabular" data-checkout-total>$0.00</strong></div>
         </div>
-        <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Cart &amp; Return to Store</button>
+        <button type="button" class="btn btn--primary btn--full" data-clear-demo-cart>Clear Demo Cart</button>
+        <a href="${p}collections/all/" class="btn btn--secondary btn--full">Continue Browsing Collection</a>
       </div>
     </dialog>
 
@@ -402,7 +474,7 @@ function renderHome() {
             <div class="info-card__body">
               <p class="eyebrow" style="margin-bottom:0">Step 1</p>
               <h3 class="info-card__title">Prepare and fill</h3>
-              <p class="info-card__desc">Add lightweight oil or watery serum into the 30 ml chamber. Keep hair lifted loosely with the gentle 22mm tie.</p>
+              <p class="info-card__desc">Add lightweight oil or watery serum into the 30 ml chamber. Keep hair lifted loosely with the gentle 22 mm satin-feel tie.</p>
             </div>
           </article>
           <article class="info-card card-col-3">
@@ -446,7 +518,7 @@ function renderHome() {
           <p>At just 58 &times; 58 &times; 60 mm (roughly egg-sized and 63g), the Precision Applicator Comb sits effortlessly between your fingertips and stands roughly at the shoulder of a standard 30 ml dropper bottle.</p>
           <ul class="fact-list">
             <li class="fact-list__item"><span class="fact-list__label">Dimensions</span><strong>58 &times; 58 &times; 60 mm</strong></li>
-            <li class="fact-list__item"><span class="fact-list__label">Dispensing tips</span><strong>15 chrome rollers</strong></li>
+            <li class="fact-list__item"><span class="fact-list__label">Dispensing tips</span><strong>15 chrome-finish stainless-steel</strong></li>
             <li class="fact-list__item"><span class="fact-list__label">Massage teeth</span><strong>6 soft matte-black</strong></li>
             <li class="fact-list__item"><span class="fact-list__label">Tank &amp; port</span><strong>30 ml &middot; 16 mm port</strong></li>
           </ul>
@@ -461,7 +533,7 @@ function renderHome() {
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Complete Value</p>
           <h2 class="h2">The Complete Ritual Kit</h2>
-          <p>Pair the compact applicator comb ($29.95) with our generous ~100 mm blush-champagne 22mm satin-feel hair tie ($27.95). Bought separately they total $57.90; together in the Ritual Kit they are $44.95—saving $12.95 with zero hidden fees.</p>
+          <p>Pair the compact applicator comb ($29.95) with our generous ~100 mm blush-champagne 22 mm satin-feel hair tie ($27.95). Bought separately they total $57.90; together in the Ritual Kit they are $44.95—saving $12.95 with zero hidden fees.</p>
           <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="btn btn--primary">View the Ritual Kit &mdash; $44.95</a>
         </div>
       </div>
@@ -503,11 +575,12 @@ function renderHome() {
         <h2 class="h2">Quiet notes for simpler hair rituals</h2>
         <p>Occasional guides on gentle pre-wash care, oil textures, and low-heat drying habits. No spam and no flash-sale noise.</p>
         <form class="newsletter-form" data-newsletter-form novalidate>
-          <label for="home-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Email address</label>
-          <input id="home-email" type="email" class="text-input" placeholder="you@example.com" required>
+          <label for="home-email" class="sr-only">Email address</label>
+          <input id="home-email" name="email" type="email" class="text-input" placeholder="you@example.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="home-email-error" required>
           <button type="submit" class="btn btn--primary">Subscribe</button>
         </form>
-        <p class="form-status mt-16" data-newsletter-status role="status" aria-live="polite" hidden></p>
+        <p id="home-email-error" class="field-error mt-16" data-newsletter-error role="alert"></p>
+        <p class="form-status mt-16" data-newsletter-status role="status" aria-live="polite"></p>
       </div>
     </section>`;
 
@@ -516,7 +589,7 @@ function renderHome() {
     layout({
       depth: 0,
       title: 'Simple Life — Calm Hair & Scalp Ritual Tools',
-      description: 'Thoughtful, battery-free scalp oil applicator comb, gentle 22mm satin-feel hair tie, and practical pre-wash care guides from Simple Life LLC.',
+      description: 'Thoughtful, battery-free scalp oil applicator comb, gentle 22 mm satin-feel hair tie, and practical pre-wash care guides from Simple Life LLC.',
       canonicalPath: '/',
       bodyHtml: body,
       lcpPreload: 'brand-hero-wide'
@@ -534,15 +607,15 @@ function renderCollectionsList() {
         <p class="lead mb-32">Shop calm, everyday tools curated for clean pre-wash scalp care and gentle drying routines.</p>
         <div class="grid-cards">
           <article class="info-card card-col-2">
-            <a href="${p}collections/all/" class="info-card__media">${picture('brand-hero-wide', 'Full Hair and Scalp Rituals collection on sunlit limestone', { w: 1600, h: 900, cls: 'info-card__img' }, p)}</a>
+            <a href="${p}collections/all/" class="info-card__media">${picture('brand-hero-wide', 'Full Hair and Scalp Rituals collection on sunlit limestone', { cls: 'info-card__img', lcp: true }, p)}</a>
             <div class="info-card__body">
               <h2 class="info-card__title"><a href="${p}collections/all/">Hair &amp; Scalp Rituals (3)</a></h2>
-              <p class="info-card__desc">Our complete range: the compact applicator comb, gentle 22mm satin-feel hair tie, and complete ritual kit.</p>
+              <p class="info-card__desc">Our complete range: the compact applicator comb, gentle 22 mm satin-feel hair tie, and complete ritual kit.</p>
               <a href="${p}collections/all/" class="inline-link mt-16">Browse Collection</a>
             </div>
           </article>
           <article class="info-card card-col-2">
-            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'Kits and gentle accessories flatlay on pale oak tray', { w: 1000, h: 1250, cls: 'info-card__img' }, p)}</a>
+            <a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="info-card__media">${picture('pdp-ritual-kit', 'Kits and gentle accessories flatlay on pale oak tray', { cls: 'info-card__img', lcp: true }, p)}</a>
             <div class="info-card__body">
               <h2 class="info-card__title"><a href="${p}products/no-mess-scalp-oiling-ritual-kit/">The Complete Ritual Kit</a></h2>
               <p class="info-card__desc">Pair both essentials together for $44.95 ($57.90 combined value&mdash;save $12.95).</p>
@@ -560,7 +633,11 @@ function renderCollectionsList() {
       description: 'Browse Simple Life LLC hair and scalp ritual collections.',
       canonicalPath: '/collections/',
       bodyHtml: body,
-      activeNav: 'shop'
+      lcpPreload: 'brand-hero-wide',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Collections', path: '/collections/' }
+      ]
     })
   );
 }
@@ -583,7 +660,7 @@ function renderCollectionAll() {
             <button type="button" class="filter-pill" data-filter-pill="Hair Accessory" aria-pressed="false">Hair Accessories</button>
           </div>
           <div class="facets__right">
-            <span data-collection-count>3 products</span>
+            <span data-collection-count aria-live="polite">3 products</span>
             <label for="sort-select" class="text-muted">Sort:</label>
             <select id="sort-select" class="select-input" data-sort-select>
               <option value="featured">Featured</option>
@@ -594,18 +671,18 @@ function renderCollectionAll() {
         </div>
 
         <div class="grid-cards" data-collection-grid>
-          ${products.map((prod, i) => productCard(prod, i, p)).join('')}
+          ${products.map((prod, i) => productCard(prod, i, p, { headingTag: 'h2', lcp: i < 3 })).join('')}
         </div>
       </div>
     </section>
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Everyday calm hair care tools arranged on raw oatmeal linen cloth', { w: 1200, h: 900, cls: 'split__img' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Everyday calm hair care tools arranged on raw oatmeal linen cloth', { cls: 'split__img' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Not Sure Where to Start?</p>
           <h2 class="h2">See the full 5-step pre-wash &amp; gentle drying guide.</h2>
-          <p>Learn which oils flow smoothly through the 15 chrome roller tips, how to section hair calmly, and why waffle-towel blotting makes wash day easier on fine hair.</p>
+          <p>Learn which oils flow smoothly through the 15 chrome-finish stainless-steel roller-ball tips, how to section hair calmly, and why waffle-towel blotting makes wash day easier on fine hair.</p>
           <a href="${p}pages/how-it-works/" class="btn btn--secondary">How It Works</a>
         </div>
       </div>
@@ -619,7 +696,13 @@ function renderCollectionAll() {
       description: col.description,
       canonicalPath: '/collections/all/',
       bodyHtml: body,
-      activeNav: 'shop'
+      activeNav: 'shop',
+      lcpPreload: products[0].primary_image,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Collections', path: '/collections/' },
+        { name: col.title, path: '/collections/all/' }
+      ]
     })
   );
 }
@@ -633,7 +716,7 @@ function renderPdp(prod) {
 
   const upgradeHtml =
     prod.handle === 'precision-scalp-oil-applicator-comb'
-      ? `<div class="upgrade-box"><strong>Want the complete two-piece routine?</strong><p>Add the gentle ~100 mm blush 22mm hair tie in the Ritual Kit for $44.95 total ($57.90 combined value&mdash;save $12.95).</p><a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="inline-link">View the Complete Ritual Kit</a></div>`
+      ? `<div class="upgrade-box"><strong>Want the complete two-piece routine?</strong><p>Add the gentle ~100 mm blush 22 mm satin-feel hair tie in the Ritual Kit for $44.95 total ($57.90 combined value&mdash;save $12.95).</p><a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="inline-link">View the Complete Ritual Kit</a></div>`
       : prod.handle === 'gentle-22mm-satin-feel-hair-tie'
         ? `<div class="upgrade-box"><strong>Pairing with scalp oil?</strong><p>Save $12.95 by getting the tie together with our compact applicator comb in the Ritual Kit ($44.95).</p><a href="${p}products/no-mess-scalp-oiling-ritual-kit/" class="inline-link">View the Complete Ritual Kit</a></div>`
         : '';
@@ -647,32 +730,37 @@ function renderPdp(prod) {
             <p class="eyebrow">Side-by-Side</p>
             <h2 class="h2">Glass Dropper vs. Precision Applicator Comb</h2>
           </div>
-          <table class="specs-table">
-            <thead><tr><th>Detail</th><th>Traditional Glass Dropper</th><th>Simple Life Applicator Comb</th></tr></thead>
-            <tbody>
-              <tr><th>Where oil lands</th><td>Often coats hair lengths and drips</td><td>Guided straight onto scalp part lines</td></tr>
-              <tr><th>Hands during application</th><td>Oily fingertips needing constant wiping</td><td>Clean, dry fingertip grip on outer dome</td></tr>
-              <tr><th>Flow control</th><td>Squeeze-bulb guesswork</td><td>15 rounded chrome roller-ball tips</td></tr>
-              <tr><th>Cleanup</th><td>Wipe bottle neck</td><td>20-second warm-water rinse via 16 mm port</td></tr>
-            </tbody>
-          </table>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Glass Dropper versus Precision Applicator Comb comparison">
+            <table class="specs-table">
+              <thead><tr><th scope="col">Detail</th><th scope="col">Traditional Glass Dropper</th><th scope="col">Simple Life Applicator Comb</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Where oil lands</th><td>Often coats hair lengths and drips</td><td>Guided straight onto scalp part lines</td></tr>
+                <tr><th scope="row">Hands during application</th><td>Oily fingertips needing constant wiping</td><td>Clean, dry fingertip grip on outer dome</td></tr>
+                <tr><th scope="row">Flow control</th><td>Squeeze-bulb guesswork</td><td>15 chrome-finish stainless-steel roller-ball tips</td></tr>
+                <tr><th scope="row">Cleanup</th><td>Wipe bottle neck</td><td>20-second warm-water rinse via 16 mm port</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>`
       : '';
 
-  const jsonLd = `<script type="application/ld+json">${JSON.stringify({
+  const jsonLd = safeJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: prod.title,
+    sku: prod.sku,
     description: prod.summary,
+    image: prod.gallery.map((g) => `${site.origin}/assets/${g.key}.jpg`),
     brand: { '@type': 'Brand', name: site.brand_name },
     offers: {
       '@type': 'Offer',
+      url: `${site.origin}/products/${prod.handle}/`,
       priceCurrency: 'USD',
       price: (prod.price / 100).toFixed(2),
       availability: 'https://schema.org/InStock'
     }
-  })}</script>`;
+  });
 
   const body = `
     <section class="section--compact scheme-canvas">
@@ -684,28 +772,30 @@ function renderPdp(prod) {
         </nav>
 
         <div class="pdp">
-          <div class="pdp__media" data-gallery>
+          <div class="pdp__media" data-gallery data-gallery-title="${esc(prod.short_title)}">
             <div class="gallery__stage">
               ${prod.gallery
                 .map(
                   (g, i) => `
                   <div data-gallery-slide="${i}"${i === 0 ? '' : ' hidden'}>
-                    ${picture(g.key, g.alt, { w: 1000, h: 1250, cls: 'gallery__img', lcp: i === 0, hiddenSlide: i > 0 }, p)}
+                    ${picture(g.key, g.alt, { cls: 'gallery__img', lcp: i === 0, hiddenSlide: i > 0 }, p)}
                   </div>`
                 )
                 .join('')}
               <button type="button" class="gallery__zoom-btn" data-lightbox-open aria-label="Enlarge product photo">
-                ${icons.zoom(16)}<span>Zoom</span>
+                ${icons.zoom(20)}<span>Zoom</span>
               </button>
             </div>
-            <div class="gallery__thumbs" role="group" aria-label="Product gallery views">
+            <div class="gallery__thumbs" style="--thumb-count:${prod.gallery.length}" role="group" aria-label="Product gallery views">
               ${prod.gallery
-                .map(
-                  (g, i) => `
-                  <button type="button" class="gallery__thumb${i === 0 ? ' is-active' : ''}" data-gallery-thumb="${i}" aria-pressed="${i === 0}" aria-label="Show photo ${i + 1}">
-                    <img src="${p}assets/${g.key}.jpg" alt="" width="120" height="120" loading="lazy">
-                  </button>`
-                )
+                .map((g, i) => {
+                  const [tw, th] = IMAGE_DIMS[g.key] || [1000, 1250];
+                  const thumbH = Math.round((120 * th) / tw);
+                  return `
+                  <button type="button" class="gallery__thumb${i === 0 ? ' is-active' : ''}" data-gallery-thumb="${i}" aria-pressed="${i === 0}" aria-label="Show photo ${i + 1} of ${prod.gallery.length}: ${esc(g.alt)}">
+                    <img src="${p}assets/${g.key}.jpg" alt="" width="120" height="${thumbH}" loading="lazy">
+                  </button>`;
+                })
                 .join('')}
             </div>
           </div>
@@ -720,10 +810,10 @@ function renderPdp(prod) {
             <p class="pdp__summary">${esc(prod.summary)}</p>
 
             <div class="form-field">
-              <span style="font-size:14px;font-weight:600">Quantity</span>
-              <div class="qty-picker">
+              <span id="pdp-qty-label" style="font-size:14px;font-weight:600">Quantity</span>
+              <div class="qty-picker" role="group" aria-labelledby="pdp-qty-label">
                 <button type="button" class="qty-btn" data-pdp-qty-dec aria-label="Decrease quantity">-</button>
-                <span class="qty-val" data-pdp-qty>1</span>
+                <span class="qty-val" data-pdp-qty aria-live="polite" aria-atomic="true">1</span>
                 <button type="button" class="qty-btn" data-pdp-qty-inc aria-label="Increase quantity">+</button>
               </div>
             </div>
@@ -747,11 +837,13 @@ function renderPdp(prod) {
               <p><strong>Care Note:</strong> ${esc(prod.care_note)}</p>
             </div>
 
-            <table class="specs-table" aria-label="Product specifications">
-              <tbody>
-                ${prod.specs.map((s) => `<tr><th>${esc(s.label)}</th><td>${esc(s.value)}</td></tr>`).join('')}
-              </tbody>
-            </table>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Product specifications">
+              <table class="specs-table" aria-label="Product specifications">
+                <tbody>
+                  ${prod.specs.map((s) => `<tr><th scope="row">${esc(s.label)}</th><td>${esc(s.value)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
 
             <div class="accordion">
               <details><summary>What&apos;s Included &amp; Exact Size</summary><div class="accordion__content"><p>${esc(prod.tabs.included)}</p></div></details>
@@ -773,7 +865,7 @@ function renderPdp(prod) {
           <h2 class="h2">Pair with your ritual</h2>
         </div>
         <div class="grid-cards">
-          ${related.map((item, i) => productCard(item, i, p)).join('')}
+          ${related.map((item, i) => productCard(item, i, p, { colClass: 'card-col-2' })).join('')}
         </div>
       </div>
     </section>
@@ -783,15 +875,20 @@ function renderPdp(prod) {
         <span class="sticky-atc__title">${esc(prod.short_title)}</span>
         <span class="sticky-atc__price price-tabular">${prod.price_display}</span>
       </div>
-      <button type="button" class="btn btn--primary btn--sm" data-add-product data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}">Add to Cart</button>
+      <button type="button" class="btn btn--primary btn--sm" data-add-product data-sticky-atc-btn data-handle="${prod.handle}" data-title="${esc(prod.title)}" data-price="${prod.price}" data-image="${prod.primary_image}">Add to Cart</button>
     </div>
 
     <dialog id="lightbox-dialog" class="lightbox-modal" closedby="any" aria-labelledby="lightbox-title">
       <div class="drawer__header">
-        <h1 id="lightbox-title" class="drawer__title">${esc(prod.short_title)}</h1>
+        <h2 id="lightbox-title" class="drawer__title">${esc(prod.short_title)} (1 of ${prod.gallery.length})</h2>
         <button type="button" class="icon-btn" command="close" commandfor="lightbox-dialog" data-dialog-close="lightbox-dialog" aria-label="Close zoom view">${icons.x(24)}</button>
       </div>
-      <img id="lightbox-img" class="lightbox-modal__img" src="${p}assets/${prod.primary_image}.jpg" alt="">
+      <img id="lightbox-img" class="lightbox-modal__img" src="${p}assets/${prod.primary_image}.jpg" alt="${esc(prod.gallery[0].alt)}">
+      <div class="lightbox-modal__footer">
+        <button type="button" class="btn btn--secondary btn--sm" data-lightbox-prev aria-label="Previous product photo">Previous</button>
+        <span class="text-muted" style="font-size:14px;line-height:20px" data-lightbox-counter aria-live="polite">1 / ${prod.gallery.length}</span>
+        <button type="button" class="btn btn--secondary btn--sm" data-lightbox-next aria-label="Next product photo">Next</button>
+      </div>
     </dialog>`;
 
   writePage(
@@ -802,9 +899,16 @@ function renderPdp(prod) {
       description: prod.card_summary,
       canonicalPath: `/products/${prod.handle}/`,
       bodyHtml: body,
-      activeNav: 'shop',
       lcpPreload: prod.primary_image,
-      extraJsonLd: jsonLd
+      extraJsonLd: jsonLd,
+      ogType: 'product',
+      ogImage: `${prod.primary_image}.jpg`,
+      bodyClass: 'has-sticky-atc',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Hair & Scalp Rituals', path: '/collections/all/' },
+        { name: prod.title, path: `/products/${prod.handle}/` }
+      ]
     })
   );
 }
@@ -819,13 +923,13 @@ function renderCartPage() {
 
         <div data-kit-savings-notice class="callout-note mb-24" hidden>
           ${icons.info(20)}
-          <p><strong>Helpful value note:</strong> You have both the Precision Comb ($29.95) and the 22mm Hair Tie ($27.95) in your cart ($57.90 combined). We never alter your cart automatically, though the <a href="${p}products/no-mess-scalp-oiling-ritual-kit/">Complete Ritual Kit</a> pairs both for <strong>$44.95</strong> (save $12.95).</p>
+          <p data-kit-savings-text><strong>Helpful value note:</strong> You have both the Precision Comb ($29.95) and the 22 mm Hair Tie ($27.95) in your cart ($57.90 combined). We never alter your cart automatically, though the <a href="${p}products/no-mess-scalp-oiling-ritual-kit/">Complete Ritual Kit</a> pairs both for <strong>$44.95</strong> (save $12.95).</p>
         </div>
 
         <div data-cart-page-empty class="section--compact" style="text-align:center;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);padding:48px 24px">
           <h2 class="h2 mb-16">Your cart is currently empty.</h2>
           <p class="lead mb-24" style="margin-inline:auto">Explore our three calm, battery-free essentials for pre-wash scalp care and gentle hair holds.</p>
-          <a href="${p}collections/all/" class="btn btn--primary">Explore the Ritual</a>
+          <a href="${p}collections/all/" class="btn btn--primary" data-empty-cart-cta>Explore the Ritual</a>
         </div>
 
         <div class="cart-layout" data-cart-page-summary hidden>
@@ -833,10 +937,10 @@ function renderCartPage() {
           <aside class="cart-layout__summary" aria-label="Order summary">
             <h2 class="h3">Order Summary</h2>
             <div class="row-between"><span>Subtotal</span><strong class="price-tabular" data-cart-page-subtotal>$0.00</strong></div>
-            <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted)">Tracked US shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery. 30-day returns on clean, dry, unused items.</p>
+            <p style="font-size:14px;line-height:20px;color:var(--color-ink-muted)">Tracked US shipping: 1&ndash;3 business days processing + 4&ndash;8 business days delivery. 30-day returns on clean, dry, empty, unused items.</p>
             <div class="form-field">
               <label for="cart-order-note">Order note (optional)</label>
-              <textarea id="cart-order-note" class="textarea-input" rows="3" placeholder="Gift note or delivery question..." data-cart-note></textarea>
+              <textarea id="cart-order-note" name="note" class="textarea-input" rows="3" placeholder="Gift note or delivery question..." data-cart-note></textarea>
             </div>
             <button type="button" class="btn btn--primary btn--full" data-open-checkout>Proceed to Demo Checkout</button>
             <a href="${p}collections/all/" class="btn btn--secondary btn--full">Continue Shopping</a>
@@ -859,7 +963,11 @@ function renderCartPage() {
       title: 'Your Cart | Simple Life',
       description: 'Review your Simple Life LLC scalp and hair ritual order.',
       canonicalPath: '/cart/',
-      bodyHtml: body
+      bodyHtml: body,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Your Cart', path: '/cart/' }
+      ]
     })
   );
 }
@@ -875,7 +983,7 @@ function renderAbout() {
             <p class="eyebrow" style="margin-bottom:0">About Simple Life LLC</p>
             <h1 class="h1">Calm tools for real mornings—without the noise.</h1>
             <p>Simple Life LLC is a small US wellness shop created for women who want straightforward, trustworthy hair and scalp care tools without hype, cords, or confusing 10-step regimens.</p>
-            <p>We measure every item honestly, disclose what each tool ships with (dry and empty, no oil included), and write practical guides covering everything from light oil compatibility to gentle towel drying.</p>
+            <p>We measure every item honestly, disclose that our Precision Scalp Oil Applicator Comb ships dry and empty without oil, and write practical guides covering everything from light oil compatibility to gentle towel drying.</p>
           </div>
           <div class="split__media">${picture('about-ritual-table', 'Calm everyday hair care table with folded waffle towel, wooden comb, amber oil bottle, blush hair tie, and compact comb', { w: 1200, h: 900, cls: 'split__img', lcp: true }, p)}</div>
         </div>
@@ -916,7 +1024,11 @@ function renderAbout() {
       canonicalPath: '/pages/about/',
       bodyHtml: body,
       activeNav: 'about',
-      lcpPreload: 'about-ritual-table'
+      lcpPreload: 'about-ritual-table',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'About Simple Life', path: '/pages/about/' }
+      ]
     })
   );
 }
@@ -927,14 +1039,14 @@ function renderHowItWorks() {
     {
       num: 'Step 1 · Prepare',
       title: 'Choose a lightweight oil and section softly',
-      text: 'Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22mm satin-feel hair tie to keep shoulders clear.',
+      text: 'Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22 mm satin-feel hair tie to keep shoulders clear.',
       img: 'step-refill',
       alt: 'Hands drawing pale botanical oil into a glass dropper beside the compact applicator comb'
     },
     {
       num: 'Step 2 · Apply',
       title: 'Glide gently along four part lines',
-      text: 'Pinch the egg-sized 58 mm dome lightly between fingertips and sweep from front to crown along four simple part lines. Let the 15 chrome roller-ball tips do the work with feather-light pressure—never scrub or tug fine hair.',
+      text: 'Pinch the egg-sized 58 mm dome lightly between fingertips and sweep from front to crown along four simple part lines. Let the 15 chrome-finish stainless-steel roller-ball tips do the work with feather-light pressure—never scrub or tug fine hair.',
       img: 'pdp-hand-hold',
       alt: 'Woman gliding the compact champagne-gold comb smoothly along her center hair part',
       portrait: true
@@ -942,7 +1054,7 @@ function renderHowItWorks() {
     {
       num: 'Step 3 · Wash & Rinse',
       title: 'Cleanse gently in warm—not hot—water',
-      text: 'Wait for the time listed on your chosen oil bottle. Emulsify mild shampoo with warm water in your palms first, massage your scalp gently with fingertips, and apply conditioner only from mid-length to ends. Rinse the empty comb under warm tap water for 20 seconds right after.',
+      text: 'Wait for the time listed on your chosen oil bottle. Emulsify mild shampoo with warm water in your palms first, massage your scalp gently with fingertips, and apply conditioner only from mid-length to ends. Rinse the empty comb under warm tap water with a drop of mild shampoo for 20 seconds right after.',
       img: 'step-rinse',
       alt: 'Hands rinsing the compact applicator comb under warm tap water over a ceramic sink'
     },
@@ -977,7 +1089,7 @@ function renderHowItWorks() {
         (st, idx) => `
       <section class="section--compact ${idx % 2 === 1 ? 'scheme-alt' : 'scheme-canvas'}">
         <div class="container split${idx % 2 === 1 ? ' split--reverse' : ''}">
-          <div class="split__media">${picture(st.img, st.alt, { w: 1200, h: 900, cls: `split__img${st.portrait ? ' img-pos-top' : ''}`, lcp: idx === 0 }, p)}</div>
+          <div class="split__media">${picture(st.img, st.alt, { cls: `split__img${st.portrait ? ' img-pos-top' : ''}`, lcp: idx === 0 }, p)}</div>
           <div class="split__body">
             <p class="eyebrow" style="margin-bottom:0">${esc(st.num)}</p>
             <h2 class="h2">${esc(st.title)}</h2>
@@ -992,18 +1104,20 @@ function renderHowItWorks() {
       <div class="container container--narrow">
         <h2 class="h2 mb-16">Oil Compatibility Quick Table</h2>
         <p class="lead mb-24">Precision roller-ball tips work best with thin, pourable liquids.</p>
-        <table class="specs-table">
-          <thead><tr><th>Liquid Type</th><th>Flow Rating</th><th>Tip</th></tr></thead>
-          <tbody>
-            <tr><th>Watery scalp serums</th><td>Smooth &amp; even</td><td>Ideal straight into chamber</td></tr>
-            <tr><th>Jojoba, grapeseed, squalane</th><td>Smooth &amp; measured</td><td>Light pressure along part lines</td></tr>
-            <tr><th>Diluted rosemary oil blends</th><td>Smooth</td><td>Rinse with mild shampoo after use</td></tr>
-            <tr><th>Pure unblended castor oil</th><td>Slow / thick</td><td>Dilute with lighter carrier oil first</td></tr>
-          </tbody>
-        </table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Oil compatibility quick table">
+          <table class="specs-table">
+            <thead><tr><th scope="col">Liquid Type</th><th scope="col">Flow Rating</th><th scope="col">Tip</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Watery scalp serums</th><td>Smooth &amp; even</td><td>Ideal straight into chamber</td></tr>
+              <tr><th scope="row">Jojoba, grapeseed, squalane</th><td>Smooth &amp; measured</td><td>Light pressure along part lines</td></tr>
+              <tr><th scope="row">Diluted rosemary oil blends</th><td>Smooth</td><td>Rinse with mild shampoo after use</td></tr>
+              <tr><th scope="row">Pure unblended castor oil</th><td>Slow / thick</td><td>Dilute with lighter carrier oil first</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="callout-note mt-24">
           ${icons.info(20)}
-          <p>Stop using any cosmetic oil if skin irritation occurs. Simple Life tools ship completely dry and empty and are not medical devices.</p>
+          <p>Stop using any cosmetic oil if skin irritation occurs. Simple Life applicator combs ship completely dry and empty and are not medical devices.</p>
         </div>
       </div>
     </section>`;
@@ -1017,7 +1131,11 @@ function renderHowItWorks() {
       canonicalPath: '/pages/how-it-works/',
       bodyHtml: body,
       activeNav: 'how',
-      lcpPreload: 'step-refill'
+      lcpPreload: 'step-refill',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'How It Works & Gentle Drying', path: '/pages/how-it-works/' }
+      ]
     })
   );
 }
@@ -1042,7 +1160,7 @@ function renderFaq() {
                   (item, iIdx) => `
                 <details${gIdx === 0 && iIdx === 0 ? ' open' : ''}>
                   <summary>${esc(item.q)}</summary>
-                  <div class="accordion__content"><p>${esc(item.a)}</p></div>
+                  <div class="accordion__content"><p>${linkifySupportEmail(item.a)}</p></div>
                 </details>`
                 )
                 .join('')}
@@ -1058,6 +1176,18 @@ function renderFaq() {
       </div>
     </section>`;
 
+  const faqJsonLd = safeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqGroups.flatMap((g) =>
+      g.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a }
+      }))
+    )
+  });
+
   writePage(
     'pages/faq/index.html',
     layout({
@@ -1066,7 +1196,12 @@ function renderFaq() {
       description: 'Answers about applicator comb sizing, oil compatibility, cleaning, drying habits, shipping, and 30-day returns.',
       canonicalPath: '/pages/faq/',
       bodyHtml: body,
-      activeNav: 'faq'
+      activeNav: 'faq',
+      extraJsonLd: faqJsonLd,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'FAQ', path: '/pages/faq/' }
+      ]
     })
   );
 }
@@ -1089,7 +1224,7 @@ function renderBlog() {
           </div>
         </div>
         <div class="grid-cards" data-blog-grid>
-          ${articles.map((a) => blogCard(a, p)).join('')}
+          ${articles.map((a, i) => blogCard(a, p, { headingTag: 'h2', lcp: i < 3 })).join('')}
         </div>
       </div>
     </section>`;
@@ -1102,7 +1237,12 @@ function renderBlog() {
       description: 'Practical guides on scalp oiling, lightweight oils, and gentle drying routines for fine and mature hair.',
       canonicalPath: '/blogs/journal/',
       bodyHtml: body,
-      activeNav: 'journal'
+      activeNav: 'journal',
+      lcpPreload: articles[0].image,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Care Journal', path: '/blogs/journal/' }
+      ]
     })
   );
 }
@@ -1122,7 +1262,7 @@ function renderArticle(article) {
         <p class="eyebrow" style="margin-bottom:0">${esc(article.topic)} &middot; ${esc(article.read_time)}</p>
         <h1 class="h1">${esc(article.title)}</h1>
         <p class="text-muted" style="font-size:14px">Published ${esc(article.date)} &middot; Updated ${esc(site.last_updated)} &middot; By Simple Life LLC</p>
-        ${picture(article.image, article.image_alt, { w: 1200, h: 900, cls: 'article-hero', lcp: true }, p)}
+        ${picture(article.image, article.image_alt, { cls: 'article-hero', lcp: true }, p)}
         <p class="lead">${esc(article.excerpt)}</p>
         ${article.sections
           .map((sec) => `<h2>${esc(sec.heading)}</h2>${sec.body.map((para) => `<p>${esc(para)}</p>`).join('')}`)
@@ -1142,9 +1282,22 @@ function renderArticle(article) {
     <section class="section scheme-alt">
       <div class="container">
         <h2 class="h2 mb-24">Continue Reading</h2>
-        <div class="grid-cards">${others.map((a) => blogCard(a, p)).join('')}</div>
+        <div class="grid-cards">${others.map((a) => blogCard(a, p, { colClass: 'card-col-2' })).join('')}</div>
       </div>
     </section>`;
+
+  const articleJsonLd = safeJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.excerpt,
+    image: `${site.origin}/assets/${article.image}.jpg`,
+    datePublished: article.date,
+    dateModified: site.last_updated,
+    author: { '@type': 'Organization', name: site.legal_name },
+    publisher: { '@type': 'Organization', name: site.legal_name },
+    mainEntityOfPage: `${site.origin}/blogs/journal/${article.slug}/`
+  });
 
   writePage(
     `blogs/journal/${article.slug}/index.html`,
@@ -1155,7 +1308,15 @@ function renderArticle(article) {
       canonicalPath: `/blogs/journal/${article.slug}/`,
       bodyHtml: body,
       activeNav: 'journal',
-      lcpPreload: article.image
+      lcpPreload: article.image,
+      ogType: 'article',
+      ogImage: `${article.image}.jpg`,
+      extraJsonLd: articleJsonLd,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Care Journal', path: '/blogs/journal/' },
+        { name: article.title, path: `/blogs/journal/${article.slug}/` }
+      ]
     })
   );
 }
@@ -1168,12 +1329,12 @@ function renderSearch() {
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="${p}">Home</a><span>/</span><span aria-current="page">Search</span></nav>
         <h1 class="h1 mb-16">Search Simple Life</h1>
         <form action="./" method="get" class="newsletter-form" style="max-width:none;margin-bottom:24px">
-          <label for="search-page-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search query</label>
-          <input id="search-page-input" name="q" type="search" class="text-input" placeholder="Search: comb, hair tie, castor oil, drying, returns" data-search-page-input>
+          <label for="search-page-input" class="sr-only">Search query</label>
+          <input id="search-page-input" name="q" type="search" class="text-input" placeholder="Search: comb, hair tie, castor oil, drying, returns" autocomplete="off" spellcheck="false" data-search-page-input>
           <button type="submit" class="btn btn--primary">Search</button>
         </form>
         <p class="text-muted mb-24" style="font-size:14px">Helpful links: <a href="${p}collections/all/">All Ritual Tools</a> &middot; <a href="${p}pages/how-it-works/">How It Works</a> &middot; <a href="${p}blogs/journal/">Care Journal</a> &middot; <a href="${p}pages/faq/">FAQ</a></p>
-        <div data-search-page-results></div>
+        <div data-search-page-results aria-live="polite"><p class="text-muted">Enter a keyword above (for example: comb, hair tie, castor oil, drying, or shipping) to search tools, care guides, FAQs, and policies.</p></div>
       </div>
     </section>`;
 
@@ -1184,7 +1345,11 @@ function renderSearch() {
       title: 'Search | Simple Life',
       description: 'Search Simple Life LLC scalp care tools, care guides, and FAQs.',
       canonicalPath: '/search/',
-      bodyHtml: body
+      bodyHtml: body,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Search', path: '/search/' }
+      ]
     })
   );
 }
@@ -1200,11 +1365,23 @@ function renderContact() {
         <p>Questions about compact comb sizing, oil compatibility, cleaning, or a US order? Reach out anytime at <a href="mailto:${site.support_email}">${site.support_email}</a> or use the form below.</p>
         <p class="text-muted" style="font-size:14px"><em>Placeholder inbox while our custom domain is being connected.</em></p>
         <form class="form-stack mt-16" style="padding:24px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface)" data-contact-form novalidate>
-          <div class="form-field"><label for="c-name">Your name</label><input id="c-name" type="text" class="text-input" required></div>
-          <div class="form-field"><label for="c-email">Email address</label><input id="c-email" type="email" class="text-input" required></div>
-          <div class="form-field"><label for="c-msg">How can we help?</label><textarea id="c-msg" class="textarea-input" rows="5" required></textarea></div>
+          <div class="form-field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" name="name" type="text" class="text-input" autocomplete="name" aria-describedby="c-name-error" required>
+            <p id="c-name-error" class="field-error" data-field-error="name" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="c-email">Email address</label>
+            <input id="c-email" name="email" type="email" class="text-input" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="c-email-error" required>
+            <p id="c-email-error" class="field-error" data-field-error="email" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="c-msg">How can we help?</label>
+            <textarea id="c-msg" name="message" class="textarea-input" rows="5" aria-describedby="c-msg-error" required></textarea>
+            <p id="c-msg-error" class="field-error" data-field-error="message" role="alert"></p>
+          </div>
           <button type="submit" class="btn btn--primary" style="align-self:flex-start">Send Message</button>
-          <p class="form-status" data-contact-status role="status" aria-live="polite" hidden></p>
+          <p class="form-status" data-contact-status role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>`;
@@ -1217,7 +1394,11 @@ function renderContact() {
       description: 'Contact Simple Life LLC customer support.',
       canonicalPath: '/pages/contact/',
       bodyHtml: body,
-      activeNav: 'contact'
+      activeNav: 'contact',
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: 'Contact', path: '/pages/contact/' }
+      ]
     })
   );
 }
@@ -1245,13 +1426,17 @@ function renderPolicy(pol) {
       title: `${pol.title} | Simple Life LLC`,
       description: pol.description,
       canonicalPath: `/pages/${pol.handle}/`,
-      bodyHtml: body
+      bodyHtml: body,
+      breadcrumbs: [
+        { name: 'Home', path: '/' },
+        { name: pol.title, path: `/pages/${pol.handle}/` }
+      ]
     })
   );
 }
 
 function render404() {
-  const p = './';
+  const p = new URL(site.origin).pathname.replace(/\/?$/, '/');
   const body = `
     <section class="section scheme-canvas">
       <div class="container rich-text">
@@ -1269,6 +1454,7 @@ function render404() {
     '404.html',
     layout({
       depth: 0,
+      rootPrefix: p,
       title: 'Page Not Found | Simple Life',
       description: 'Page not found on Simple Life LLC.',
       canonicalPath: '/404.html',
@@ -1279,10 +1465,19 @@ function render404() {
 
 function copyAssetsAndIndex() {
   const destAssets = path.join(outDir, 'assets');
-  fs.mkdirSync(destAssets, { recursive: true });
+  const destFonts = path.join(destAssets, 'fonts');
+  fs.mkdirSync(destFonts, { recursive: true });
   for (const file of fs.readdirSync(path.join(themeDir, 'assets'))) {
     if (/\.(webp|jpe?g|svg)$/i.test(file)) {
       fs.copyFileSync(path.join(themeDir, 'assets', file), path.join(destAssets, file));
+    }
+  }
+  const srcFonts = path.join(previewAssetsDir, 'fonts');
+  if (fs.existsSync(srcFonts)) {
+    for (const fontFile of fs.readdirSync(srcFonts)) {
+      if (fontFile.endsWith('.woff2')) {
+        fs.copyFileSync(path.join(srcFonts, fontFile), path.join(destFonts, fontFile));
+      }
     }
   }
   fs.copyFileSync(path.join(previewAssetsDir, 'dawn-storefront.css'), path.join(destAssets, 'dawn-storefront.css'));
@@ -1293,7 +1488,7 @@ function copyAssetsAndIndex() {
       kind: 'Product',
       title: `${p.title} (${p.price_display})`,
       summary: p.card_summary,
-      tags: p.tags.join(' '),
+      tags: `${p.tags.join(' ')} ${p.construction} ${p.sku}`,
       url: `products/${p.handle}/`
     })),
     ...articles.map((a) => ({
@@ -1307,16 +1502,37 @@ function copyAssetsAndIndex() {
       kind: 'Guide',
       title: 'How It Works & Gentle Drying Guide',
       summary: 'Complete 5-step pre-wash scalp oiling, warm-water wash, waffle-towel blotting, and low-heat drying.',
-      tags: 'drying towel rinse oil compatibility',
+      tags: 'drying towel rinse oil compatibility pre-wash 58 mm',
       url: 'pages/how-it-works/'
     },
     {
       kind: 'Help',
       title: 'Frequently Asked Questions',
       summary: 'Comb dimensions (58x58x60mm), oil types, returns, and tracked US shipping.',
-      tags: 'faq shipping returns castor oil',
+      tags: 'faq shipping returns castor oil 58 mm satin-feel',
       url: 'pages/faq/'
-    }
+    },
+    {
+      kind: 'About',
+      title: 'About Simple Life LLC',
+      summary: 'Small-batch US wellness shop creating straightforward, battery-free scalp and hair care tools with honest dimensions.',
+      tags: 'about brand story non-medical transparent small-batch',
+      url: 'pages/about/'
+    },
+    {
+      kind: 'Support',
+      title: 'Contact Simple Life LLC',
+      summary: 'Reach customer care with questions about comb sizing, oil compatibility, cleaning, or US orders.',
+      tags: 'contact support email help order question',
+      url: 'pages/contact/'
+    },
+    ...policies.map((pol) => ({
+      kind: 'Policy',
+      title: pol.title,
+      summary: pol.summary,
+      tags: `${pol.handle} policy ${pol.title.toLowerCase()}`,
+      url: `pages/${pol.handle}/`
+    }))
   ];
   fs.writeFileSync(path.join(destAssets, 'search-index.json'), JSON.stringify(index, null, 2), 'utf8');
 }

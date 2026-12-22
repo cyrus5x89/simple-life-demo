@@ -17,13 +17,27 @@ const MIME = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.png': 'image/png'
+  '.png': 'image/png',
+  '.woff2': 'font/woff2'
 };
+
+const SUBPATH = '/simple-life-demo';
 
 http
   .createServer((req, res) => {
-    const rawUrl = (req.url || '/').split('?')[0];
-    const safePath = path.normalize(decodeURIComponent(rawUrl)).replace(/^(\.\.(\/|\\|$))+/, '');
+    let rawUrl = (req.url || '/').split('?')[0];
+    if (rawUrl === SUBPATH || rawUrl.startsWith(`${SUBPATH}/`)) {
+      rawUrl = rawUrl.slice(SUBPATH.length) || '/';
+    }
+    let decoded;
+    try {
+      decoded = decodeURIComponent(rawUrl);
+    } catch {
+      res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+      res.end('Bad request');
+      return;
+    }
+    const safePath = path.normalize(decoded).replace(/^(\.\.(\/|\\|$))+/, '');
     let target = path.join(docsDir, safePath);
 
     if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
@@ -32,7 +46,13 @@ http
       target = path.join(target, 'index.html');
     }
 
-    if (!target.startsWith(docsDir) || !fs.existsSync(target)) {
+    if ((target !== docsDir && !target.startsWith(`${docsDir}${path.sep}`)) || !fs.existsSync(target)) {
+      const notFoundPage = path.join(docsDir, '404.html');
+      if (fs.existsSync(notFoundPage) && !path.extname(safePath)) {
+        res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+        fs.createReadStream(notFoundPage).pipe(res);
+        return;
+      }
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       res.end('Not found');
       return;

@@ -13,29 +13,101 @@
         "q1": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Does the comb arrive filled with oil?",
+            "heading": "How big is the Precision Scalp Oil Applicator Comb?",
             "icon": "none",
-            "row_content": "<p>No. Every comb ships dry and empty so you can use your preferred lightweight oil or watery serum.</p>"
+            "row_content": "<p>It is compact and egg-sized: 58 × 58 × 60 mm (2.3 × 2.3 × 2.4 in), weighing 63g. It sits comfortably between your fingertips and stands roughly up to the shoulder of a standard 30 ml amber dropper bottle.</p>"
           }
         },
         "q2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Will pure thick castor oil work?",
+            "heading": "Does it require batteries or charging?",
             "icon": "none",
-            "row_content": "<p>Pure castor oil moves slowly through precision tips. Dilute it with a lighter carrier oil or use watery serums for smooth flow.</p>"
+            "row_content": "<p>No. It operates completely manually with zero batteries, motors, LED lights, or charging cables.</p>"
           }
         },
         "q3": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Is this a medical device or hair-loss treatment?",
+            "heading": "How much liquid does the refill chamber hold?",
             "icon": "none",
-            "row_content": "<p>No. This is an everyday application and massage tool designed for a calm routine. Consult a dermatologist for medical concerns.</p>"
+            "row_content": "<p>The frosted translucent chamber holds up to 30 ml and features a 16 mm refill port for simple pouring and rinsing. A little lightweight oil goes a long way.</p>"
+          }
+        },
+        "q4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does the comb come filled with oil?",
+            "icon": "none",
+            "row_content": "<p>No. Every comb ships completely dry and empty so you can fill it with the lightweight oil or watery serum you already trust.</p>"
+          }
+        },
+        "q5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will pure thick castor oil work?",
+            "icon": "none",
+            "row_content": "<p>Pure thick castor oil moves slowly through precision tips. For smooth, even flow across the 15 chrome-finish stainless-steel roller-ball tips, use lightweight oils (jojoba, diluted rosemary blends) or watery scalp serums.</p>"
+          }
+        },
+        "q6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How should I dry my hair after a pre-wash oil session?",
+            "icon": "none",
+            "row_content": "<p>After shampooing out your oil, blot excess moisture gently with a soft waffle towel instead of rubbing, detangle slowly from the ends up, and use a low or cool dryer setting if blow-drying.</p>"
+          }
+        },
+        "q7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I clean the applicator comb?",
+            "icon": "none",
+            "row_content": "<p>Rinse the chamber and rounded teeth under warm tap water with a drop of mild shampoo for about 20 seconds, shake off excess droplets, and let it air-dry upside down on a clean towel.</p>"
+          }
+        },
+        "q8": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use the 22 mm hair tie on wet hair?",
+            "icon": "none",
+            "row_content": "<p>It is best for dry or lightly damp hair using a loose wrap. For longevity, hand wash gently in cool water with mild soap and lay flat to dry.</p>"
+          }
+        },
+        "q9": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does US shipping take?",
+            "icon": "none",
+            "row_content": "<p>Orders process in 1–3 business days and arrive in approximately 4–8 business days within the United States with tracked delivery.</p>"
+          }
+        },
+        "q10": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "none",
+            "row_content": "<p>Clean, dry, empty, unused items may be returned within 30 days of delivery. Email <a href=\"mailto:support@simplelife-demo.example\">support@simplelife-demo.example</a> (preview placeholder inbox) with your order number to start a return.</p>"
+          }
+        },
+        "q11": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is this a hair-loss or medical treatment?",
+            "icon": "none",
+            "row_content": "<p>No. Simple Life tools are everyday cosmetic application and comfort accessories designed for a calm routine—not medical devices, drugs, or cures. Please consult a dermatologist for medical concerns.</p>"
+          }
+        },
+        "q12": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does \"satin-feel\" mean on the hair tie?",
+            "icon": "none",
+            "row_content": "<p>We describe the generous ~100 mm blush-champagne hair tie accurately as satin-feel rather than publishing unverified fiber percentages. Once supplier fiber documentation is confirmed, labels will be updated.</p>"
           }
         }
       },
-      "block_order": ["q1", "q2", "q3"],
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12"],
       "settings": {
         "caption": "Help Center",
         "heading": "Frequently Asked Questions",
