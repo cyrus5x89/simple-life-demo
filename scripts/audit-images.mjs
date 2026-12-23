@@ -19,13 +19,14 @@ const promptGuidelinesEntry = process.env.AIV_PROMPT_GUIDELINES_REPO
 const SYSTEM_FONT = ['/System/Library/Fonts/Helvetica.ttc', '/System/Library/Fonts/SFNS.ttf'].find((p) => fs.existsSync(p)) || null;
 
 function printHelp() {
-  console.log(`Fast Shopper-First Image Filter (Specs + Safe-Zone Crops + JEV 4 Criteria)
+  console.log(`Fast Shopper-First Image Filter (Specs + Safe-Zone Crops + JEV 5 Criteria)
 
 Evaluates images the way a real shopper experiences them in 1-2 seconds (no pixel-zoom nitpicking):
   1. Product Focus      — Does the hero product own attention (not drowned out by model/background/props)?
   2. First Glance       — What hits the shopper's eye first? Do they instantly get the product & experience?
-  3. Emotional Feel     — Calm, honest, lived-in iPhone feel (slightly flat & relatable, not over-perfected AI)?
+  3. Emotional Feel     — Calm, honest, elevated everyday home feel (5000K quiet editorial, not sterile AI)?
   4. Physics & Layout   — Free of eye-catching physics/crop flaws (weird hands, broken water, clipped face/SKU)?
+  5. True Product Scale — Matches real-world physical size (petite 58x58x60 mm hen-egg comb, ~100 mm scrunchie)?
 
 Usage:
   npm run images:audit                                      Audit all raw images
@@ -235,10 +236,10 @@ function runJevCli(args, stdinText = null) {
 function buildPhysicsQuestion(spec) {
   const c = spec.auditCriteria || {};
   if (c.hasHuman && c.hasWater) {
-    return 'At normal storefront viewing size, do the hands, fingers, water stream, and overall composition look physically believable (no missing/extra fingers, no disconnected mid-air water, no awkward framing)?';
+    return 'At normal storefront viewing size, do the hands, fingers, arm entry angles, water stream, and overall composition look physically believable (no missing/extra fingers, no two hands entering impossibly from the same edge, no disconnected mid-air water, no awkward framing)?';
   }
   if (c.hasHuman) {
-    return 'At normal storefront viewing size, do the person hands, fingers, posture, and composition look physically natural and believable (no extra/missing/fused fingers or awkward layout)?';
+    return 'At normal storefront viewing size, do the person hands, fingers, arm entry angles, posture, and composition look physically natural and believable (no extra/missing/fused fingers, no two arms entering impossibly from the same side, no stiff/hunched posture or awkward layout)?';
   }
   return 'At normal storefront viewing size, do the objects rest naturally and solidly on the counter with grounded shadows and clean balanced layout (the comb may intentionally rest tilted on its side to show its underside roller tips; flag only floating, melting, or colliding defects)?';
 }
@@ -270,11 +271,11 @@ async function runStage2Jev(key, spec, candidatePath, stripPath, tmpDir, opts) {
     },
     emotional_feel: {
       type: 'choice',
-      instructions: `For this ${photoKind}, what emotional impression does it create for a US 40-65 shopper? (Ordinary, slightly flat iPhone everyday tones in a real home are GREAT; sterile 3D plaster or glossy over-perfected AI ad staging is BAD.)`,
+      instructions: `For this ${photoKind}, what emotional impression does it create for a US 40-65 shopper considering a $30-$45 calm wellness brand? (Natural 5000K morning-light quiet editorial or honest lived-in home photography with real unretouched skin/textures is GREAT; sterile 3D plaster/eucalyptus AI ad slop OR dreary cold hospital-tile lighting is BAD.)`,
       criteria: {
-        calm_and_trustworthy: 'Calm, warm, honest everyday-home feel (real bathroom/vanity textures or natural unretouched person) that quietly builds trust.',
-        slightly_staged: 'Usable and pleasant, though a bit neat/polished or studio-styled.',
-        fake_or_sterile_ai: 'Feels cold, sterile, plasticky, overly smooth/airbrushed, or staged like generic 3D/AI ad slop.'
+        calm_and_trustworthy: 'Calm, warm-neutral, elevated yet honest everyday-home feel (real architectural bathroom textures, natural unretouched person, tasteful lighting) that builds both trust and quiet desire.',
+        slightly_staged: 'Usable and pleasant, though a bit neat/polished or slightly cold/flat.',
+        fake_or_sterile_ai: 'Feels cold, sterile, plasticky, overly smooth/airbrushed, synthetic golden bokeh, or staged like generic 3D/AI ad slop.'
       }
     },
     physics_layout: {
@@ -283,10 +284,32 @@ async function runStage2Jev(key, spec, candidatePath, stripPath, tmpDir, opts) {
       criteria: {
         clean: 'Looks naturally believable and well composed at normal viewing size (normal product parts like metal roller tips, black applicator teeth, frosted middle rim, and 2 small top pegs are expected design features, NOT defects).',
         minor_quirk: 'Has a small framing, prop, or hand quirk a careful eye might notice, though not deal-breaking.',
-        obvious_defect: 'Has a genuinely broken visual glitch a shopper would spot right away (missing/extra/fused fingers, disconnected mid-air water, sliced face, or grotesque object melting/distortion).'
+        obvious_defect: 'Has a genuinely broken visual glitch a shopper would spot right away (missing/extra/fused fingers, two arms entering impossibly from the same side, disconnected mid-air water, sliced face, or grotesque object melting/distortion).'
       }
     }
   };
+
+  if (criteria.hasHuman) {
+    questions.posture_framing = {
+      type: 'noul',
+      instructions: `Check posture and framing balance for this slot (${slotRole}): does the person or hands look naturally poised, relaxed, and comfortable (NOT hunched/timid looking awkwardly down at the floor, NOT wasting excess empty torso/dead space that overwhelms the subject)?`,
+      criteria: {
+        true: 'Natural, relaxed, poised posture and balanced framing where the featured item or routine action reads clearly.',
+        false: 'Awkward hunched/timid posture, stiff posed arms, or excess empty torso bloat distracting from the featured item or routine.'
+      }
+    };
+  }
+
+  if (criteria.scaleCheck) {
+    questions.scale_accurate = {
+      type: 'noul',
+      instructions: `REAL-WORLD SIZE CHECK: ${criteria.scaleCheck} Reference true physical sizes carefully: the comb is 58x58x60 mm (2.3 in — size of a small clementine/mandarin orange, slightly smaller than a 67 mm tennis ball, about the height of an adult ear ~60 mm, ~70-75% of a woman palm width, clearly shorter than a ~102 mm tall 30 ml dropper bottle, occupying ~1/4 or less of a folded hand towel, and ~60% the width of the ~100 mm blush scrunchie). Slight 10-15% perspective generosity is fine; FAIL only when the comb looks genuinely inflated/oversized (>75-80 mm baseball/grapefruit-sized, bigger than a palm, matching/towering over a 30 ml bottle, filling half a washcloth, or nearly as wide as the scrunchie).`,
+      criteria: {
+        true: 'Believably compact true-to-life scale (~55-68 mm clementine-sized comb or ~100 mm scrunchie) that looks honest next to hands, ear/face, sink hardware, towel, bottle, or scrunchie.',
+        false: 'Visibly inflated/oversized (>75-80 mm baseball/grapefruit-sized comb: fills or exceeds an adult palm, dwarfs or matches a 30 ml dropper bottle, covers half of a folded washcloth, rivals a faucet base, or looks nearly as wide as the 100 mm scrunchie).'
+      }
+    };
+  }
 
   if (criteria.bundleOnly) {
     questions.bundle_honest = {
@@ -301,10 +324,11 @@ async function runStage2Jev(key, spec, candidatePath, stripPath, tmpDir, opts) {
 
   const payload = {
     state: {
-      brand_context: 'Simple Life — a quiet, battery-free, manual pre-wash scalp oil applicator comb (compact egg-sized champagne-gold dome, matte-black top cap with 2 small vertical pegs, translucent frosted middle rim, and 15 silver roller-ball tips + 6 black soft teeth on the underside — all intentional real OEM hardware) and a plush blush satin-feel scrunchie hair tie for US women ages 40-65.',
+      brand_context: 'Simple Life — a quiet, battery-free, manual pre-wash scalp oil applicator comb (compact clementine-sized 58x58x60 mm / 2.3 in champagne-gold dome, matte-black top cap with 2 small vertical pegs, translucent frosted middle rim, and 15 silver roller-ball tips + 6 black soft teeth on the underside — all intentional real OEM hardware) and a plush blush satin-feel scrunchie hair tie (~100 mm / 4 in diameter, ~1.7x wider than the comb) for US women ages 40-65.',
+      true_product_dimensions: 'Comb = 58x58x60 mm (size of a small clementine/mandarin orange, slightly smaller than a 67 mm tennis ball, same height as an adult ear ~60 mm, ~70-75% of an adult palm width, stopping below the shoulder of a ~102 mm tall 30 ml amber dropper bottle, taking ~1/4 or less of a folded hand towel). Scrunchie = ~100 mm outer diameter (~1.6-1.7x comb width).',
       slot: key,
       slot_usage: slotRole,
-      review_mindset: 'Judge like a real shopper glancing for 1-2 seconds on a phone or laptop — NOT a 200%-zoom pixel inspector. Slightly flat, ordinary iPhone 15/16/17 everyday tones feel MORE honest and trustworthy than glossy studio lighting.'
+      review_mindset: 'Judge like a real shopper glancing for 1-2 seconds on a phone or laptop — NOT a 200%-zoom pixel inspector. Warm-neutral 5000K natural morning-light editorial with honest unretouched skin and real home textures feels BOTH trustworthy and worth $45, BUT oversized/inflated product dimensions are a serious defect that causes returns.'
     },
     questions
   };
@@ -361,7 +385,7 @@ async function runStage2Jev(key, spec, candidatePath, stripPath, tmpDir, opts) {
   if (opts.panel) {
     const panelArgs = [
       'ask',
-      `As a real US 40-65 shopper glancing for 1-2 seconds at "${key}" (${slotRole}): judge (1) product focus, (2) what hits the eye first, (3) calm honest everyday home emotion (slightly flat iPhone look > glossy AI), and (4) absence of obvious physics/layout glitches.`,
+      `As a real US 40-65 shopper glancing for 1-2 seconds at "${key}" (${slotRole}): judge (1) product focus, (2) what hits the eye first, (3) calm honest 5000K everyday home emotion, (4) absence of obvious physics/layout glitches, and (5) accurate petite real-world scale (comb is only 58x58x60 mm hen-egg-sized, NOT baseball/grapefruit-sized).`,
       '-o', 'SHIP',
       '-o', 'TWEAK',
       '-o', 'REDO',
@@ -429,6 +453,10 @@ function summarizeJev(jevData) {
   const physicsHardFail = physics === 'obvious_defect';
   const cropP = a.crop_safe ? Number((a.crop_safe.noul ?? 1).toFixed(2)) : null;
   const cropOk = cropP === null ? true : cropP >= 0.5;
+  const postureP = a.posture_framing ? Number((a.posture_framing.noul ?? 1).toFixed(2)) : null;
+  const postureOk = postureP === null ? true : postureP >= 0.55;
+  const scaleP = a.scale_accurate ? Number((a.scale_accurate.noul ?? 1).toFixed(2)) : null;
+  const scaleOk = scaleP === null ? true : scaleP >= 0.55;
   const bundleP = a.bundle_honest ? Number((a.bundle_honest.noul ?? 1).toFixed(2)) : null;
   const bundleOk = bundleP === null ? true : bundleP >= 0.5;
 
@@ -437,11 +465,13 @@ function summarizeJev(jevData) {
   if (!glanceOk) failedAxes.push(`glance(${glance})`);
   if (!feelOk) failedAxes.push(`feel(${feel})`);
   if (!physicsOk) failedAxes.push(`phys(${physics})`);
+  if (!postureOk) failedAxes.push(`posture(${postureP})`);
+  if (!scaleOk) failedAxes.push(`scale(${scaleP})`);
   if (!cropOk) failedAxes.push(`crop(${cropP})`);
   if (!bundleOk) failedAxes.push(`bundle(${bundleP})`);
 
   let verdict = 'SHIP';
-  if (!bundleOk || feelHardFail || (!cropOk && cropP < 0.4) || failedAxes.length >= 2) {
+  if (!bundleOk || !scaleOk || feelHardFail || physicsHardFail || (!cropOk && cropP < 0.4) || failedAxes.length >= 2) {
     verdict = 'REDO';
   } else if (failedAxes.length === 1) {
     verdict = 'TWEAK';
@@ -458,6 +488,8 @@ function summarizeJev(jevData) {
     glance, glanceOk,
     feel, feelOk,
     physics, physicsOk,
+    postureOk, postureP,
+    scaleOk, scaleP,
     cropOk, cropP,
     bundleOk, bundleP,
     failedAxes,
@@ -642,6 +674,8 @@ async function main() {
               `glance=${r.jev.glance}`,
               `feel=${r.jev.feel}`,
               `phys=${r.jev.physics}`,
+              r.jev.scaleP !== null ? `scale=${r.jev.scaleOk ? 'ok' : 'NO'}(${r.jev.scaleP})` : null,
+              r.jev.postureP !== null ? `posture=${r.jev.postureOk ? 'ok' : 'NO'}(${r.jev.postureP})` : null,
               r.jev.cropP !== null ? `crop=${r.jev.cropOk ? 'ok' : 'NO'}(${r.jev.cropP})` : null,
               r.jev.bundleP !== null ? `bundle=${r.jev.bundleOk ? 'ok' : 'NO'}(${r.jev.bundleP})` : null
             ].filter(Boolean).join(' ')

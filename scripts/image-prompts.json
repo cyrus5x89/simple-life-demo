@@ -1,27 +1,45 @@
 {
-  "version": 2,
+  "version": 4,
   "model": "nano_banana_3",
   "surface": "flow",
   "format": "nb3_freeform",
-  "notes": "Compact, shopper-first Flow Nano Banana 3 prompts (v3 pass: ordinary iPhone 16 capture, slightly flat everyday indoor light, strict single hero focal hierarchy, plain button-free cap, safe downstream crop zones).",
+  "notes": "Brand-benchmarked 5000K Quiet-Editorial Everyday NB3 prompts (v5 pass: harmonized with Simple Life #F7F5EF warm ivory, #E5E4DA stone, #2F3E39 slate olive, #6A5035 bronze; balanced 5000K directional morning window daylight, subtle natural grain, tasteful everyday wardrobe, deliberate negative space, zero Kinfolk beige ArchViz CGI and zero drab fluorescent motel tiles).",
   "prompts": {
     "journal-towel-dry": {
-      "mode": "keep_v1",
+      "mode": "generate",
       "aspect": "4:3",
       "refs": [],
-      "prompt": "Casual iPhone 16 rear-camera photo in natural everyday deep focus inside a lived-in home bathroom beside plain white glazed tile grout. A mature woman in a relaxed cotton shirt blots damp brown-and-silver hair gently with a folded waffle hand towel using relaxed natural five-finger hands, slightly flat ungraded overcast window daylight, honest unretouched skin texture, quiet uncluttered background."
+      "prompt": "Candid 50mm f/4 natural-light close-up of hands and hair inside a calm home bathroom with matte warm-ivory ceramic tile grout and quiet negative space (no face visible, rear three-quarter view from shoulder down). Upright relaxed posture in a clean off-white cotton terry bath robe, her left hand from camera-left and right hand from camera-right gently press and blot damp brown-and-silver hair ends between one neatly folded stone-white cotton waffle towel. Soft directional 5000K morning window daylight from camera-left, subtle natural grain, honest unretouched mature hand skin pores, no text."
     },
     "about-ritual-table": {
       "mode": "generate",
       "aspect": "4:3",
       "refs": ["comb_gold", "tie_blush"],
-      "prompt": "Casual iPhone 16 rear-camera low tabletop still-life photo in everyday deep focus on an ordinary bathroom stone vanity beside a plain porcelain sink rim far left and white tile grout behind (empty room, no people). Resting snugly together inside the center half with wide empty counter margins left and right for 4:5 crops: petite egg-sized @comb_gold as the crisp hero (plain flat unmarked top cap, no button or icon) beside much wider plush @tie_blush lying flat on the stone, with a tucked dropper bottle and folded waffle towel behind. Slightly flat overcast daylight, grounded shadows, no text."
+      "prompt": "Medium-distance candid 50mm f/4 natural-light bathroom vanity still-life on honed cream-veined marble beside a porcelain sink rim far left and matte warm-ivory ceramic tile grout behind (empty room, no people). Clustered inside the center 4:5 safe band with wide empty margins left and right: compact small clementine-sized @comb_gold (smaller than a tennis ball, plain unmarked cap with two small vertical pegs) beside much larger plush @tie_blush nearly twice as wide, with a noticeably taller standard dropper bottle upright behind-left so the small comb stops well below the bottle shoulder. Directional 5000K morning daylight, subtle grain, grounded shadows, no text."
     },
     "pdp-hand-hold": {
       "mode": "generate",
       "aspect": "4:5",
       "refs": ["comb_gold", "comb_angle"],
-      "prompt": "Casual iPhone 16 rear-camera photo in everyday deep focus beside plain white bathroom tile grout. Pull back so full head, chin, hand, and comb stay in the upper half for top crops, with her ivory linen shirt below. A 52-year-old woman looks gently down toward an off-camera mirror (not smiling at camera), keeping focus on petite true real-world scale @comb_gold (palm-span small, narrower than one eye span, tips matching @comb_angle) held by one relaxed natural five-finger right hand along a clean center part in fine brown-and-silver hair. Slightly flat ungraded window daylight, honest skin pores, no text."
+      "prompt": "Tight head-and-collar candid 50mm f/4 documentary portrait in a calm home bathroom with matte warm-ivory ceramic tile grout and bronze mirror edge. A poised upright 52-year-old woman in a muted slate-olive cotton crew-neck turns in gentle three-quarter profile while her relaxed natural five-finger right hand cleanly pinches true real-world scale miniature golf-ball-sized @comb_gold (clearly smaller than her ear and half her palm width, two small pegs and tips matching @comb_angle) gliding along her parted brown-and-silver hair near upper-center focus. Directional 5000K morning window daylight, subtle grain, honest unretouched skin pores, no text."
+    },
+    "tie-hair-closeup": {
+      "mode": "generate",
+      "aspect": "4:5",
+      "refs": ["tie_blush"],
+      "prompt": "Candid 50mm f/4 natural-light documentary rear three-quarter close-up inside a calm bright bathroom doorway with matte warm-ivory painted wall, simple wooden trim, and generous quiet negative space. A 52-year-old woman in a clean crisp off-white cotton poplin shirt wears true real-world scale palm-span @tie_blush centered loosely around an effortless low ponytail of natural brown-and-silver hair with soft stray strands and relaxed tactile folds. Soft directional 5000K morning window daylight from camera-left, gentle shadow falloff, subtle natural grain, honest unretouched ear and neck skin pores, no text."
+    },
+    "hero-vanity": {
+      "mode": "generate",
+      "aspect": "4:3",
+      "refs": ["comb_gold", "comb_angle"],
+      "prompt": "Medium-distance candid 50mm f/4 natural-light vanity still-life pulled back for true counter scale on honed cream-veined marble beside a full-size porcelain sink bowl, brushed-nickel faucet behind-left, and matte warm-ivory ceramic tile grout behind (empty room, no people). Centered inside the middle 4:5 band sits compact small clementine-sized @comb_gold (smaller than a tennis ball and smaller than the faucet handle, plain unmarked cap with two small pegs, tips matching @comb_angle) dry on one small corner of a wide full-size folded white cotton hand towel with ample empty towel around it. Directional 5000K morning daylight, subtle grain, grounded shadows, no text."
+    },
+    "step-refill": {
+      "mode": "generate",
+      "aspect": "4:3",
+      "refs": ["comb_gold", "comb_angle"],
+      "prompt": "Medium-distance candid 35mm f/5.6 hands-only photo pulled back for true counter scale over honed cream-veined marble beside a porcelain sink rim and warm-ivory tile grout behind (no face or torso). Centered in frame, her relaxed natural five-finger left hand entering from camera-left lightly steadies true real-world scale miniature golf-ball-sized @comb_gold (half her palm width, matching @comb_angle) upright on marble while her relaxed natural five-finger right hand from camera-right holds a full-length pipette above the top hole, beside a much taller standard dropper bottle so the tiny comb stops below mid-bottle. Directional 5000K morning window daylight, honest hand pores, no text."
     },
     "pdp-ritual-kit": {
       "mode": "generate",

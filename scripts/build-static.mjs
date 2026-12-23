@@ -516,7 +516,7 @@ function renderHome() {
         </div>
         <div class="grid-cards">
           <article class="info-card card-col-3">
-            <div class="info-card__media">${picture('step-refill', 'Hands preparing lightweight oil in a glass dropper beside the closed 58 mm applicator comb', { w: 1200, h: 900, cls: 'info-card__img', sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' }, p)}</div>
+            <div class="info-card__media">${picture('step-refill', 'Hands holding a glass dropper of lightweight oil above the compact 58 mm applicator comb on a marble bathroom vanity', { w: 1200, h: 900, cls: 'info-card__img', sizes: '(min-width: 990px) 368px, (min-width: 750px) 46vw, 94vw' }, p)}</div>
             <div class="info-card__body">
               <p class="eyebrow" style="margin-bottom:0">Step 1</p>
               <h3 class="info-card__title">Prepare and fill</h3>
@@ -575,7 +575,7 @@ function renderHome() {
 
     <section class="section scheme-alt">
       <div class="container split">
-        <div class="split__media">${picture('about-ritual-table', 'Everyday bathroom vanity with the compact applicator comb, blush 22 mm satin-feel hair tie, amber oil bottle, and folded waffle towel', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
+        <div class="split__media">${picture('about-ritual-table', 'Compact 58 mm applicator comb beside the blush 22 mm satin-feel hair tie and a taller amber oil dropper bottle on cream-veined marble', { w: 1200, h: 900, cls: 'split__img', sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         <div class="split__body">
           <p class="eyebrow" style="margin-bottom:0">Complete Value</p>
           <h2 class="h2">The Complete Ritual Kit</h2>
@@ -1035,7 +1035,7 @@ function renderAbout() {
             <p>Simple Life LLC is a small US wellness shop created for women who want straightforward, trustworthy hair and scalp care tools without hype, cords, or confusing 10-step regimens.</p>
             <p>We measure every item honestly, disclose that our Precision Scalp Oil Applicator Comb ships dry and empty without oil, and write practical guides covering everything from light oil compatibility to gentle towel drying.</p>
           </div>
-          <div class="split__media">${picture('about-ritual-table', 'Everyday bathroom counter with the compact applicator comb, blush hair tie, tucked amber oil bottle, and folded waffle towel', { w: 1200, h: 900, cls: 'split__img', lcp: true, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
+          <div class="split__media">${picture('about-ritual-table', 'Cream-veined marble bathroom vanity with the compact 58 mm applicator comb beside the blush hair tie and a taller amber oil dropper bottle', { w: 1200, h: 900, cls: 'split__img', lcp: true, sizes: '(min-width: 1024px) 552px, 94vw' }, p)}</div>
         </div>
       </div>
     </section>
@@ -1091,7 +1091,7 @@ function renderHowItWorks() {
       title: 'Choose a lightweight oil and section softly',
       text: 'Draw a lightweight oil (jojoba, grapeseed, or a diluted rosemary blend) or watery scalp serum into a glass dropper and fill the compact 30 ml chamber. Gather lower lengths loosely with a generous 22 mm satin-feel hair tie to keep shoulders clear.',
       img: 'step-refill',
-      alt: 'Hands drawing pale botanical oil into a glass dropper beside the compact applicator comb'
+      alt: 'Hands holding a glass dropper of pale botanical oil poised cleanly above the compact applicator comb on a cream marble bathroom counter'
     },
     {
       num: 'Step 2 · Apply',
@@ -1120,7 +1120,7 @@ function renderHowItWorks() {
       title: 'Keep clean and dry between calm mornings',
       text: 'Shake off excess water after rinsing, stand the comb upside down on a clean towel edge until dry, and store it dry on your bathroom vanity ready for your next pre-wash ritual.',
       img: 'hero-vanity',
-      alt: 'Compact champagne-gold applicator comb resting dry on a sunlit bathroom vanity beside an amber dropper bottle'
+      alt: 'Compact champagne-gold applicator comb resting dry on a folded white cotton hand towel on a cream marble bathroom vanity'
     }
   ];
 

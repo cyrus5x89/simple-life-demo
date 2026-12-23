@@ -92,7 +92,7 @@ export const products = [
     gallery: [
       { key: 'pdp-hand-hold', ratio: '4/5', alt: '52-year-old woman holding the compact 58 mm champagne-gold applicator comb and gliding it along a clean hair part' },
       { key: 'pdp-teeth-closeup', ratio: '4/5', alt: 'Macro daylight view showing 15 rounded chrome roller-ball dispensing tips and 6 smooth black massage teeth' },
-      { key: 'hero-vanity', ratio: '4/3', alt: 'Compact applicator comb resting beside a taller 30 ml amber dropper bottle on warm travertine stone' },
+      { key: 'hero-vanity', ratio: '4/3', alt: 'Compact champagne-gold applicator comb resting dry on a folded white cotton hand towel beside a porcelain sink on cream-veined marble' },
       { key: 'step-rinse', ratio: '4/3', alt: 'Hands rinsing the applicator comb under warm tap water at a home bathroom sink' }
     ],
     summary:
@@ -150,7 +150,7 @@ export const products = [
     gallery: [
       { key: 'tie-hair-closeup', ratio: '4/5', alt: 'Blush-champagne 22 mm satin-feel hair tie worn in a loose low ponytail near morning window light' },
       { key: 'pdp-ritual-kit', ratio: '4/5', alt: 'Scale comparison showing the ~100 mm hair tie next to the compact 58 mm applicator comb' },
-      { key: 'about-ritual-table', ratio: '4/3', alt: 'Blush hair tie beside the compact applicator comb, tucked amber oil bottle, and folded waffle towel on a bathroom vanity' }
+      { key: 'about-ritual-table', ratio: '4/3', alt: 'Compact 58 mm applicator comb resting beside the much wider ~100 mm blush hair tie and a taller amber oil dropper bottle on cream-veined marble' }
     ],
     summary:
       'A generously sized blush-champagne ruched hair tie crafted for soft, relaxed holds while you oil your scalp, rest at home, or wind down for the night. Wide surface gathering avoids harsh elastic pinch.',
@@ -244,7 +244,7 @@ export const articles = [
     topic: 'Oil Compatibility',
     read_time: '3 min read',
     image: 'step-refill',
-    image_alt: 'Hands preparing a glass dropper of clear lightweight botanical oil beside the compact applicator comb',
+    image_alt: 'Hands holding a glass dropper of clear lightweight botanical oil above the compact applicator comb on a cream marble bathroom counter',
     excerpt:
       'Not every bottle has the same viscosity. Here is an honest guide to oils that glide smoothly—and which ones need diluting first.',
     recommended_product: 'precision-scalp-oil-applicator-comb',
