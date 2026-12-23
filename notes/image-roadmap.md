@@ -32,12 +32,14 @@ Caught and fixed physical scale inflation (`~80–110 mm` grapefruit-sized combs
 
 ---
 
-## Remaining Optional Polish (Next Pass If Desired)
+## Remaining Optional Polish (Next Pass — Post-`v1.1.0`)
 
-1. **Optional `pdp-hand-hold.jpg` grip polish (only if Cyrus notices the slight open thumb gap):** Scale is now dead-accurate (`~58 mm` ear height), lighting and skin texture are editorial-grade; one extra `flow_image` / `flow_image_edit` pass after Flow cooldown can close the thumb slightly tighter onto the lower black collar so both top pegs stay visible.
-2. **Optional `5000K` warmth-harmonization on remaining Pass-1 cool-overcast tabletops:**
+1. **Level-3 Signature Brand Art Direction (gradual upgrade, see [`notes/visual-brand-playbook.md`](visual-brand-playbook.md#4-next-evolution-level-3-signature-brand-art-direction-post-v110)):**
+   - Current `v1.1.0` imagery has strong depth, calmer emotion, and honest `58 mm` scale, yet stays slightly generic because details are evenly lit in neutral `5000K`. Next creative pass will introduce Simple Life's signature tonal palette (warm ivory highlights + muted slate-olive shadow bias + bronze midtones) and selective shadow/detail concealment on Hero/Identity slots while keeping functional proof slots clear.
+2. **Optional `pdp-hand-hold.jpg` grip polish (only if Cyrus notices the slight open thumb gap):** Scale is now dead-accurate (`~58 mm` ear height), lighting and skin texture are editorial-grade; one extra `flow_image` / `flow_image_edit` pass after Flow cooldown can close the thumb slightly tighter onto the lower black collar so both top pegs stay visible.
+3. **Optional `5000K` warmth-harmonization on remaining Pass-1 cool-overcast tabletops:**
    - `brand-hero-wide.jpg` (v3) and `pdp-ritual-kit.jpg` (v2) already pass true scale (`pdp-ritual-kit` `scale=ok(0.61)`), but use cooler grey overcast stone compared to the new `5000K` warm-ivory marble bathroom set.
-3. **Live Browser Check (`npm run dev` or GitHub Pages after push):**
+4. **Live Browser Check (`npm run dev` or GitHub Pages after push):**
    - Inspect desktop (`1280x800`) and mobile (`390x844`) across Home, Comb PDP, Ritual Kit PDP, Hair Tie PDP, How It Works, and Journal to verify card cohesion and hover swaps side by side.
-4. **Separate housekeeping note (`ai-video-agents`):**
+5. **Separate housekeeping note (`ai-video-agents`):**
    - 5 pre-existing modified files (`Sales Value Anchor` in `skills/ai-script-writer/branches/sales.md`, `skills/ai-video/sales-ugc.md`, `src/sdk/intake.mjs`, `src/sdk/plan.mjs`, `test/sales-ugc.test.mjs`) remain untouched from earlier session.

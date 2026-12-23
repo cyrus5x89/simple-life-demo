@@ -56,3 +56,14 @@ Top modern DTC brands do **not** shoot every slot with the same lens or staging 
      - **On a folded hand towel / bathroom counter:** Pull camera back to a medium tabletop view so the small egg-sized comb takes **only a small corner (less than a quarter) of a wide full-size folded white cotton hand towel** and looks clearly smaller than the faucet base beside the sink.
      - **With the `~100 mm` blush scrunchie:** Lock `plush scrunchie clearly nearly twice as wide as the small egg-sized comb`.
    - **True-scale visual benchmarks in this repo:** `raw-images/pdp-teeth-closeup.jpg` (in-hand `~58 mm`) and `raw-images/pdp-ritual-kit.jpg` (`~58 mm` comb vs `~100 mm` scrunchie).
+
+---
+
+## 4. Next Evolution: Level 3 Signature Brand Art Direction (Post-`v1.1.0`)
+
+`v1.1.0` moved the storefront cleanly out of AI slop and drab motel over-correction into **Level 2 (Clean `5000K` Realistic Editorial)** — deeper emotion, honest depth, and accurate `58 mm` real-world scale. However, evenly lit neutral realism can still feel slightly generic compared to flagship branding.
+
+To cross from *realistic everyday ecommerce* into **unmistakable flagship branding** in upcoming iterations:
+1. **Signature Brand Tonal Palette (Beyond Neutral `5000K`):** Introduce a consistent, proprietary Simple Life tonal fingerprint across Hero/Story imagery — soft warm bone-ivory highlights (`#F7F5EF`), subtle muted slate-olive shadow undertones (`#2F3E39`), and restrained warm bronze midtones (`#6A5035`) with gentle highlight roll-off (applied consistently across the set, not synthetic orange HDR).
+2. **Selective Concealment & Shadow Restraint (Hide More to Elevate Mood):** Flagship beauty and fashion editorials deliberately *conceal* background detail rather than lighting every tile and corner evenly. Use narrower directional window light, richer natural shadow falloff, intentional quiet darkness/negative space, and partial framing/silhouettes on emotional Hero slots so the viewer feels atmosphere and restraint instead of an evenly-lit room catalog.
+3. **Keep the Two-Register Split Intact:** Push Level-3 signature color and selective shadow concealment on **Hero / Emotional / Identity** slots (`brand-hero-wide`, `pdp-hand-hold`, `tie-hair-closeup`, `hero-vanity`, `journal-towel-dry`), while keeping **Functional Proof** slots (`step-refill`, `step-rinse`, `pdp-teeth-closeup`, `pdp-ritual-kit`) clear, well-lit, and zero-mystery for trust.
